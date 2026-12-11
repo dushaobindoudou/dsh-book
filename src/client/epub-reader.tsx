@@ -19,10 +19,12 @@ import { useReadingTimer } from './reading-timer'
 import { Download } from 'lucide-react'
 import { bookRoute, postJson, readFile, responseJson, useReaderFetch } from './transport'
 import { loadProgress, rememberProgress, saveProgress } from './progress'
+import { applyAppearance, type ReadingTheme } from './epub-appearance'
+import { resolveTocTarget, type TocItem } from './epub-toc'
 import type { Annotation, Progress } from '../shared/types'
 import type { Bookmark as BookmarkData } from '../shared/types'
 
-type Selection = { cfi: string; text: string; pos?: { left: number; top: number; bottom: number } | null; noting?: boolean }
+type Selection = { cfi: string; text: string; chapter: string; rect?: { left: number; top: number; bottom: number }; noting?: boolean }
 
 
 const HL_STYLES = { fill: 'rgba(255, 214, 64, 0.38)', 'fill-opacity': '0.38' }
@@ -35,13 +37,14 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
   const renditionRef = React.useRef<any>(null)
   const bookRef = React.useRef<any>(null)
   const annotationsRef = React.useRef<Annotation[]>([])
-  const [toc, setToc] = React.useState<{ label: string; href: string; children: any[] }[]>([])
+  const [toc, setToc] = React.useState<TocItem[]>([])
+  const [activeToc, setActiveToc] = React.useState('')
   const [chapterReady, setChapterReady] = React.useState(false)
   const [progress, setProgress] = React.useState('')
-  const [font, setFont] = React.useState(() => Number(localStorage.getItem('dsh-book:font') || 100))
-  const [theme, setTheme] = React.useState(() => {
+  const [font, setFont] = React.useState(() => Math.min(200, Math.max(80, Number(localStorage.getItem('dsh-book:font')) || 100)))
+  const [theme, setTheme] = React.useState<ReadingTheme>(() => {
     const saved = localStorage.getItem('dsh-book:theme')
-    if (saved) return saved
+    if (saved === 'light' || saved === 'sepia' || saved === 'night') return saved
     return document.body?.hasAttribute?.('data-ds-dark-theme') ? 'night' : 'light'
   })
   const [error, setError] = React.useState('')
@@ -50,7 +53,6 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
   const [isFullscreen, setIsFullscreen] = React.useState(false)
   const [immersive, setImmersive] = React.useState(false)
   const [flow, setFlow] = React.useState(() => localStorage.getItem('dsh-book:flow') || 'paginated')
-  const [fontPanelOpen, setFontPanelOpen] = React.useState(false)
   const [bookmarkPanelOpen, setBookmarkPanelOpen] = React.useState(false)
   const [annotationPanelOpen, setAnnotationPanelOpen] = React.useState(false)
 
@@ -59,7 +61,40 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
   const [selection, setSelection] = React.useState<Selection | null>(null)
   const selectionRef = React.useRef<Selection | null>(null)
   const selectionBarRef = React.useRef<HTMLDivElement | null>(null)
-  selectionRef.current = selection
+  const [menuStyle, setMenuStyle] = React.useState<React.CSSProperties>({})
+  const preferences = React.useRef({ font, theme })
+  const relayout = React.useRef<number | undefined>(undefined)
+  const mutationInFlight = React.useRef(false)
+  const [feedback, setFeedback] = React.useState('')
+
+  function select(value: Selection | null): void {
+    selectionRef.current = value
+    setSelection(value)
+  }
+
+  React.useLayoutEffect(() => {
+    const stage = stageRef.current
+    const menu = selectionBarRef.current
+    if (!selection || !stage || !menu) return
+    const place = () => {
+      const anchor = selection.rect
+      const maxLeft = Math.max(8, stage.clientWidth - menu.offsetWidth - 8)
+      const maxTop = Math.max(8, stage.clientHeight - menu.offsetHeight - 8)
+      if (!anchor || selection.noting || anchor.bottom < 0 || anchor.top > stage.clientHeight) {
+        setMenuStyle({ left: 8, bottom: 8 })
+        return
+      }
+      const after = anchor.bottom + 8
+      const before = anchor.top - menu.offsetHeight - 8
+      const top = after <= maxTop ? after : before >= 8 ? before : maxTop
+      setMenuStyle({ left: Math.max(8, Math.min(anchor.left, maxLeft)), top: Math.max(8, top) })
+    }
+    place()
+    const observer = new ResizeObserver(place)
+    observer.observe(stage)
+    observer.observe(menu)
+    return () => observer.disconnect()
+  }, [selection])
   const [noteDraft, setNoteDraft] = React.useState('')
   const [askState, setAskState] = React.useState('')
   const [summarizing, setSummarizing] = React.useState(false)
@@ -118,8 +153,8 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
 
     book.loaded.navigation.then((nav) => {
       if (cancelled) return
-      const flat = (items: any[]): any[] =>
-        items.map((it: any) => ({ label: it.label.trim(), href: it.href, children: it.subitems ? flat(it.subitems) : [] }))
+      const flat = (items: any[]): TocItem[] =>
+        items.map((it: any) => ({ label: String(it.label || '').trim(), href: it.href, children: it.subitems ? flat(it.subitems) : [] }))
       setToc(flat(nav.toc))
     }).catch(() => {})
 
@@ -164,42 +199,33 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
       if (!cancelled) { setLoading(false); setError('EPUB 加载失败，请确认文件完整后重试。') }
     })
 
-    const showSelection = (next: Selection) => {
-      const previous = selectionRef.current
-      if (previous?.noting || (previous?.cfi === next.cfi && previous.text === next.text)) return
-      selectionRef.current = next
-      setSelection(next)
-      setNoteDraft('')
+    const updateSelection = (doc: Document, contents: any, chapter: string) => {
+      if (cancelled || selectionRef.current?.noting || mutationInFlight.current) return
+      const native = doc.getSelection()
+      if (!native || native.isCollapsed || !native.rangeCount) return
+      const text = native.toString().trim()
+      if (!text) return
+      try {
+        const range = native.getRangeAt(0)
+        const cfi = contents.cfiFromRange(range)
+        const frame = doc.defaultView?.frameElement?.getBoundingClientRect()
+        const stage = stageRef.current?.getBoundingClientRect()
+        const rects = Array.from(range.getClientRects()).filter(rect => rect.width > 0 && rect.height > 0)
+        const visible = frame && stage
+          ? rects.filter(rect => rect.right + frame.left > stage.left && rect.left + frame.left < stage.right &&
+            rect.bottom + frame.top > stage.top && rect.top + frame.top < stage.bottom).at(-1)
+          : undefined
+        const rect = visible && frame && stage ? {
+          left: visible.left + frame.left - stage.left,
+          top: visible.top + frame.top - stage.top,
+          bottom: visible.bottom + frame.top - stage.top,
+        } : undefined
+        if (selectionRef.current?.cfi !== cfi) setNoteDraft('')
+        select({ cfi, text: text.slice(0, 800), chapter, rect })
+      } catch { /* range changed during a page transition */ }
     }
 
-    rendition.on('selected', (cfiRange: string, contents: any) => {
-      try {
-        const text = contents.window.getSelection?.().toString?.() || ''
-        if (!text || !text.trim()) return
-        // 选中段在宿主中的位置（iframe 偏移 + 内容坐标）
-        let pos = null
-        try {
-          const sel = contents.window.getSelection()
-          const range = sel.rangeCount ? sel.getRangeAt(0) : null
-          const rect = range?.getBoundingClientRect?.()
-          const iframe = contents.element || contents.iframe
-          const iRect = iframe?.getBoundingClientRect?.() || { left: 0, top: 0 }
-          const stageRect = stageRef.current?.getBoundingClientRect?.() || { left: 0, top: 0 }
-          if (rect && rect.width > 0) {
-            pos = {
-              left: rect.left + iRect.left - stageRect.left,
-              top: rect.bottom + iRect.top - stageRect.top,
-              bottom: rect.top + iRect.top - stageRect.top,
-            }
-          }
-        } catch { /* ignore */ }
-        showSelection({ cfi: cfiRange, text: text.trim().slice(0, 800), pos })
-      } catch { /* ignore */ }
-    })
-
     rendition.on('relocated', (loc: any) => {
-      // 翻页后清除划词浮动条（位置已失效）
-      if (!selectionRef.current?.noting) setSelection(null)
       const cfi = loc?.start?.cfi || ''
       const href = loc?.start?.href || ''
       if (href) setChapterReady(true)
@@ -216,6 +242,12 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
 
     // 每章渲染后：重放高亮 + 手动绑定划词监听（epub.js selected 事件不可靠）
     const replayed = new Set()
+    const bound = new WeakSet<Document>()
+    rendition.hooks.content.register((contents: { document: Document }) => {
+      if (book.packaging?.metadata?.layout === 'pre-paginated') return
+      const { font, theme } = preferences.current
+      applyAppearance(contents.document, font, theme)
+    })
     rendition.on('rendered', (section: any, view: any) => {
       for (const a of annotationsRef.current) {
         if (replayed.has(a.cfi)) continue
@@ -224,65 +256,38 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
           replayed.add(a.cfi)
         } catch { /* 章节未就绪，等下次 rendered */ }
       }
-      // 划词监听：绑定内容窗口的 selectionchange
-      // （用 document 级标记：epub.js 翻页会替换 iframe 的 document，
-      //   新 document 必须重新绑定，否则翻页后划词不弹）
       const contents = view?.contents
-      if (!contents) return
-      try {
-        const doc = contents.window?.document
-        if (!doc || doc._dshbSelBound) return
-        doc._dshbSelBound = true
-        doc.addEventListener('keydown', (event: KeyboardEvent) => {
-          if (event.altKey || event.metaKey || event.ctrlKey) return
-          if (event.key === 'Escape') {
-            setImmersive(false)
-            onImmersiveChange?.(false)
-          } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-            event.preventDefault()
-            if (event.key === 'ArrowLeft') void rendition.prev()
-            else void rendition.next()
-          }
-        })
-        doc.addEventListener('selectionchange', () => {
-          try {
-            const sel = doc.defaultView?.getSelection()
-            if (!sel) return
-            // 点击正文导致选区塌陷 → 关闭浮动条
-            if (sel.isCollapsed) {
-              if (selectionRef.current && !selectionRef.current.noting) setSelection(null)
-              return
-            }
-            const text = sel.toString().trim()
-            if (!text) return
-            const range = sel.getRangeAt(0)
-            const cfi = typeof contents.cfiFromRange === 'function' ? contents.cfiFromRange(range) : null
-            if (!cfi) return
-            const rect = range.getBoundingClientRect()
-            const iframe = contents.element || contents.iframe
-            const iRect = iframe?.getBoundingClientRect?.() || { left: 0, top: 0 }
-            const stageRect = stageRef.current?.getBoundingClientRect?.() || { left: 0, top: 0 }
-            showSelection({
-              cfi,
-              text: text.slice(0, 800),
-              pos: rect && rect.width > 0 ? {
-                left: rect.left + iRect.left - stageRect.left,
-                top: rect.bottom + iRect.top - stageRect.top,
-                bottom: rect.top + iRect.top - stageRect.top,
-              } : null,
-            })
-          } catch { /* ignore */ }
-        })
-      } catch { /* ignore */ }
+      const doc: Document | undefined = contents?.document
+      if (!doc || bound.has(doc)) return
+      bound.add(doc)
+      let timer: number | undefined
+      const update = () => {
+        window.clearTimeout(timer)
+        timer = window.setTimeout(() => updateSelection(doc, contents, section.href), 90)
+      }
+      doc.addEventListener('selectionchange', update)
+      doc.addEventListener('pointerup', update)
+      doc.addEventListener('pointerdown', () => {
+        window.clearTimeout(timer)
+        if (!selectionRef.current?.noting && !mutationInFlight.current) select(null)
+      })
+      doc.addEventListener('keydown', (event: KeyboardEvent) => {
+        if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return
+        if (event.key === 'Escape') {
+          select(null)
+          setImmersive(false)
+          onImmersiveChange?.(false)
+        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault()
+          turnPage(event.key === 'ArrowLeft' ? -1 : 1)
+        }
+      })
     })
-
-    rendition.themes.fontSize(font + '%')
-    applyTheme(rendition, theme)
 
     // 点击浮动条以外的区域关闭（宿主部分）
     const onDocMouseDown = (e: MouseEvent): void => {
       if (selectionRef.current && !selectionRef.current.noting && selectionBarRef.current && !selectionBarRef.current.contains(e.target as Node)) {
-        setSelection(null)
+        select(null)
       }
     }
     document.addEventListener('mousedown', onDocMouseDown)
@@ -291,6 +296,7 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
     return () => {
       cancelled = true
       abort.abort()
+      cancelAnimationFrame(relayout.current ?? 0)
       window.removeEventListener('pagehide', flushProgress)
       flushProgress()
       document.removeEventListener('mousedown', onDocMouseDown)
@@ -303,60 +309,56 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bookId, url, flow, fetch, attempt])
 
-  function applyTheme(rendition: any, name: string): void {
-    try {
-      rendition.themes.register('night', {
-        body: { background: '#1c1c1c', color: '#d8d8d8' },
-        'a, a:visited': { color: '#7ab4e8' },
-        img: { filter: 'brightness(0.82) contrast(0.95)' },
-      })
-      rendition.themes.register('sepia', {
-        body: { background: '#f4ecd8', color: '#3d3325' },
-      })
-      rendition.themes.select(name === 'night' ? 'night' : name === 'sepia' ? 'sepia' : 'default')
-    } catch { /* ignore */ }
-  }
-
-  function changeFont(delta: number): void {
-    const next = Math.min(200, Math.max(80, font + delta))
-    setFont(next)
-    localStorage.setItem('dsh-book:font', String(next))
+  function setReadingAppearance(nextFont: number, nextTheme: ReadingTheme): void {
+    const font = Math.min(200, Math.max(80, nextFont))
+    const fontChanged = font !== preferences.current.font
+    preferences.current = { font, theme: nextTheme }
+    setFont(font)
+    setTheme(nextTheme)
+    localStorage.setItem('dsh-book:font', String(font))
+    localStorage.setItem('dsh-book:theme', nextTheme)
     const renderer = renditionRef.current
-    const anchor = renderer?.location?.start?.cfi
-    renderer?.themes.fontSize(next + '%')
-    if (anchor) void renderer.display(anchor).catch(() => {})
+    if (!renderer || bookRef.current?.packaging?.metadata?.layout === 'pre-paginated') return
+    const anchor = renderer.location?.start?.cfi
+    for (const content of renderer.getContents()) applyAppearance(content.document, font, nextTheme)
+    if (fontChanged && anchor) {
+      cancelAnimationFrame(relayout.current ?? 0)
+      relayout.current = requestAnimationFrame(() => {
+        if (renditionRef.current === renderer) void renderer.display(anchor).catch(() => {})
+      })
+    }
   }
 
-  function switchTheme(name: string): void {
-    setTheme(name)
-    localStorage.setItem('dsh-book:theme', name)
-    applyTheme(renditionRef.current, name)
+  function turnPage(direction: -1 | 1): void {
+    if (!selectionRef.current?.noting) select(null)
+    if (direction === -1) void renditionRef.current?.prev()
+    else void renditionRef.current?.next()
   }
 
   async function gotoHref(href: string): Promise<void> {
     const book = bookRef.current
+    const renderer = renditionRef.current
+    if (!book || !renderer) return
+    setMutationError('')
+    if (!selectionRef.current?.noting) select(null)
     try {
-      // 确保 spine 就绪（目录点击可能早于 spine 加载完成）
-      const spineObj = book?.spine?.spine?.length ? book.spine : await book?.loaded?.spine
-      const spine: any[] = spineObj?.spine || []
-      const clean = (h: string): string => String(h || '').split('#')[0].replace(/^\.\//, '').replace(/^\//, '')
-      const target = clean(href)
-      const idx = spine.findIndex((item: any) => {
-        const itemHref = clean(item.href)
-        return itemHref === target || itemHref.endsWith('/' + target) || target.endsWith('/' + itemHref)
-      })
-      if (idx >= 0) {
-        const item = spine[idx]
-        // 章节 CFI 基址定位最精确（epubcfi(/6/8!)）；无则用 index
-        if (item?.cfiBase) {
-          renditionRef.current?.display(item.cfiBase)
-        } else {
-          renditionRef.current?.display(idx)
-        }
-        return
-      }
-    } catch { /* fallback to href */ }
-    renditionRef.current?.display(href)
+      const spine = await book.loaded.spine
+      const pack = book.packaging
+      const target = resolveTocTarget(href, spine.spineItems, pack.navPath || pack.ncxPath || '', book.path?.path || '/')
+      if (!target) throw new Error('找不到目录指向的章节。')
+      const { item, fragment } = target
+      if (fragment) {
+        const root = await item.load(book.load.bind(book))
+        const doc = root.ownerDocument
+        const anchor = doc.getElementById(fragment) || Array.from(doc.getElementsByName(fragment))[0]
+        if (!anchor) throw new Error('找不到目录指向的小节。')
+        if (renditionRef.current !== renderer) return
+        await renderer.display(item.cfiFromElement(anchor))
+      } else if (renditionRef.current === renderer) await renderer.display(item.index)
+      if (renditionRef.current === renderer) setActiveToc(href)
+    } catch (error) {
+      if (renditionRef.current === renderer) setMutationError((error as Error).message || '目录跳转失败。')
+    }
   }
 
   async function toggleFullscreen() {
@@ -376,7 +378,8 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
 
   // ── 标注（高亮 + 备注）────────────────────────────────
   async function annotationChange(data: { action: string; cfi: string; text?: string; note?: string }): Promise<boolean> {
-    if (saving) return false
+    if (mutationInFlight.current) return false
+    mutationInFlight.current = true
     setSaving(true)
     setMutationError('')
     try {
@@ -387,22 +390,26 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
     } catch (failure) {
       setMutationError((failure as Error).message || '保存失败，请重试。')
       return false
-    } finally { setSaving(false) }
+    } finally { mutationInFlight.current = false; setSaving(false) }
   }
 
   async function saveHighlight(withNote = false): Promise<void> {
-    if (!selection) return
-    const { cfi, text } = selection
-    if (await annotationChange({ action: 'add', cfi, text, note: withNote ? noteDraft.trim() : '' })) {
-      setSelection(null)
+    const current = selectionRef.current
+    if (!current) return
+    const { cfi, text } = current
+    const existing = annotationsRef.current.some(annotation => annotation.cfi === cfi)
+    if (await annotationChange({ action: existing ? 'update' : 'add', cfi, text, note: withNote ? noteDraft.trim() : '' })) {
+      if (selectionRef.current?.cfi === cfi) select(null)
       setNoteDraft('')
+      setFeedback(withNote ? '已保存备注' : '已标注')
     }
   }
 
   async function removeHighlight(cfi: string): Promise<void> {
     if (await annotationChange({ action: 'remove', cfi })) {
       renditionRef.current?.annotations.remove(cfi, 'highlight')
-      setSelection(null)
+      if (selectionRef.current?.cfi === cfi) select(null)
+      setFeedback('已移除标注')
     }
   }
 
@@ -425,33 +432,32 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
     }
     try {
       await navigator.clipboard.writeText(lines.join('\n'))
-      setAskState('sent')
-      setTimeout(() => setAskState(''), 2500)
+      setFeedback('已复制阅读笔记')
     } catch { /* ignore */ }
   }
 
   // ── 书签 ──────────────────────────────────────────────
   async function addBookmark(): Promise<void> {
-    const loc = renditionRef.current?.currentLocation?.()
+    const loc = renditionRef.current?.location ?? await renditionRef.current?.currentLocation?.()
     const cfi = selection?.cfi || loc?.start?.cfi || ''
     const pct = loc?.start?.percentage || 0
     if (!cfi) return
     const item = { cfi, label: selection?.text?.slice(0, 30) || `${t('reader.chapter', '第')} ${Math.round(pct * 100)}%`, percent: pct }
-    await changeBookmark({ action: 'add', ...item })
-    setSelection(null)
+    if (await changeBookmark({ action: 'add', ...item })) { select(null); setFeedback('已添加书签') }
   }
 
   function removeBookmark(cfi: string): void {
     void changeBookmark({ action: 'remove', cfi })
   }
 
-  async function changeBookmark(data: object): Promise<void> {
+  async function changeBookmark(data: object): Promise<boolean> {
     setMutationError('')
     try {
       const { bookmarks } = await responseJson<{ bookmarks: BookmarkData[] }>(
         await fetch(bookRoute(bookId, 'bookmarks'), postJson(data)))
       setBookmarks(bookmarks)
-    } catch (error) { setMutationError((error as Error).message || '书签保存失败') }
+      return true
+    } catch (error) { setMutationError((error as Error).message || '书签保存失败'); return false }
   }
 
   async function sendDraft(): Promise<void> {
@@ -473,11 +479,12 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
   function askAI(): void {
     if (!selection) return
     setAskState('')
-    const chapter = renditionRef.current?.location?.start?.href || ''
+    const chapter = selection.chapter
     setAiDraft({
       scope: '解释选段', excerpt: selection.text,
       prompt: `我正在读《${title}》。章节文件：${chapter}，原文定位：${selection.cfi}。请解释这段文字并区分原文和推断。\n\n${selection.text}`,
     })
+    select(null)
   }
 
   async function summarizeChapter(): Promise<void> {
@@ -504,29 +511,38 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
 
   useReadingTimer(bookId, !loading && !error)
 
-  const isSelectedHighlighted = selection && annotations.some((a) => a.cfi === selection.cfi)
+  const selectedAnnotation = selection && annotations.find(item => item.cfi === selection.cfi)
+  const tocList = (items: TocItem[]) => (
+    <ul>{items.map((item, index) => <li key={item.href + ':' + index}>
+      <button aria-current={item.href === activeToc ? 'location' : undefined} onClick={() => void gotoHref(item.href)}>
+        {item.label || `第 ${index + 1} 节`}
+      </button>
+      {item.children.length > 0 && tocList(item.children)}
+    </li>)}</ul>
+  )
 
   return (
-    <div className={'dshb-reader' + (immersive ? ' immersive' : '') + (isFullscreen ? ' fullscreen' : '') + ' flow-' + flow}
+    <div data-reading-theme={theme} className={'dshb-reader' + (immersive ? ' immersive' : '') + (isFullscreen ? ' fullscreen' : '') + ' flow-' + flow}
       tabIndex={0} aria-label={title} onKeyDown={event => {
         if ((event.target as HTMLElement).matches('input, textarea, select, [contenteditable]')) return
         if (event.key === 'Escape') {
           if (aiDraft) setAiDraft(null)
+          else select(null)
           if (immersive) { setImmersive(false); onImmersiveChange?.(false) }
         }
         if (!event.altKey && !event.metaKey && !event.ctrlKey && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
           event.preventDefault()
-          if (event.key === 'ArrowLeft') void renditionRef.current?.prev()
-          else void renditionRef.current?.next()
+          turnPage(event.key === 'ArrowLeft' ? -1 : 1)
         }
       }}>
       {!immersive && (
         <div className="dshb-reader-toolbar">
           <button
-            className={'dshb-toc-open' + (tocOpen ? ' active' : '')}
+            className={'dshb-shelf-btn dshb-toc-open' + (tocOpen ? ' active' : '')}
+            aria-expanded={tocOpen}
             onClick={() => setTocOpen((v) => !v)}
             title={tocOpen ? t('reader.tocClose', '收起目录') : t('reader.toc', '目录')}>
-            {tocOpen ? <PanelLeftClose size={15} /> : <PanelLeftOpen size={15} />}
+            {tocOpen ? <PanelLeftClose size={14} /> : <PanelLeftOpen size={14} />}
           </button>
           <span className="dshb-reader-title" title={title}>{title}</span>
           <span className="dshb-reader-progress">{progress}</span>
@@ -543,8 +559,8 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
               className={annotationPanelOpen || annotations.length ? 'active' : ''}>
               <Highlighter size={15} />
             </button>
-            <button onClick={() => renditionRef.current?.prev()} title={t('reader.prev', '上一页')}><ChevronLeft size={15} /></button>
-            <button onClick={() => renditionRef.current?.next()} title={t('reader.next', '下一页')}><ChevronRight size={15} /></button>
+            <button onClick={() => turnPage(-1)} title={t('reader.prev', '上一页')}><ChevronLeft size={15} /></button>
+            <button onClick={() => turnPage(1)} title={t('reader.next', '下一页')}><ChevronRight size={15} /></button>
             <button onClick={() => showAppearance(value => !value)} aria-expanded={appearance} aria-label="排版" title="排版"><Type size={16} /></button>
             <button onClick={summarizeChapter} aria-label="总结本章" title="总结本章" disabled={summarizing || !chapterReady}>
               <Sparkles size={15} />
@@ -561,6 +577,7 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
         </div>
       )}
 
+      <span className="dshb-sr-only" role="status">{feedback}</span>
       {mutationError && <div role="alert" className="dshb-conn-error">{mutationError} <button onClick={() => setMutationError('')}>关闭</button></div>}
       {askState === 'sent' && !aiDraft && <div className="dshb-reader-feedback" role="status">已发送到所选会话 <button onClick={() => setAskState('')}>关闭</button></div>}
       {aiDraft && <div className="dshb-ai-draft">
@@ -576,57 +593,24 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
         {askState === 'error' && <span role="alert">发送失败，可以重试。</span>}
       </div>}
       {appearance && !immersive && <div className="dshb-reading-settings" aria-label="阅读排版">
-            <button onClick={() => changeFont(-10)} title={t('reader.fontDec', '减小字号')}><Minus size={15} /></button>
-            <button
-              className={'dshb-font-value' + (fontPanelOpen ? ' active' : '')}
-              onClick={() => setFontPanelOpen((v) => !v)}
-              title={t('reader.fontSize', '字体大小')}>
-              <Type size={14} />
-              <span className="dshb-font-num">{font}%</span>
-            </button>
-            <button onClick={() => changeFont(10)} title={t('reader.fontInc', '增大字号')}><Plus size={15} /></button>
-            <button
-              className={theme === 'night' ? 'active' : ''}
-              onClick={() => switchTheme(theme === 'night' ? 'light' : 'night')}
-              title={t('reader.night', '夜间模式')}>
-              {theme === 'night' ? <Sun size={15} /> : <Moon size={15} />}
-            </button>
-            <button
-              className={theme === 'sepia' ? 'active' : ''}
-              onClick={() => switchTheme(theme === 'sepia' ? 'light' : 'sepia')}
-              title={t('reader.sepia', '护眼模式')}>
-              <Palette size={15} />
-            </button>
-            <button
-              onClick={() => setFlow((f) => {
-                const next = f === 'paginated' ? 'scrolled' : 'paginated'
-                localStorage.setItem('dsh-book:flow', next)
-                return next
-              })}
-              title={flow === 'paginated' ? t('reader.scroll', '上下滚动') : t('reader.page', '左右翻页')}
-              className={flow === 'scrolled' ? 'active' : ''}>
-              {flow === 'paginated' ? <MoveVertical size={15} /> : <MoveHorizontal size={15} />}
-            </button>
-      </div>}
-      {fontPanelOpen && (
-        <div className="dshb-font-panel">
-          <div className="dshb-font-presets">
-            {[80, 100, 120, 150, 180, 200].map((v) => (
-              <button key={v} className={font === v ? 'active' : ''} onClick={() => changeFont(v - font)}>{v}%</button>
-            ))}
-          </div>
-          <input
-            type="range" min={80} max={200} step={5} value={font}
-            onChange={(e) => {
-              const v = Number(e.target.value)
-              setFont(v)
-              localStorage.setItem('dsh-book:font', String(v))
-              renditionRef.current?.themes.fontSize(v + '%')
-            }}
-          />
-          <div className="dshb-font-current">{font}%</div>
+        <div className="dshb-type-settings">
+          <button onClick={() => setReadingAppearance(font - 10, theme)} aria-label="减小字号" disabled={font <= 80}><Minus size={15} /></button>
+          <label>全书字号 <input aria-label="全书字号" type="range" min={80} max={200} step={5} value={font}
+            onChange={event => setReadingAppearance(Number(event.target.value), theme)} /></label>
+          <output>{font}%</output>
+          <button onClick={() => setReadingAppearance(font + 10, theme)} aria-label="增大字号" disabled={font >= 200}><Plus size={15} /></button>
         </div>
-      )}
+        <div className="dshb-type-settings" role="group" aria-label="全书配色">
+          <button aria-pressed={theme === 'light'} onClick={() => setReadingAppearance(font, 'light')}><Sun size={14} /> 白天</button>
+          <button aria-pressed={theme === 'sepia'} onClick={() => setReadingAppearance(font, 'sepia')}><Palette size={14} /> 护眼</button>
+          <button aria-pressed={theme === 'night'} onClick={() => setReadingAppearance(font, 'night')}><Moon size={14} /> 夜间</button>
+        </div>
+        <button aria-pressed={flow === 'scrolled'} onClick={() => {
+          const next = flow === 'paginated' ? 'scrolled' : 'paginated'
+          localStorage.setItem('dsh-book:flow', next)
+          setFlow(next)
+        }}>{flow === 'paginated' ? <MoveHorizontal size={15} /> : <MoveVertical size={15} />}{flow === 'paginated' ? '分页' : '滚动'}</button>
+      </div>}
 
       {bookmarkPanelOpen && (
         <div className="dshb-bookmark-panel">
@@ -691,22 +675,7 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
             <div className="dshb-toc-head-row">
               <span className="dshb-toc-head">{t('reader.toc', '目录')}</span>
             </div>
-            {toc.length ? (
-              <ul>
-                {toc.map((it, i) => (
-                  <li key={i}>
-                    <button onClick={() => gotoHref(it.href)}>{it.label || `${t('reader.chapter', '第')} ${i + 1} ${t('reader.section', '节')}`}</button>
-                    {it.children?.length > 0 && (
-                      <ul>
-                        {it.children.map((c, j) => (
-                          <li key={j}><button onClick={() => gotoHref(c.href)}>{c.label}</button></li>
-                        ))}
-                      </ul>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            ) : (
+            {toc.length ? tocList(toc) : (
               <div className="dshb-toc-empty">{t('reader.tocEmpty', '正在加载目录…')}</div>
             )}
           </div>
@@ -727,32 +696,25 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
             <div
               ref={selectionBarRef}
               className="dshb-selection-bar"
-              style={selection.pos ? (() => {
-                const stage = stageRef.current
-                const barH = 58
-                const stageH = stage?.clientHeight || 600
-                const flip = selection.pos.top + barH > stageH
-                return {
-                  position: 'absolute',
-                  left: Math.min(Math.max(selection.pos.left, 8), (stage?.clientWidth || 800) - 340),
-                  top: flip ? undefined : selection.pos.top + 8,
-                  bottom: flip ? stageH - selection.pos.bottom + 8 : undefined,
-                }
-              })() : { position: 'absolute', left: 12, bottom: 12 }}
+              role="group" aria-label="选中文本操作"
+              style={menuStyle}
+              onMouseDown={event => {
+                if (event.target instanceof Element && event.target.closest('button') && !selection.noting) event.preventDefault()
+              }}
             >
               <span className="dshb-selection-text">“{selection.text.slice(0, 60)}{selection.text.length > 60 ? '…' : ''}”</span>
               <div className="dshb-selection-actions">
-                {isSelectedHighlighted ? (
-                  <button onClick={() => removeHighlight(selection.cfi)} title={t('reader.unhighlight', '取消高亮')}><Highlighter size={14} /> {t('reader.unhighlight', '取消高亮')}</button>
+                {selectedAnnotation ? (
+                  <button disabled={saving} onClick={() => removeHighlight(selection.cfi)} title={t('reader.unhighlight', '取消高亮')}><Highlighter size={14} /> {t('reader.unhighlight', '取消高亮')}</button>
                 ) : (
-                  <button onClick={() => saveHighlight(false)} title={t('reader.highlight', '高亮')}><Highlighter size={14} /> {t('reader.highlight', '高亮')}</button>
+                  <button disabled={saving} onClick={() => saveHighlight(false)} title={t('reader.highlight', '高亮')}><Highlighter size={14} /> 标注</button>
                 )}
                 <button
                   onClick={() => {
                     if (selection.noting) return
-                    const editor = { ...selection, noting: true }
-                    selectionRef.current = editor
-                    setSelection(editor)
+                    setNoteDraft(selectedAnnotation?.note || '')
+                    setMutationError('')
+                    select({ ...selection, noting: true })
                   }}
                   title={t('reader.note', '备注')}>
                   <StickyNote size={14} /> {t('reader.note', '备注')}
@@ -760,7 +722,7 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
                 <button onClick={addBookmark} title={t('reader.addBookmark', '书签')}><Bookmark size={14} /></button>
                 <button onClick={askAI} title={t('reader.askAI', '问 AI')}><MessageSquare size={14} /> {t('reader.askAI', '问 AI')}</button>
                 <button onClick={() => navigator.clipboard?.writeText(selection.text)} title={t('reader.copy', '复制')}><Copy size={14} /></button>
-                <button className="dshb-selection-close" onClick={() => setSelection(null)}><X size={14} /></button>
+                <button className="dshb-selection-close" onClick={() => select(null)} aria-label="关闭选区操作"><X size={14} /></button>
               </div>
               {selection.noting && (
                 <div className="dshb-note-editor">
@@ -772,13 +734,11 @@ export function EpubReader({ bookId, title, url, sessions, onImmersiveChange }: 
                     onChange={(e) => setNoteDraft(e.target.value)}
                     onKeyDown={(e) => { if (e.key === 'Enter') saveHighlight(true) }}
                   />
-                  <button onClick={() => saveHighlight(true)}>{t('reader.noteSave', '保存')}</button>
-                  <button onClick={() => setSelection({ ...selection, noting: false })}><XCircle size={14} /></button>
+                  <button disabled={saving} onClick={() => saveHighlight(true)}>{t('reader.noteSave', '保存')}</button>
+                  <button aria-label="取消编辑备注" onClick={() => select({ ...selection, noting: false })}><XCircle size={14} /></button>
                 </div>
               )}
-              {askState && <div className={'dshb-ask-state ' + askState}>
-                {askState === 'asking' ? t('reader.asking', '发送中…') : askState === 'sent' ? t('reader.sent', '已发送给 AI') : t('reader.askFail', '发送失败')}
-              </div>}
+            </div>}
             </div>
           )}
         </div>
