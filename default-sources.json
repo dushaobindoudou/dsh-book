@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "updatedAt": "",
+  "source": "https://raw.githubusercontent.com/dushaobindoudou/dsh-book/main/sources.json",
+  "mirrors": [
+    {
+      "base": "https://z-lib.sk",
+      "name": "Z-Library (z-lib.sk)",
+      "challenge": true,
+      "searchStyle": "query",
+      "enabled": true,
+      "note": "官方镜像，DiamWall 反爬需浏览器验证（zlibCookie）"
+    },
+    {
+      "base": "https://z-lib.id",
+      "name": "Z-Library (z-lib.id)",
+      "challenge": false,
+      "searchStyle": "query",
+      "enabled": true,
+      "note": "第三方克隆站，仅作搜索兜底，勿登录"
+    },
+    {
+      "base": "https://zlib.li",
+      "name": "Z-Library (zlib.li)",
+      "challenge": true,
+      "searchStyle": "path",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">书房</title>
+  <rect x="2" y="2" width="92" height="92" rx="23" fill="#173B36"/>
+  <path fill="#F5E9CF" d="M17 28c10-2 21 1 28 7v38c-8-6-18-9-28-7V28Z"/>
+  <path fill="#E9D0A2" d="M51 35c7-6 18-9 28-7v38c-10-2-20 1-28 7V35Z"/>
+  <path fill="#C25B46" d="M62 26c4-2 7-3 11-3v28l-5.5-4-5.5 6V26Z"/>
+</svg>

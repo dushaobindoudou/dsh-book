@@ -1,0 +1,8 @@
+# dsh-book bundle patch: mount one plugin row.
+- insert:
+    - id: book
+      name: dsh-book
+      config:
+        dataDir: '~/.dsh-book'
+        proxy: 'http://127.0.0.1:7890'
+        readerPort: 0

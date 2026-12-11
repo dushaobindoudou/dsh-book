@@ -1,0 +1,86 @@
+{
+  "name": "dsh-book",
+  "version": "0.1.0",
+  "description": "Personal book library for the DeepSeek Harness (dsh): chat-driven book collection (like WeRead), Z-Library mirror search & download, and a local reader for EPUB/PDF/TXT. Tools: book_list, book_add, book_search, book_download, book_read, book_remove.",
+  "license": "MIT",
+  "author": "dushaobindoudou",
+  "type": "module",
+  "main": "./lib/host/index.js",
+  "exports": {
+    ".": "./lib/host/index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "lib/host",
+    "lib/shared",
+    "skills",
+    "client.js",
+    "src",
+    "scripts",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "locale",
+    "default-sources.json",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis-plugin",
+    "books",
+    "reading",
+    "epub",
+    "library"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-api-session-controller"
+      ]
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.18.4",
+    "epubjs": "^0.3.93",
+    "fflate": "^0.8.2",
+    "lucide-react": "^1.89.0",
+    "pdfjs-dist": "^6.5.438",
+    "proper-lockfile": "^4.1.2",
+    "undici": "^8.14.1"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/proper-lockfile": "^4.1.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "build:watch": "node scripts/build-client.mjs --watch",
+    "typecheck": "tsc -p tsconfig.host.json && tsc -p tsconfig.client.json",
+    "typecheck:host": "tsc -p tsconfig.host.json",
+    "test": "node --test test/smoke.test.mjs test/regression.test.mjs"
+  },
+  "overrides": {
+    "@xmldom/xmldom": "^0.9.12"
+  }
+}
