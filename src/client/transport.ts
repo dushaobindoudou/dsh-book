@@ -31,8 +31,10 @@ export function useReaderFetch(): ReaderFetch {
 
 export async function responseJson<T>(response: Response): Promise<T> {
   if (!response.ok) {
-    const detail = await response.json().catch(() => null)
-    throw new Error(detail?.error || '阅读服务请求失败（' + response.status + '）')
+    const text = await response.text().catch(() => '')
+    let detail: { error?: string } | null = null
+    try { detail = JSON.parse(text) } catch { /* 网关可能返回纯文本错误 */ }
+    throw new Error(detail?.error || text.trim().slice(0, 200) || '阅读服务请求失败（' + response.status + '）')
   }
   return response.json()
 }

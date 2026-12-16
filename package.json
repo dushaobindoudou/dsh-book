@@ -1,6 +1,6 @@
 {
   "name": "dsh-book",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Personal book library for the DeepSeek Harness (dsh): chat-driven book collection (like WeRead), Z-Library mirror search & download, and a local reader for EPUB/PDF/TXT. Tools: book_list, book_add, book_search, book_download, book_read, book_remove.",
   "license": "MIT",
   "author": "dushaobindoudou",

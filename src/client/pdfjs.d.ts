@@ -4,6 +4,7 @@ declare module 'pdfjs-dist/build/pdf.mjs' {
     constructor(length: number, initialData: Uint8Array, progressiveDone: boolean)
     requestDataRange(begin: number, end: number): void
     onDataRange(begin: number, chunk: Uint8Array): void
+    abort(): void
   }
   export function getDocument(src: unknown): { promise: Promise<any>; destroy(): Promise<void> }
 }

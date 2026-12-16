@@ -7089,7 +7089,7 @@ var require_path = __commonJS({
           return ".";
         }
       },
-      normalize: function normalize(path5) {
+      normalize: function normalize2(path5) {
         assertPath(path5);
         if (path5.length === 0)
           return ".";
@@ -7407,12 +7407,12 @@ var require_svg = __commonJS({
     Object.defineProperty(exports, "__esModule", {
       value: true
     });
-    exports.createElement = createElement9;
-    function createElement9(name) {
+    exports.createElement = createElement11;
+    function createElement11(name) {
       return document.createElementNS("http://www.w3.org/2000/svg", name);
     }
     exports.default = {
-      createElement: createElement9
+      createElement: createElement11
     };
   }
 });
@@ -14655,7 +14655,7 @@ var require_jszip = __commonJS({
           var used = 0;
           var huff = 0;
           var incr;
-          var fill;
+          var fill2;
           var low;
           var mask;
           var next;
@@ -14755,12 +14755,12 @@ var require_jszip = __commonJS({
               here_val = 0;
             }
             incr = 1 << len - drop;
-            fill = 1 << curr;
-            min = fill;
+            fill2 = 1 << curr;
+            min = fill2;
             do {
-              fill -= incr;
-              table2[next + (huff >> drop) + fill] = here_bits << 24 | here_op << 16 | here_val | 0;
-            } while (fill !== 0);
+              fill2 -= incr;
+              table2[next + (huff >> drop) + fill2] = here_bits << 24 | here_op << 16 | here_val | 0;
+            } while (fill2 !== 0);
             incr = 1 << len - 1;
             while (huff & incr) {
               incr >>= 1;
@@ -17785,7 +17785,7 @@ __export(index_exports, {
   inject: () => inject
 });
 module.exports = __toCommonJS(index_exports);
-var React5 = __toESM(require("react"), 1);
+var React7 = __toESM(require("react"), 1);
 
 // src/client/styles.css
 var styles_default = `/* dsh-book \u4E66\u623F\u5DE5\u4F5C\u53F0\u6837\u5F0F
@@ -17801,12 +17801,24 @@ var styles_default = `/* dsh-book \u4E66\u623F\u5DE5\u4F5C\u53F0\u6837\u5F0F
   flex-direction: column;
   background: var(--dsw-alias-bg-base);
   color: var(--dsw-alias-label-primary);
+  font-family: var(--dsw-font-family, inherit);
   font-size: 14px;
+  /* \u8DDF\u968F DSH \u7684\u6D45\u8272/\u6697\u9ED1\u4E3B\u9898\uFF0C\u539F\u751F select\u3001\u6EDA\u52A8\u6761\u3001\u6309\u94AE\u624D\u4E0D\u4F1A\u5728\u6697\u8272\u4E0B\u53D8\u767D */
   color-scheme: light;
+  /* \u6697\u8272\u4E3B\u9898\u4E0B brand-primary \u662F\u8FD1\u767D\u8272\uFF0C\u7528\u5B83\u505A\u6309\u94AE\u5E95\u8272\u4F1A\u51FA\u73B0\u767D\u5E95\u767D\u5B57\uFF1B\u7EDF\u4E00\u7528\u84DD\u8272\u4FE1\u606F\u586B\u5145 */
+  --dshb-accent: var(--dsw-alias-button-info-fill, #4176e6);
+  --dshb-accent-ink: #ffffff;
+  --dshb-focus: var(--dsw-alias-brand-primary);
 }
 
-/* \u6697\u9ED1\u6A21\u5F0F\u663E\u5F0F\u8986\u76D6\uFF1A\u4E0D\u4F9D\u8D56 alias token \u662F\u5426\u751F\u6548\uFF0C\u53CC\u4FDD\u9669 */
-body[data-ds-dark-theme] .dshb-app { color-scheme: dark; }
+body[data-ds-dark-theme] .dshb-app,
+html[data-ds-dark-theme] .dshb-app { color-scheme: dark; }
+
+/* \u4E0B\u62C9\u9009\u9879\u4E5F\u7528\u4E3B\u9898 token\uFF0C\u907F\u514D\u7CFB\u7EDF\u9ED8\u8BA4\u7684\u767D\u5E95\u9ED1\u5B57 */
+.dshb-app select option {
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+}
 
 .dshb-topbar {
   display: flex;
@@ -17836,13 +17848,76 @@ body[data-ds-dark-theme] .dshb-app { color-scheme: dark; }
 .dshb-search {
   box-sizing: border-box;
   width: 100%;
-  padding: 6px 10px 6px 30px;
+  padding: 6px 30px 6px 30px;
   border: 1px solid var(--dsw-alias-border-l1);
-  border-radius: 8px;
+  border-radius: var(--dsw-radius-md, 8px);
   background: var(--dsw-alias-bg-layer-2);
   color: var(--dsw-alias-label-primary);
   font-size: 13px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
 }
+
+.dshb-search:focus {
+  border-color: var(--dsw-alias-brand-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-brand-primary) 18%, transparent);
+}
+
+.dshb-search-clear {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+}
+
+.dshb-search-clear:hover { background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); }
+
+.dshb-search-count {
+  position: absolute;
+  right: 31px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-layer-1, rgba(127,127,127,.12));
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--dsw-alias-label-secondary);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.dshb-search-wrap.has-query .dshb-search { padding-right: 86px; }
+
+.dshb-mark {
+  padding: 0 1px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary, #f5c542) 45%, transparent);
+  color: inherit;
+}
+
+.dshb-search-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 12px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 13px;
+  text-align: center;
+}
+
+.dshb-search-empty .dshb-primary { margin-top: 0; }
 
 .dshb-search-icon {
   position: absolute;
@@ -17858,7 +17933,7 @@ body[data-ds-dark-theme] .dshb-app { color-scheme: dark; }
 .dshb-topbar select {
   padding: 6px 8px;
   border: 1px solid var(--dsw-alias-border-l1);
-  border-radius: 8px;
+  border-radius: var(--dsw-radius-md, 8px);
   background: var(--dsw-alias-bg-layer-2);
   color: var(--dsw-alias-label-primary);
   font-size: 13px;
@@ -17867,15 +17942,23 @@ body[data-ds-dark-theme] .dshb-app { color-scheme: dark; }
 .dshb-refresh {
   padding: 6px 14px;
   border: none;
-  border-radius: 8px;
-  background: var(--dsw-alias-brand-primary);
-  color: #ffffff;
+  border-radius: var(--dsw-radius-md, 8px);
+  background: var(--dshb-accent);
+  color: var(--dshb-accent-ink);
   font-size: 13px;
   cursor: pointer;
 }
 
 .dshb-refresh:hover { opacity: 0.9; }
 .dshb-refresh:disabled { opacity: 0.5; cursor: default; }
+
+.dshb-topbar-actions {
+  margin-inline-start: auto;
+  display: flex;
+  gap: 6px;
+  flex: none;
+  align-items: center;
+}
 
 .dshb-icon-btn {
   width: 32px;
@@ -17884,7 +17967,7 @@ body[data-ds-dark-theme] .dshb-app { color-scheme: dark; }
   align-items: center;
   justify-content: center;
   border: 1px solid var(--dsw-alias-border-l1);
-  border-radius: 8px;
+  border-radius: var(--dsw-radius-md, 8px);
   background: var(--dsw-alias-bg-layer-2);
   color: var(--dsw-alias-label-primary);
   cursor: pointer;
@@ -17916,18 +17999,34 @@ body[data-ds-dark-theme] .dshb-app { color-scheme: dark; }
   display: flex;
   flex-direction: column;
   min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
   border-right: 1px solid var(--dsw-alias-border-l1);
   background: var(--dsw-alias-bg-base);
 }
 
+.dshb-shelf::-webkit-scrollbar { width: 8px; }
+.dshb-shelf::-webkit-scrollbar-thumb {
+  background: var(--dsw-alias-border-l1);
+  border-radius: 4px;
+}
+.dshb-shelf::-webkit-scrollbar-thumb:hover { background: var(--dsw-alias-border-l2); }
+
 .dshb-shelf-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 8px 10px;
   border-bottom: 1px solid var(--dsw-alias-border-l1);
+  background: var(--dsw-alias-bg-base);
   flex: none;
 }
+
+.dshb-shelf > .dshb-group:last-child { padding-bottom: 16px; }
 
 .dshb-shelf-title {
   display: flex;
@@ -18012,8 +18111,9 @@ body[data-ds-dark-theme] .dshb-app { color-scheme: dark; }
 }
 
 .dshb-item {
+  position: relative;
   padding: 9px 10px;
-  border-radius: 10px;
+  border-radius: var(--dsw-radius-lg, 10px);
   cursor: pointer;
   margin-bottom: 4px;
 }
@@ -18029,6 +18129,7 @@ body[data-ds-dark-theme] .dshb-app { color-scheme: dark; }
   display: flex;
   align-items: flex-start;
   gap: 5px;
+  padding-right: 26px;
 }
 
 .dshb-item-icon {
@@ -18082,6 +18183,7 @@ body[data-ds-dark-theme] .dshb-app { color-scheme: dark; }
 /* \u2500\u2500 \u9605\u8BFB\u5668 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
 
 .dshb-reader {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -18107,22 +18209,37 @@ body[data-ds-dark-theme] .dshb-app { color-scheme: dark; }
 }
 
 .dshb-reader-progress {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: none;
+  height: 28px;
+  line-height: 28px;
   font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   color: var(--dsw-alias-label-secondary);
-  min-width: 44px;
+  min-width: 52px;
   text-align: right;
 }
 
 .dshb-reader-actions {
+  margin-inline-start: auto;
   display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 4px;
 }
 
+.dshb-reader-title { min-width: 0; }
+
 .dshb-reader-actions button {
+  box-sizing: border-box;
   min-width: 30px;
   height: 28px;
   padding: 0 8px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--dsw-alias-border-l1);
@@ -18131,6 +18248,20 @@ body[data-ds-dark-theme] .dshb-app { color-scheme: dark; }
   color: var(--dsw-alias-label-primary);
   cursor: pointer;
   font-size: 12.5px;
+  line-height: 1;
+}
+
+.dshb-reader-actions select {
+  box-sizing: border-box;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 7px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  font-size: 12.5px;
+  line-height: 26px;
+  cursor: pointer;
 }
 
 .dshb-reader-actions button:hover { border-color: var(--dsw-alias-border-l2); }
@@ -18229,7 +18360,7 @@ body[data-ds-dark-theme] .dshb-app { color-scheme: dark; }
 .dshb-pdf {
   flex: 1;
   min-height: 0;
-  background: #525659;
+  background: var(--dsw-alias-bg-layer-2);
 }
 
 .dshb-pdf iframe {
@@ -18264,7 +18395,7 @@ body[data-ds-dark-theme] .dshb-app { color-scheme: dark; }
 .dshb-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: var(--dsw-alias-bg-mask-3, rgba(0, 0, 0, 0.45));
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -18277,11 +18408,35 @@ body[data-ds-dark-theme] .dshb-app { color-scheme: dark; }
   max-height: 80vh;
   display: flex;
   flex-direction: column;
-  border-radius: 14px;
+  border-radius: var(--dsw-radius-xl, 14px);
   background: var(--dsw-alias-bg-overlay);
   color: var(--dsw-alias-label-primary);
   border: 1px solid var(--dsw-alias-border-l1);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* \u6697\u8272\u4E3B\u9898\u4E0B\u5F39\u7A97\u4F7F\u7528\u7EAF\u9ED1\u9762\u677F\uFF0C\u800C\u4E0D\u662F DSH \u7684\u4E2D\u7070 overlay token */
+body[data-ds-dark-theme] .dshb-modal {
+  background: #000;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+body[data-ds-dark-theme] .dshb-browse-confirm,
+body[data-ds-dark-theme] .dshb-item-menu {
+  background: #000;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+body[data-ds-dark-theme] .dshb-primary {
+  color: #fff;
+}
+body[data-ds-dark-theme] .dshb-modal-head button,
+body[data-ds-dark-theme] .dshb-browse-bar .dshb-ghost-btn,
+body[data-ds-dark-theme] .dshb-browse-notice button,
+body[data-ds-dark-theme] .dshb-browse-confirm-actions button,
+body[data-ds-dark-theme] .dshb-result-actions .dshb-ghost-btn {
+  background: #16171a;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f2f3f5;
 }
 
 .dshb-modal-head {
@@ -18339,7 +18494,7 @@ body[data-ds-dark-theme] .dshb-app { color-scheme: dark; }
 
 .dshb-sources-list {
   border: 1px solid var(--dsw-alias-border-l1);
-  border-radius: 10px;
+  border-radius: var(--dsw-radius-lg, 10px);
   overflow: hidden;
   margin-bottom: 12px;
 }
@@ -18378,32 +18533,6 @@ body[data-ds-dark-theme] .dshb-app { color-scheme: dark; }
   line-height: 1.5;
 }
 
-/* \u2500\u2500 \u6697\u9ED1\u6A21\u5F0F\u663E\u5F0F\u8986\u76D6\uFF08body[data-ds-dark-theme]\uFF09\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
-body[data-ds-dark-theme] .dshb-topbar { background: #1e1e20; border-bottom-color: #333438; }
-body[data-ds-dark-theme] .dshb-list { background: #151517; border-right-color: #333438; }
-body[data-ds-dark-theme] .dshb-item:hover { background: #26262a; }
-body[data-ds-dark-theme] .dshb-item.active { background: #2a2f45; }
-body[data-ds-dark-theme] .dshb-search,
-body[data-ds-dark-theme] .dshb-topbar select,
-body[data-ds-dark-theme] .dshb-gear,
-body[data-ds-dark-theme] .dshb-reader-actions button,
-body[data-ds-dark-theme] .dshb-modal-head button {
-  background: #26262a;
-  border-color: #3a3b40;
-  color: #e8e8ea;
-}
-body[data-ds-dark-theme] .dshb-search::placeholder { color: #8b8d93; }
-body[data-ds-dark-theme] .dshb-refresh { background: #4a5fe0; }
-body[data-ds-dark-theme] .dshb-reader-toolbar { background: #1e1e20; border-bottom-color: #333438; }
-body[data-ds-dark-theme] .dshb-reader-toc { background: #1b1b1e; border-right-color: #333438; }
-body[data-ds-dark-theme] .dshb-reader-toc li button:hover { background: #26262a; }
-body[data-ds-dark-theme] .dshb-reader-stage { background: #151517; }
-body[data-ds-dark-theme] .dshb-text { background: #151517; }
-body[data-ds-dark-theme] .dshb-modal { background: #1e1e20; border-color: #333438; }
-body[data-ds-dark-theme] .dshb-source-item + .dshb-source-item { border-top-color: #333438; }
-body[data-ds-dark-theme] .dshb-sources-list { border-color: #333438; }
-body[data-ds-dark-theme] .dshb-conn-error { background: #3a2224; color: #ff8a80; }
-
 /* \u2500\u2500 \u6EDA\u52A8\u6761\u8DDF\u968F\u4E3B\u9898 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
 .dshb-list::-webkit-scrollbar,
 .dshb-reader-toc::-webkit-scrollbar,
@@ -18420,13 +18549,6 @@ body[data-ds-dark-theme] .dshb-conn-error { background: #3a2224; color: #ff8a80;
 .dshb-reader-toc::-webkit-scrollbar-thumb:hover,
 .dshb-modal-body::-webkit-scrollbar-thumb:hover,
 .dshb-text::-webkit-scrollbar-thumb:hover { background: var(--dsw-alias-border-l2); }
-body[data-ds-dark-theme] .dshb-list::-webkit-scrollbar-thumb,
-body[data-ds-dark-theme] .dshb-reader-toc::-webkit-scrollbar-thumb,
-body[data-ds-dark-theme] .dshb-modal-body::-webkit-scrollbar-thumb,
-body[data-ds-dark-theme] .dshb-text::-webkit-scrollbar-thumb { background: #3a3b40; }
-
-/* select \u4E0B\u62C9\u9009\u9879\u8DDF\u968F\u4E3B\u9898 */
-body[data-ds-dark-theme] .dshb-topbar select option { background: #1e1e20; color: #e8e8ea; }
 
 /* \u2500\u2500 \u6C89\u6D78\u6A21\u5F0F\uFF08\u7EAF\u5185\u5BB9\u9605\u8BFB\uFF09\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
 .dshb-reader.immersive .dshb-reader-toolbar { display: none; }
@@ -18444,7 +18566,7 @@ body[data-ds-dark-theme] .dshb-topbar select option { background: #1e1e20; color
   align-items: center;
   justify-content: center;
   border: 1px solid var(--dsw-alias-border-l1);
-  border-radius: 10px;
+  border-radius: var(--dsw-radius-lg, 10px);
   background: color-mix(in srgb, var(--dsw-alias-bg-overlay) 85%, transparent);
   color: var(--dsw-alias-label-primary);
   cursor: pointer;
@@ -18486,7 +18608,7 @@ body[data-ds-dark-theme] .dshb-topbar select option { background: #1e1e20; color
   width: 240px;
   padding: 12px 14px;
   border: 1px solid var(--dsw-alias-border-l1);
-  border-radius: 12px;
+  border-radius: var(--dsw-radius-lg, 12px);
   background: var(--dsw-alias-bg-overlay);
   color: var(--dsw-alias-label-primary);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
@@ -18533,35 +18655,6 @@ body[data-ds-dark-theme] .dshb-topbar select option { background: #1e1e20; color
   color: var(--dsw-alias-label-secondary);
 }
 
-body[data-ds-dark-theme] .dshb-font-panel { background: #1e1e20; border-color: #333438; }
-
-/* \u2500\u2500 \u6536\u85CF\u661F\u6807 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
-.dshb-item {
-  position: relative;
-}
-
-.dshb-fav {
-  position: absolute;
-  top: 6px;
-  right: 8px;
-  width: 24px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  border-radius: 6px;
-  background: none;
-  color: var(--dsw-alias-label-secondary);
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-
-.dshb-item:hover .dshb-fav { opacity: 1; }
-.dshb-fav.active { opacity: 1; color: var(--dsw-alias-state-warn-primary); }
-.dshb-fav:hover { background: var(--dsw-alias-bg-layer-2); }
-.dshb-item-title { padding-right: 24px; }
 
 /* \u2500\u2500 \u4E66\u7B7E\u9762\u677F \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
 .dshb-bookmark-panel {
@@ -18574,7 +18667,7 @@ body[data-ds-dark-theme] .dshb-font-panel { background: #1e1e20; border-color: #
   overflow-y: auto;
   padding: 10px 12px;
   border: 1px solid var(--dsw-alias-border-l1);
-  border-radius: 12px;
+  border-radius: var(--dsw-radius-lg, 12px);
   background: var(--dsw-alias-bg-overlay);
   color: var(--dsw-alias-label-primary);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
@@ -18617,7 +18710,7 @@ body[data-ds-dark-theme] .dshb-font-panel { background: #1e1e20; border-color: #
   gap: 8px;
   padding: 6px 8px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--dsw-radius-md, 8px);
   background: var(--dsw-alias-bg-layer-2);
   color: var(--dsw-alias-label-primary);
   font-size: 12.5px;
@@ -18656,19 +18749,24 @@ body[data-ds-dark-theme] .dshb-font-panel { background: #1e1e20; border-color: #
   position: absolute;
   z-index: 30;
   display: flex;
-  align-items: center;
-  gap: 10px;
-  max-width: min(620px, calc(100% - 16px));
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(390px, calc(100% - 16px));
+  max-height: calc(100% - 16px);
+  overflow: auto;
   padding: 8px 12px;
+  padding-right: 38px;
   border: 1px solid var(--dsw-alias-border-l1);
-  border-radius: 12px;
+  border-radius: var(--dsw-radius-lg, 12px);
   background: var(--dsw-alias-bg-overlay);
   color: var(--dsw-alias-label-primary);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
 }
 
 .dshb-selection-text {
-  flex: 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -18698,7 +18796,23 @@ body[data-ds-dark-theme] .dshb-font-panel { background: #1e1e20; border-color: #
 }
 
 .dshb-selection-actions button:hover { border-color: var(--dsw-alias-brand-primary); color: var(--dsw-alias-brand-primary); }
-.dshb-selection-actions .dshb-selection-close { border: none; background: none; color: var(--dsw-alias-label-secondary); }
+.dshb-selection-actions .dshb-selection-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+}
+.dshb-selection-actions .dshb-selection-close:hover {
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+}
 
 .dshb-ask-state {
   font-size: 12px;
@@ -18709,8 +18823,6 @@ body[data-ds-dark-theme] .dshb-font-panel { background: #1e1e20; border-color: #
 .dshb-ask-state.sent { color: var(--dsw-alias-state-success-primary); background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 12%, transparent); }
 .dshb-ask-state.error { color: var(--dsw-alias-state-error-primary); background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 12%, transparent); }
 
-body[data-ds-dark-theme] .dshb-bookmark-panel,
-body[data-ds-dark-theme] .dshb-selection-bar { background: #1e1e20; border-color: #333438; }
 
 /* \u2500\u2500 PDF \u9605\u8BFB\u5668 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
 .dshb-pdf-reader {
@@ -18729,8 +18841,10 @@ body[data-ds-dark-theme] .dshb-selection-bar { background: #1e1e20; border-color
   flex-direction: column;
   align-items: center;
   padding: 18px 0 40px;
-  background: #525659;
+  background: var(--dsw-alias-bg-layer-2);
   touch-action: pan-x pan-y;
+  /* \u5173\u95ED\u6D4F\u89C8\u5668\u6EDA\u52A8\u951A\u5B9A\uFF1A\u7531\u9605\u8BFB\u5668\u81EA\u5DF1\u7EF4\u62A4 scrollTop\uFF0C\u907F\u514D\u5185\u5BB9\u53D8\u5316\u88AB\u6D4F\u89C8\u5668\u4E8C\u6B21\u8C03\u6574 */
+  overflow-anchor: none;
 }
 
 .dshb-pdf-page {
@@ -18742,10 +18856,18 @@ body[data-ds-dark-theme] .dshb-selection-bar { background: #1e1e20; border-color
   justify-content: center;
 }
 
-.dshb-pdf-page canvas { display: block; width: 100%; height: 100%; }
+/* \u5BB9\u5668\u9AD8\u5EA6\u6052\u5B9A\uFF1Bcanvas \u6309\u771F\u5B9E\u9875\u9762\u6BD4\u4F8B\u6E32\u67D3\u540E\u7B49\u6BD4\u9002\u914D\uFF0C\u7EDD\u4E0D\u6539\u53D8 DOM \u9AD8\u5EA6\uFF08\u7EED\u8BFB\u5B9A\u4F4D\u7684\u524D\u63D0\uFF09 */
+.dshb-pdf-page canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 .dshb-pdf-scale {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 28px;
+  line-height: 28px;
   font-size: 12px;
+  font-variant-numeric: tabular-nums;
   color: var(--dsw-alias-label-secondary);
   min-width: 44px;
   text-align: center;
@@ -18759,7 +18881,7 @@ body[data-ds-dark-theme] .dshb-selection-bar { background: #1e1e20; border-color
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #525659;
+  background: var(--dsw-alias-bg-layer-2);
 }
 
 .dshb-pdf-cover-page .dshb-pdf-page { margin: 0 !important; box-shadow: 0 4px 24px rgba(0,0,0,0.5) !important; }
@@ -18774,7 +18896,7 @@ body[data-ds-dark-theme] .dshb-selection-bar { background: #1e1e20; border-color
   align-items: center;
   justify-content: center;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--dsw-radius-lg, 10px);
   background: rgba(0, 0, 0, 0.4);
   color: #fff;
   cursor: pointer;
@@ -18797,8 +18919,6 @@ body[data-ds-dark-theme] .dshb-selection-bar { background: #1e1e20; border-color
 }
 
 /* \u6697\u9ED1\u6A21\u5F0F pdf \u5DE5\u5177\u680F */
-body[data-ds-dark-theme] .dshb-pdf-body,
-body[data-ds-dark-theme] .dshb-pdf-cover-page { background: #3a3b3f; }
 
 /* \u2500\u2500 \u6807\u6CE8\u9762\u677F / \u5907\u6CE8 / \u76EE\u5F55\u6536\u8D77 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
 .dshb-bookmark-panel.wide { width: 340px; }
@@ -18833,7 +18953,7 @@ body[data-ds-dark-theme] .dshb-pdf-cover-page { background: #3a3b3f; }
   width: 100%;
 }
 
-.dshb-note-input.inline { flex: 1; }
+.dshb-note-input.inline { flex: 1; min-width: 0; }
 
 .dshb-note-editor button {
   padding: 4px 10px;
@@ -18961,7 +19081,7 @@ body[data-ds-dark-theme] .dshb-pdf-cover-page { background: #3a3b3f; }
 .dshb-stat-card {
   padding: 10px 8px;
   border: 1px solid var(--dsw-alias-border-l1);
-  border-radius: 10px;
+  border-radius: var(--dsw-radius-lg, 10px);
   background: var(--dsw-alias-bg-layer-2);
   text-align: center;
 }
@@ -19000,28 +19120,30 @@ body[data-ds-dark-theme] .dshb-pdf-cover-page { background: #3a3b3f; }
 .dshb-reader.immersive .dshb-reader-stage,
 .dshb-pdf-reader.immersive .dshb-pdf-body { height: 100%; }
 
-/* \u76EE\u5F55\u5C55\u5F00\u6309\u94AE\uFF08\u6807\u9898\u5DE6\u4FA7\uFF09 */
-.dshb-toc-open {
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--dsw-alias-border-l1);
-  border-radius: 7px;
-  background: var(--dsw-alias-bg-layer-2);
-  color: var(--dsw-alias-label-secondary);
-  cursor: pointer;
-  flex: none;
+.dshb-reader-toolbar .dshb-toc-open {
+  box-sizing: border-box;
+  padding: 0;
+  flex: 0 0 26px;
 }
 
-.dshb-toc-open:hover { border-color: var(--dsw-alias-brand-primary); color: var(--dsw-alias-brand-primary); }
+.dshb-toc-open.active, .dshb-reader-toc [aria-current="location"] {
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-bg-layer-2);
+}
 
-/* \u76EE\u5F55\u5F00\u5173 active \u6001 */
-.dshb-toc-open.active { border-color: var(--dsw-alias-brand-primary); color: var(--dsw-alias-brand-primary); }
-
+/* \u5F3A\u8C03\u8272\uFF1A\u6D45\u8272\u7528\u6DF1\u7FE1\u7FE0\uFF0C\u6697\u8272\u6362\u6210\u66F4\u4EAE\u7684\u540C\u8272\u76F8\uFF0C\u4FDD\u8BC1\u4E0E\u80CC\u666F\u7684\u5BF9\u6BD4\u5EA6\u3002
+   \u6587\u5B57\u8272\u4E0E\u5E95\u8272\u6210\u5BF9\u51FA\u73B0 \u2014\u2014 \u6697\u8272\u4E0B\u5E95\u53D8\u4EAE\uFF0C\u524D\u666F\u5FC5\u987B\u8F6C\u6DF1\uFF0C\u5426\u5219\u767D\u5B57\u7CCA\u6210\u4E00\u7247\u3002 */
 .dshb-app {
   --dshb-accent: #236759;
+  --dshb-accent-ink: #ffffff;
+  --dshb-focus: #6da99a;
+}
+
+body[data-ds-dark-theme] .dshb-app,
+html[data-ds-dark-theme] .dshb-app {
+  --dshb-accent: #5fbfa8;
+  --dshb-accent-ink: #06231d;
+  --dshb-focus: #7fd3bd;
 }
 
 .dshb-brand, .dshb-item-main {
@@ -19034,7 +19156,7 @@ body[data-ds-dark-theme] .dshb-pdf-cover-page { background: #3a3b3f; }
 
 .dshb-brand { padding: 4px; }
 .dshb-item-main { padding: 0; width: 100%; }
-.dshb-app :focus-visible { outline: 2px solid #6da99a; outline-offset: 2px; }
+.dshb-app :focus-visible { outline: 2px solid var(--dshb-focus); outline-offset: 2px; }
 .dshb-app.is-immersive .dshb-topbar { display: none; }
 
 .dshb-empty { padding: 32px 24px; text-align: center; }
@@ -19045,10 +19167,10 @@ body[data-ds-dark-theme] .dshb-pdf-cover-page { background: #3a3b3f; }
 .dshb-empty p { text-wrap: pretty; }
 .dshb-primary {
   margin-top: 16px;
-  color: #fff;
+  color: var(--dshb-accent-ink);
   background: var(--dshb-accent);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--dsw-radius-md, 8px);
   padding: 10px 18px;
   cursor: pointer;
 }
@@ -19072,14 +19194,73 @@ body[data-ds-dark-theme] .dshb-pdf-cover-page { background: #3a3b3f; }
   gap: 10px;
   padding: 9px 14px;
   border-bottom: 1px solid var(--dsw-alias-border-l2);
-  background: var(--dsw-alias-bg-normal);
+  background: var(--dsw-alias-bg-layer-1);
 }
+
+/* \u6392\u7248\u6D6E\u5C42\uFF1A\u72EC\u7ACB\u8868\u9762\u8272 + \u63CF\u8FB9\uFF0C\u6697\u8272\u4E0B\u624D\u4E0D\u4F1A\u548C\u9605\u8BFB\u533A\u7CCA\u5728\u4E00\u8D77\u3002
+   \uFF08\u539F\u6765\u5199\u7684 --dsw-alias-bg-normal \u5728 DSH \u4E3B\u9898\u91CC\u4E0D\u5B58\u5728\uFF0C\u80CC\u666F\u5B9E\u9645\u662F\u900F\u660E\u7684\u3002\uFF09 */
+/* \u6392\u7248\u9762\u677F\u6539\u4E3A\u60AC\u6D6E\u5C42\uFF1A\u4E0D\u6324\u5360\u9605\u8BFB\u533A\u9AD8\u5EA6\uFF0C\u907F\u514D\u89E6\u53D1 epub.js resize/\u91CD\u6392\u5BFC\u81F4\u6574\u9875\u95EA\u70C1 */
+.dshb-reading-settings {
+  position: absolute;
+  top: 46px;
+  right: 14px;
+  z-index: 40;
+  width: min(360px, calc(100% - 24px));
+  max-height: calc(100% - 64px);
+  overflow-y: auto;
+  padding: 10px 12px;
+  gap: 8px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: var(--dsw-radius-lg, 12px);
+  background: var(--dsw-alias-bg-overlay);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  color: var(--dsw-alias-label-primary);
+}
+body[data-ds-dark-theme] .dshb-reading-settings {
+  background: #000;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.dshb-reading-settings button,
+.dshb-reading-settings output {
+  padding: 4px 10px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: var(--dsw-radius-md, 8px);
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dshb-reading-settings button:hover:not(:disabled) {
+  border-color: var(--dsw-alias-brand-primary);
+  color: var(--dsw-alias-brand-primary);
+}
+
+.dshb-reading-settings button:disabled { opacity: .5; cursor: default; }
 .dshb-ai-draft > details { flex: 1 1 auto; }
 .dshb-ai-draft details p { max-height: 12rem; overflow: auto; white-space: pre-wrap; }
 .dshb-note-form { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .dshb-note-form input { min-width: 0; flex: 1; }
 .dshb-note-form button, .dshb-ai-draft button { cursor: pointer; }
 .dshb-reading-settings button { display: inline-flex; align-items: center; gap: 4px; }
+.dshb-type-settings { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.dshb-type-settings label { display: inline-flex; align-items: center; gap: 5px; }
+.dshb-type-settings input { max-width: 92px; accent-color: var(--dshb-accent); }
+.dshb-type-settings [aria-pressed="true"] {
+  background: var(--dshb-accent);
+  border-color: var(--dshb-accent);
+  color: var(--dshb-accent-ink);
+  font-weight: 650;
+}
+/* \u2500\u2500 \u9605\u8BFB\u533A\u7EB8\u9762\u80CC\u666F \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+ * \u9605\u8BFB\u914D\u8272\u53EA\u4F5C\u7528\u4E8E\u6B63\u6587\u7EB8\u9762\uFF08pdf/epub \u821E\u53F0\uFF09\uFF1B\u5DE5\u5177\u680F\u3001\u76EE\u5F55\u3001\u53F3\u4E0A\u89D2\u5F39\u7A97\u3001
+ * \u9009\u533A\u6761\u3001\u5907\u6CE8\u5361\u5168\u90E8\u7EE7\u7EED\u6CBF\u7528 DSH \u7CFB\u7EDF\u4E3B\u9898 token\uFF0C\u4E0D\u518D\u88AB\u9605\u8BFB\u914D\u8272\u300C\u67D3\u8272\u300D\u3002
+ */
+.dshb-reader[data-reading-theme="light"] .dshb-reader-stage { background: #fdfbf7; }
+.dshb-reader[data-reading-theme="sepia"] .dshb-reader-stage { background: #f4ecd8; }
+.dshb-reader[data-reading-theme="night"] .dshb-reader-stage { background: #1c1d20; }
+.dshb-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .dshb-pdf-page { margin-bottom: 14px; }
 .dshb-pdf-body { overflow-x: auto; align-items: safe center; }
 .dshb-pdf-page:has(button) { position: relative; }
@@ -19087,11 +19268,533 @@ body[data-ds-dark-theme] .dshb-pdf-cover-page { background: #3a3b3f; }
 
 @media (max-width: 640px) {
   .dshb-topbar { flex-wrap: wrap; }
-  .dshb-search-wrap { order: 1; min-width: 11rem; }
+  .dshb-search-wrap { order: 1; flex: 1 0 100%; max-width: none; }
   .dshb-reader-toolbar { flex-wrap: wrap; }
   .dshb-shelf { width: min(35vw, 180px); min-width: 105px; }
   .dshb-item-cover { display: none; }
 }
+
+/* \u2500\u2500 \u9AD8\u4EAE hover / \u5907\u6CE8\u5F39\u7A97 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.dshb-hl { cursor: pointer; }
+.dshb-hl:hover { background: rgba(255, 214, 64, 0.6) !important; }
+
+.dshb-note-popup {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 35;
+  width: min(360px, calc(100% - 28px));
+  padding: 12px 14px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: var(--dsw-radius-lg, 12px);
+  background: var(--dsw-alias-bg-overlay);
+  color: var(--dsw-alias-label-primary);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dshb-note-popup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 26px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dsw-alias-label-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.dshb-note-popup-text {
+  font-size: 13.5px;
+  line-height: 1.7;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.dshb-note-popup-body {
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 8px 10px;
+  border-radius: var(--dsw-radius-md, 8px);
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.dshb-note-popup-empty { color: var(--dsw-alias-label-secondary); font-size: 12.5px; }
+.dshb-note-popup .dshb-selection-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+}
+.dshb-note-popup .dshb-selection-close:hover { background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); }
+
+.dshb-note-popup-goto {
+  align-self: flex-start;
+  padding: 5px 10px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 7px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.dshb-note-popup-goto:hover { border-color: var(--dsw-alias-brand-primary); color: var(--dsw-alias-brand-primary); }
+
+
+/* \u2500\u2500 PDF \u753B\u7B14 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.dshb-pdf-page { position: relative; }
+
+.dshb-pdf-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.dshb-pdf-overlay.active {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+.dshb-pen-color {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+/* \u2500\u2500 \u4E66\u67B6\u64CD\u4F5C\u83DC\u5355\uFF08\u22EF\uFF09 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.dshb-more {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.dshb-item:hover .dshb-more,
+.dshb-more:focus-visible,
+.dshb-item.active .dshb-more { opacity: 1; }
+.dshb-more:hover { background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); }
+
+.dshb-item-menu {
+  position: absolute;
+  top: 30px;
+  right: 6px;
+  z-index: 25;
+  min-width: 130px;
+  padding: 5px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: var(--dsw-radius-lg, 10px);
+  background: var(--dsw-alias-bg-overlay);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+.dshb-item-menu button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: var(--dsw-alias-label-primary);
+  font-size: 12.5px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.dshb-item-menu button:hover { background: var(--dsw-alias-bg-layer-2); }
+.dshb-item-menu button:disabled { opacity: 0.5; cursor: default; }
+.dshb-item-menu button.danger { color: var(--dsw-alias-state-error-primary, #e5484d); }
+.dshb-item-menu button.danger:hover { background: color-mix(in srgb, var(--dsw-alias-state-error-primary, #e5484d) 12%, transparent); }
+
+/* \u89E6\u5C4F / \u7A84\u5C4F\u4E0B \u22EF \u59CB\u7EC8\u53EF\u89C1 */
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+  .dshb-more { opacity: 1; }
+}
+
+/* \u2500\u2500 \u603B\u7ED3\u672C\u4E66\u9762\u677F \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.dshb-summary-modal { width: min(600px, 92vw); }
+.dshb-summary-hint { margin: 0 0 10px; color: var(--dsw-alias-label-secondary); font-size: 12.5px; line-height: 1.5; }
+.dshb-summary-excerpt { margin-bottom: 12px; font-size: 12.5px; }
+.dshb-summary-excerpt summary { cursor: pointer; color: var(--dsw-alias-label-secondary); }
+.dshb-summary-excerpt p {
+  max-height: 18rem;
+  overflow: auto;
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-layer-1);
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+.dshb-summary-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.dshb-summary-actions .dshb-primary { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
+
+.dshb-session-picker { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; }
+.dshb-session-picker select { min-width: 150px; max-width: 240px; }
+.dshb-session-hint { color: var(--dsw-alias-label-secondary); font-size: 12px; }
+
+/* \u2500\u2500 \u4E66\u6E90\u6D4F\u89C8\u5F39\u7A97\uFF08\u540C\u6E90 iframe + \u6CE8\u5165\u6309\u94AE\uFF09\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.dshb-browse-modal {
+  position: relative;
+  width: min(1000px, 94vw);
+  height: min(760px, 88vh);
+}
+.dshb-browse-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--dsw-alias-border-l1);
+}
+.dshb-browse-bar form { display: flex; flex: 1; gap: 8px; min-width: 0; }
+.dshb-browse-bar input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: var(--dsw-radius-md, 8px);
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+}
+.dshb-browse-bar form .dshb-primary { display: inline-flex; align-items: center; gap: 5px; }
+.dshb-browse-status {
+  padding: 6px 14px;
+  font-size: 12.5px;
+  color: var(--dsw-alias-label-secondary);
+  border-bottom: 1px solid var(--dsw-alias-border-l1);
+}
+.dshb-browse-status.error { color: var(--dsw-alias-state-error-primary); }
+.dshb-browse-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--dsw-alias-border-l1);
+  background: var(--dsw-alias-bg-layer-1);
+  font-size: 12.5px;
+  color: var(--dsw-alias-label-secondary);
+}
+.dshb-browse-action-row .dshb-primary { margin-top: 0; padding: 5px 12px; font-size: 12.5px; }
+.dshb-browse-frame {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border: 0;
+  background: var(--dsw-alias-bg-base);
+}
+.dshb-browse-placeholder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 13px;
+}
+.dshb-browse-confirm-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dsw-alias-bg-mask-3, rgba(0, 0, 0, 0.45));
+}
+.dshb-browse-confirm {
+  width: min(420px, 90%);
+  padding: 18px 20px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: var(--dsw-radius-xl, 14px);
+  background: var(--dsw-alias-bg-overlay);
+  color: var(--dsw-alias-label-primary);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+.dshb-browse-confirm h3 { margin: 0 0 8px; font-size: 15px; }
+.dshb-browse-confirm p { margin: 0 0 16px; font-size: 13px; color: var(--dsw-alias-label-secondary); }
+.dshb-browse-confirm-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.dshb-browse-confirm-actions button {
+  padding: 6px 12px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 7px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  cursor: pointer;
+  font-size: 12.5px;
+}
+.dshb-browse-confirm-actions .dshb-primary { border-color: transparent; }
+
+
+/* \u2500\u2500 \u4E66\u6E90\u539F\u751F\u641C\u7D22\u5F39\u7A97 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+.dshb-browse-modal { display: flex; flex-direction: column; }
+.dshb-browse-bar .dshb-browse-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.dshb-browse-bar .dshb-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: var(--dsw-radius-md, 8px);
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dshb-browse-bar .dshb-ghost-btn:hover { border-color: var(--dsw-alias-brand-primary); color: var(--dsw-alias-brand-primary); }
+.dshb-browse-bar .dshb-primary { display: inline-flex; align-items: center; gap: 5px; margin-top: 0; }
+.dshb-browse-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--dsw-alias-border-l1);
+  background: var(--dsw-alias-bg-layer-1);
+  font-size: 12.5px;
+  color: var(--dsw-alias-label-secondary);
+}
+.dshb-browse-toolbar select {
+  padding: 4px 8px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 7px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  font-size: 12.5px;
+}
+.dshb-browse-toolbar .dshb-browse-count { margin-left: auto; }
+.dshb-browse-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--dsw-alias-border-l1);
+  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary, #f5c542) 14%, transparent);
+  color: var(--dsw-alias-label-primary);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.dshb-browse-notice.error {
+  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 12%, transparent);
+  color: var(--dsw-alias-state-error-primary);
+}
+.dshb-browse-notice button {
+  flex: none;
+  padding: 4px 10px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 7px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  cursor: pointer;
+  font-size: 12px;
+}
+.dshb-browse-results {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dshb-result-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 13px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: var(--dsw-radius-lg, 12px);
+  background: var(--dsw-alias-bg-layer-1);
+  transition: border-color .15s, background .15s;
+}
+.dshb-result-card:hover {
+  border-color: var(--dsw-alias-border-l2);
+  background: var(--dsw-alias-bg-layer-2);
+}
+.dshb-result-main { flex: 1; min-width: 0; }
+.dshb-result-title {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--dsw-alias-label-primary);
+  word-break: break-word;
+}
+.dshb-result-author {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--dsw-alias-label-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dshb-result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+.dshb-result-chip {
+  padding: 1px 7px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.dshb-result-chip.ext { color: var(--dsw-alias-brand-primary); border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 35%, transparent); }
+.dshb-result-actions {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.dshb-result-actions .dshb-primary,
+.dshb-result-actions .dshb-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 0;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.dshb-result-actions .dshb-ghost-btn {
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 7px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  cursor: pointer;
+}
+.dshb-result-inlib {
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 14%, transparent);
+  color: var(--dsw-alias-state-success-primary);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.dshb-browse-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 0;
+}
+.dshb-skeleton {
+  height: 66px;
+  border-radius: var(--dsw-radius-lg, 12px);
+  background: linear-gradient(90deg, var(--dsw-alias-bg-layer-1) 25%, var(--dsw-alias-bg-layer-2) 37%, var(--dsw-alias-bg-layer-1) 63%);
+  background-size: 400% 100%;
+  animation: dshb-skeleton-shimmer 1.3s ease infinite;
+}
+@keyframes dshb-skeleton-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+
+/* \u4E66\u6E90\u8BBE\u7F6E\u9762\u677F */
+.dshb-settings-section {
+  padding: 12px 0;
+  border-top: 1px solid var(--dsw-alias-border-l1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dshb-settings-section h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--dsw-alias-label-primary);
+}
+.dshb-settings-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--dsw-alias-label-secondary);
+}
+.dshb-settings-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--dsw-alias-label-secondary);
+}
+.dshb-settings-status.ok { color: var(--dsw-alias-state-success-primary); }
+.dshb-settings-status.warn { color: var(--dsw-alias-state-warn-primary, #b7791f); }
+.dshb-cookie-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 68px;
+  resize: vertical;
+  padding: 8px 10px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: var(--dsw-radius-md, 8px);
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  font-size: 12px;
+  font-family: var(--dsw-font-family-code, monospace);
+  outline: none;
+}
+.dshb-cookie-input:focus { border-color: var(--dsw-alias-brand-primary); }
+.dshb-settings-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dshb-settings-saved { font-size: 12px; color: var(--dsw-alias-state-success-primary); }
+
+.dshb-list-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.dshb-empty-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--dsw-alias-border-l2, var(--dsw-alias-border-l1));
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-brand-primary);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.dshb-empty-action:hover { background: var(--dsw-alias-bg-layer-1); }
 `;
 
 // src/client/locale.tsx
@@ -19121,6 +19824,29 @@ var DICT = {
     "reader.tocClose": "\u6536\u8D77\u76EE\u5F55",
     "reader.summarize": "\u603B\u7ED3\u5168\u6587",
     "reader.immersiveExit": "\u9000\u51FA\u6C89\u6D78",
+    "reader.noteEmpty": "\uFF08\u65E0\u5907\u6CE8\u5185\u5BB9\uFF09",
+    "reader.noteGoto": "\u8DF3\u5230\u8BE5\u5904",
+    "pdf.pen": "\u753B\u7B14",
+    "pdf.penColor": "\u753B\u7B14\u989C\u8272",
+    "pdf.penClear": "\u6E05\u9664\u672C\u9875\u7B14\u753B",
+    "shelf.more": "\u66F4\u591A\u64CD\u4F5C",
+    "shelf.download": "\u4E0B\u8F7D",
+    "shelf.downloading": "\u4E0B\u8F7D\u4E2D\u2026",
+    "shelf.summarizing": "\u603B\u7ED3\u4E2D\u2026",
+    "shelf.summarize": "\u603B\u7ED3\u672C\u4E66",
+    "shelf.remove": "\u79FB\u51FA\u4E66\u623F",
+    "shelf.removing": "\u79FB\u9664\u4E2D\u2026",
+    "shelf.summaryTitle": "\u603B\u7ED3\u8FD9\u672C\u4E66",
+    "shelf.summaryHint": "\u628A\u5F00\u5934\u8282\u9009\u53D1\u9001\u5230\u6240\u9009\u4F1A\u8BDD\uFF0C\u7531 AI \u751F\u6210\u4E3B\u9898\u3001\u7AE0\u8282\u8109\u7EDC\u548C\u8981\u70B9\u3002",
+    "shelf.summaryPrompt": "\u8BF7\u5E2E\u6211\u603B\u7ED3\u8FD9\u672C\u4E66\uFF1A\n\u4E66\u540D\uFF1A\u300A{title}\u300B{author}{chars}\n\n\u4EE5\u4E0B\u662F\u5F00\u5934\u7684\u8282\u9009\uFF1A\n\n{sample}\n\n\u8BF7\u7528\u4E2D\u6587\u7ED9\u51FA\uFF1A1) \u5168\u4E66\u4E3B\u9898\u4E0E\u6838\u5FC3\u8BBA\u70B9 2) \u4E3B\u8981\u7AE0\u8282\u8109\u7EDC 3) \u503C\u5F97\u8BB0\u4F4F\u7684\u8981\u70B9\u3002",
+    "shelf.summaryExcerpt": "\u67E5\u770B\u5C06\u53D1\u9001\u7684\u8282\u9009",
+    "shelf.excerptLabel": "\u67E5\u770B\u5C06\u53D1\u9001\u7684\u8282\u9009 \xB7 {n} \u5B57",
+    "shelf.sendTo": "\u53D1\u9001\u5230",
+    "shelf.send": "\u53D1\u9001",
+    "shelf.sending": "\u53D1\u9001\u4E2D\u2026",
+    "shelf.cancel": "\u53D6\u6D88",
+    "reader.summarizePage": "\u603B\u7ED3\u672C\u9875",
+    "reader.translate": "\u7FFB\u8BD1",
     "reader.export": "\u5BFC\u51FA\u7B14\u8BB0",
     "reader.summarizing": "\u6B63\u5728\u603B\u7ED3\u2026",
     "reader.askFail": "\u53D1\u9001\u5931\u8D25\uFF08\u9700\u5728\u4E66\u67B6\u5916\u6253\u5F00\u4E00\u4E2A\u4F1A\u8BDD\uFF09",
@@ -19145,13 +19871,13 @@ var DICT = {
     "stats.ann": "\u6807\u6CE8",
     "stats.bm": "\u4E66\u7B7E",
     "top.sources": "\u4E66\u6E90\u8BBE\u7F6E",
-    "list.empty": "\u4E66\u5E93\u4E3A\u7A7A",
+    "list.empty": "\u4E66\u5E93\u4E3A\u7A7A \xB7 \u5728\u5BF9\u8BDD\u91CC\u8BF4\u300C\u628A\u300A\u4E66\u540D\u300B\u52A0\u5230\u4E66\u5E93\u300D",
     "list.nomatch": "\u6CA1\u6709\u5339\u914D\u7684\u4E66",
     "item.downloaded": "\u5DF2\u4E0B\u8F7D",
     "item.added": "\u5F85\u4E0B\u8F7D",
     "item.unknown": "\u672A\u77E5\u4F5C\u8005",
     "item.read": "\u5DF2\u8BFB",
-    "empty.title": "\u{1F4D6} \u5728\u5BF9\u8BDD\u91CC\u8BF4\u300C\u628A\u300A\u4E66\u540D\u300B\u52A0\u5230\u4E66\u5E93\u300D\uFF0C\u4E66\u4F1A\u81EA\u52A8\u51FA\u73B0\u5728\u8FD9\u91CC\u3002",
+    "empty.title": "\u5728\u5BF9\u8BDD\u91CC\u8BF4\u300C\u628A\u300A\u4E66\u540D\u300B\u52A0\u5230\u4E66\u5E93\u300D\uFF0C\u4E66\u4F1A\u81EA\u52A8\u51FA\u73B0\u5728\u8FD9\u91CC\u3002",
     "empty.sub": "\u4E0B\u8F7D\u540E\u70B9\u5DE6\u4FA7\u4E66\u540D\u5373\u53EF\u9605\u8BFB\uFF08EPUB \u5206\u9875\u3001PDF \u6D4F\u89C8\u5668\u67E5\u770B\u3001TXT/MD \u76F4\u63A5\u8BFB\uFF09\u3002",
     "reader.loading": "\u52A0\u8F7D\u4E2D\u2026",
     "reader.error": "EPUB \u6E32\u67D3\u5931\u8D25\uFF1A",
@@ -19191,7 +19917,169 @@ var DICT = {
     "sources.challenge": "\u9700\u6D4F\u89C8\u5668\u9A8C\u8BC1",
     "sources.hint": "\u4E66\u7C4D\u6765\u6E90\u5217\u8868\u4F1A\u4FDD\u6301\u66F4\u65B0\uFF0C\u4FDD\u8BC1\u4E66\u623F\u91CC\u7684\u4E66\u968F\u65F6\u80FD\u627E\u5230\u3002",
     "conn.error": "\u4E66\u623F\u670D\u52A1\u6682\u65F6\u4E0D\u53EF\u7528\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002",
-    "conn.errorTail": ""
+    "conn.errorTail": "",
+    // 顶栏 / 通用 / 导入
+    "app.back": "\u8FD4\u56DE\u4E66\u623F",
+    "app.search": "\u641C\u7D22\u4E66\u67B6",
+    "app.filter": "\u7B5B\u9009\u4E66\u7C4D\u72B6\u6001",
+    "app.actions": "\u4E66\u623F\u64CD\u4F5C",
+    "app.import": "\u5BFC\u5165\u4E66\u7C4D",
+    "app.importing": "\u6B63\u5728\u5BFC\u5165\u4E66\u7C4D",
+    "app.retry": "\u91CD\u8BD5",
+    "app.close": "\u5173\u95ED",
+    "app.dur.sec": "{n} \u79D2",
+    "app.dur.min": "{n} \u5206\u949F",
+    "app.dur.hour": "{n} \u5C0F\u65F6",
+    "app.importSize": "\u8BF7\u9009\u62E9 100 MB \u4EE5\u5185\u7684\u975E\u7A7A\u6587\u4EF6\u3002",
+    "app.importFail": "\u5BFC\u5165\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002",
+    "app.importStartFail": "\u5BFC\u5165\u4EFB\u52A1\u672A\u80FD\u521B\u5EFA\uFF0C\u8BF7\u91CD\u8BD5\u3002",
+    "app.importNoId": "\u5BFC\u5165\u5B8C\u6210\u4F46\u672A\u8FD4\u56DE\u4E66\u7C4D\u7F16\u53F7\u3002",
+    "app.importExisting": "\u5DF2\u6253\u5F00\u4E66\u5E93\u4E2D\u5DF2\u6709\u7684\u540C\u540D\u4E66\u7C4D\u3002",
+    "app.continueTitle": "\u7EE7\u7EED\u8BFB\u300A{title}\u300B",
+    "app.continue": "\u7EE7\u7EED\u9605\u8BFB",
+    "app.lastPosition": "\u4E0A\u6B21\u9605\u8BFB\u4F4D\u7F6E",
+    "app.unitPage": "\u9875",
+    "app.unitParagraph": "\u6BB5",
+    "app.position": "\u7B2C {n} {unit}",
+    "app.registered": "\u8FD9\u672C\u4E66\u5DF2\u767B\u8BB0\u3002\u5BFC\u5165\u540C\u540D\u6587\u4EF6\u5373\u53EF\u5F00\u59CB\u9605\u8BFB\u3002",
+    "app.unsupported": "\u8FD9\u4E2A\u6587\u4EF6\u683C\u5F0F\u6682\u4E0D\u652F\u6301\uFF0C\u8BF7\u5BFC\u5165 EPUB\u3001PDF\u3001TXT \u6216 Markdown\u3002",
+    "app.emptyHint": "\u5BFC\u5165\u4E00\u672C\u4E66\uFF0C\u6216\u4ECE\u5DE6\u4FA7\u9009\u62E9\u5DF2\u5165\u5E93\u7684\u4E66\u3002",
+    "stats.neverTimed": "\u672A\u8BA1\u65F6",
+    // 书架菜单 / 总结弹窗
+    "shelf.summaryExtractFail": "\u8FD9\u672C\u4E66\u6682\u65F6\u65E0\u6CD5\u63D0\u53D6\u5168\u6587\uFF0C\u8BF7\u5728\u9605\u8BFB\u5668\u91CC\u9009\u4E2D\u6587\u5B57\u95EE AI\u3002",
+    "shelf.summaryFail": "\u603B\u7ED3\u5931\u8D25\uFF1A",
+    "shelf.sendFail": "\u53D1\u9001\u5931\u8D25\uFF0C\u8BF7\u786E\u8BA4\u6240\u9009\u4F1A\u8BDD\u4ECD\u7136\u53EF\u7528\u3002",
+    "shelf.sent": "\u300A{title}\u300B\u7684\u603B\u7ED3\u5DF2\u53D1\u9001\u5230\u4F1A\u8BDD",
+    "shelf.confirmRemove": "\u786E\u5B9A\u628A\u300A{title}\u300B\u79FB\u51FA\u4E66\u623F\u5417\uFF1F\n\u672C\u5730\u6587\u4EF6\u4E5F\u4F1A\u4E00\u5E76\u5220\u9664\uFF0C\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002",
+    "shelf.removed": "\u300A{title}\u300B\u5DF2\u79FB\u51FA\u4E66\u623F",
+    "shelf.removeFail": "\u79FB\u9664\u5931\u8D25\uFF1A",
+    "shelf.downloadNeedLogin": "\u8BE5\u955C\u50CF\u7AD9\u4E0B\u8F7D\u9700\u8981\u767B\u5F55\u6001\uFF1A\u8BF7\u5728\u300C\u4E66\u6E90\u8BBE\u7F6E\u300D\u4E2D\u586B\u5199\u767B\u5F55 Cookie\uFF0C\u6216\u4ECE\u672C\u673A\u5BFC\u5165\u6587\u4EF6",
+    "shelf.downloaded": "\u300A{title}\u300B\u4E0B\u8F7D\u5B8C\u6210",
+    "shelf.downloadFail": "\u4E0B\u8F7D\u5931\u8D25",
+    "shelf.downloadFailPrefix": "\u4E0B\u8F7D\u5931\u8D25\uFF1A",
+    "shelf.chars": "\u5B57",
+    "session.placeholder": "\u9009\u62E9 DSH \u4F1A\u8BDD",
+    "session.hint": "\u8BF7\u5148\u5728 DSH \u6253\u5F00\u4E00\u4E2A\u4F1A\u8BDD\u3002",
+    // PDF 阅读器
+    "pdf.mode": "PDF \u9605\u8BFB\u6A21\u5F0F",
+    "pdf.scrollMode": "\u8FDE\u7EED\u6EDA\u52A8",
+    "pdf.pageLabel": "\u7B2C {page} \u9875",
+    "pdf.immersive": "\u6C89\u6D78\u9605\u8BFB",
+    "pdf.retry": "\u91CD\u8BD5",
+    "pdf.renderRetry": "\u91CD\u65B0\u6E32\u67D3\u7B2C {page} \u9875",
+    // 目录导航 / 排版弹层
+    "reader.tocChapter": "\u7B2C {n} \u8282",
+    "reader.tocGotoFail": "\u76EE\u5F55\u8DF3\u8F6C\u5931\u8D25\u3002",
+    "reader.tocMissing": "\u627E\u4E0D\u5230\u76EE\u5F55\u6307\u5411\u7684\u7AE0\u8282\u3002",
+    "reader.appearance": "\u6392\u7248",
+    "reader.fullscreen": "\u5168\u5C4F",
+    "reader.fullscreenExit": "\u9000\u51FA\u5168\u5C4F",
+    "reader.immersive": "\u6C89\u6D78\u6A21\u5F0F",
+    "reader.aiExcerpt": "\u67E5\u770B\u5C06\u53D1\u9001\u7684\u539F\u6587",
+    "reader.sendFail": "\u53D1\u9001\u5931\u8D25\uFF0C\u53EF\u4EE5\u91CD\u8BD5\u3002",
+    "reader.fontSizeLabel": "\u5168\u4E66\u5B57\u53F7",
+    "reader.themeLabel": "\u5168\u4E66\u914D\u8272",
+    "reader.light": "\u767D\u5929",
+    "reader.sepiaTheme": "\u62A4\u773C",
+    "reader.nightTheme": "\u591C\u95F4",
+    "reader.paginated": "\u5206\u9875",
+    "reader.scrolling": "\u6EDA\u52A8",
+    "reader.fixedLayout": "\u8FD9\u672C\u4E66\u91C7\u7528\u56FA\u5B9A\u7248\u5F0F\uFF0C\u4FDD\u7559\u539F\u4E66\u7684\u5B57\u53F7\u548C\u914D\u8272\u3002",
+    "reader.noteAria": "\u7F16\u8F91\u5907\u6CE8",
+    "reader.save": "\u4FDD\u5B58",
+    // 阅读器浮层 / 目录 / 提示（此前散落成硬编码中文，切到英文时不会变）
+    "reader.retry": "\u91CD\u8BD5",
+    "reader.close": "\u5173\u95ED",
+    "reader.loadFail": "EPUB \u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u786E\u8BA4\u6587\u4EF6\u5B8C\u6574\u540E\u91CD\u8BD5\u3002",
+    "reader.tocFragmentMissing": "\u627E\u4E0D\u5230\u76EE\u5F55\u6307\u5411\u7684\u5C0F\u8282\u3002",
+    "reader.saveFail": "\u4FDD\u5B58\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002",
+    "reader.highlighted": "\u5DF2\u6807\u6CE8",
+    "reader.noteSaved": "\u5DF2\u4FDD\u5B58\u5907\u6CE8",
+    "reader.highlightRemoved": "\u5DF2\u79FB\u9664\u6807\u6CE8",
+    "reader.exportCopied": "\u5DF2\u590D\u5236\u9605\u8BFB\u7B14\u8BB0",
+    "reader.bookmarkAdded": "\u5DF2\u6DFB\u52A0\u4E66\u7B7E",
+    "reader.bookmarkFail": "\u4E66\u7B7E\u4FDD\u5B58\u5931\u8D25",
+    "reader.sentTo": "\u5DF2\u53D1\u9001\u5230\u6240\u9009\u4F1A\u8BDD",
+    "reader.send": "\u53D1\u9001",
+    "reader.cancel": "\u53D6\u6D88",
+    "reader.summarizeChapter": "\u603B\u7ED3\u672C\u7AE0",
+    "reader.selectionAria": "\u9009\u4E2D\u6587\u672C\u64CD\u4F5C",
+    "reader.selectionClose": "\u5173\u95ED\u9009\u533A\u64CD\u4F5C",
+    "reader.noteCancel": "\u53D6\u6D88\u7F16\u8F91\u5907\u6CE8",
+    "reader.bookmarkPct": "\u7B2C {n}% \u5904",
+    "reader.exportTitle": "\u300A{title}\u300B\u9605\u8BFB\u7B14\u8BB0",
+    "reader.exportAnnotations": "\u6807\u6CE8\uFF08{n}\uFF09",
+    "reader.exportNote": "\u5907\u6CE8\uFF1A{note}",
+    "reader.exportBookmarks": "\u4E66\u7B7E\uFF08{n}\uFF09",
+    "reader.scopeExplain": "\u89E3\u91CA\u9009\u6BB5",
+    "reader.scopeTranslate": "\u7FFB\u8BD1\u9009\u6BB5",
+    "reader.scopeSummarize": "\u603B\u7ED3\u672C\u7AE0",
+    "reader.scopeSummarizeExcerpt": "\u603B\u7ED3\u672C\u7AE0\u8282\u9009",
+    "reader.noChapter": "\u5F53\u524D\u7AE0\u8282\u5C1A\u672A\u52A0\u8F7D",
+    "reader.noSection": "\u627E\u4E0D\u5230\u5F53\u524D\u7AE0\u8282",
+    "reader.emptyChapter": "\u672C\u7AE0\u6CA1\u6709\u53EF\u7528\u4E8E\u603B\u7ED3\u7684\u6B63\u6587",
+    "reader.promptExplain": "\u6211\u6B63\u5728\u8BFB\u300A{title}\u300B\u3002\u7AE0\u8282\u6587\u4EF6\uFF1A{href}\uFF0C\u539F\u6587\u5B9A\u4F4D\uFF1A{cfi}\u3002\u8BF7\u89E3\u91CA\u8FD9\u6BB5\u6587\u5B57\u5E76\u533A\u5206\u539F\u6587\u548C\u63A8\u65AD\u3002\n\n{text}",
+    "reader.promptTranslate": "\u8BF7\u628A\u4E0B\u9762\u8FD9\u6BB5\u6587\u5B57\u7FFB\u8BD1\u6210\u4E2D\u6587\uFF0C\u4FDD\u6301\u539F\u610F\u4E0E\u8BED\u6C14\uFF0C\u53EA\u8F93\u51FA\u8BD1\u6587\uFF1A\n\n{text}",
+    "reader.promptSummarize": "\u8BF7\u6839\u636E\u4E0B\u9762\u7684\u6B63\u6587\u505A\u603B\u7ED3\u3002\u4E66\u540D\u300A{title}\u300B\uFF0C\u7AE0\u8282\u6587\u4EF6\uFF1A{href}\uFF0C\u5F53\u524D\u539F\u6587\u4F4D\u7F6E\uFF1A{cfi}\u3002\n\n{excerpt}",
+    "text.opening": "\u6B63\u5728\u6253\u5F00\u6B63\u6587\u2026",
+    // 书源浏览窗口（同源 iframe + 注入脚本）
+    "top.browse": "\u641C\u7D22\u4E66\u6E90",
+    "browse.title": "\u4E66\u6E90\u6D4F\u89C8",
+    "browse.search": "\u641C\u7D22\u4E66\u540D\u6216\u7C98\u8D34\u9875\u9762\u5730\u5740\u2026",
+    "browse.go": "\u524D\u5F80",
+    "browse.loading": "\u6B63\u5728\u6253\u5F00\u4E66\u6E90\u9875\u9762\u2026",
+    "browse.empty": "\u8F93\u5165\u5173\u952E\u8BCD\u5F00\u59CB\u641C\u7D22\u4E66\u6E90\u3002",
+    "browse.ready": "\u627E\u5230 {n} \u4E2A\u53EF\u5BFC\u5165\u6761\u76EE",
+    "browse.none": "\u5F53\u524D\u9875\u9762\u6CA1\u6709\u8BC6\u522B\u5230\u4E66\u7C4D\u6761\u76EE",
+    "browse.import": "\u5BFC\u5165\u5230\u4E66\u5E93",
+    "browse.importing": "\u6B63\u5728\u5BFC\u5165\u2026",
+    "browse.imported": "\u300A{title}\u300B\u5DF2\u5BFC\u5165\u4E66\u5E93",
+    "browse.importFail": "\u5BFC\u5165\u5931\u8D25",
+    "browse.conflictTitle": "\u4E66\u5E93\u91CC\u5DF2\u6709\u300A{title}\u300B",
+    "browse.conflictHint": "\u8981\u590D\u7528\u5DF2\u6709\u8BB0\u5F55\uFF0C\u8FD8\u662F\u65B0\u5EFA\u4E00\u6761\uFF1F",
+    "browse.reuse": "\u590D\u7528\u5DF2\u6709\u8BB0\u5F55",
+    "browse.create": "\u65B0\u5EFA\u4E00\u6761",
+    "browse.cancel": "\u53D6\u6D88",
+    "browse.close": "\u5173\u95ED",
+    "browse.needLogin": "\u4E0B\u8F7D\u9700\u8981\u955C\u50CF\u7AD9\u767B\u5F55\u6001\uFF0C\u8BF7\u5728\u63D2\u4EF6\u914D\u7F6E\u91CC\u586B\u5199 zlibCookie",
+    "browse.needLoginHint": "\u4E5F\u53EF\u4EE5\u5148\u5728\u6D4F\u89C8\u5668\u91CC\u628A\u8FD9\u672C\u4E66\u4E0B\u8F7D\u5230\u672C\u673A\uFF0C\u518D\u7528\u300C\u5BFC\u5165\u4E66\u7C4D\u300D\u52A0\u8FDB\u6765\u3002",
+    "browse.localImport": "\u4ECE\u672C\u673A\u5BFC\u5165",
+    "browse.back": "\u540E\u9000",
+    "browse.home": "\u4E66\u6E90\u9996\u9875",
+    "browse.searchPlaceholder": "\u8F93\u5165\u4E66\u540D\u3001\u4F5C\u8005\u6216 ISBN\u2026",
+    "browse.searchFail": "\u641C\u7D22\u5931\u8D25\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5",
+    "browse.importingShort": "\u5BFC\u5165\u4E2D\u2026",
+    "browse.importAgain": "\u91CD\u65B0\u4E0B\u8F7D",
+    "browse.inLibrary": "\u5DF2\u5728\u4E66\u5E93",
+    "browse.untitled": "\u672A\u547D\u540D",
+    "browse.noResult": "\u6CA1\u6709\u627E\u5230\u4E0E\u300C{q}\u300D\u76F8\u5173\u7684\u4E66",
+    "browse.noResultHint": "\u53EF\u4EE5\u8BD5\u8BD5\u53EA\u8F93\u5165\u4E66\u540D\u5173\u952E\u8BCD\uFF0C\u6216\u5207\u6362\u82F1\u6587/\u4E2D\u6587\u4E66\u540D\u3002",
+    "browse.sourceSettings": "\u4E66\u6E90\u8BBE\u7F6E",
+    "browse.fillCookie": "\u586B\u5199 Cookie",
+    "browse.resultCount": "\u5171 {n} \u6761{filtered} \xB7 \u6765\u6E90 {mirror}",
+    "browse.allExt": "\u5168\u90E8\u683C\u5F0F",
+    "browse.allLang": "\u5168\u90E8\u8BED\u8A00",
+    "browse.extFilter": "\u683C\u5F0F\u7B5B\u9009",
+    "browse.langFilter": "\u8BED\u8A00\u7B5B\u9009",
+    "app.clearSearch": "\u6E05\u7A7A\u641C\u7D22",
+    "app.searchCount": "{n}/{total}",
+    "list.nomatchQuery": "\u4E66\u67B6\u91CC\u6CA1\u6709\u300C{q}\u300D",
+    "app.searchOnline": "\u5728\u4E66\u6E90\u4E2D\u641C\u7D22\u300C{q}\u300D",
+    "settings.cookieTitle": "\u955C\u50CF\u7AD9\u767B\u5F55 Cookie",
+    "settings.cookieHint": "\u90E8\u5206\u955C\u50CF\u7AD9\u4E0B\u8F7D\u9700\u8981\u767B\u5F55\u6001\u3002\u5728\u6D4F\u89C8\u5668\u767B\u5F55\u955C\u50CF\u7AD9\u540E\u590D\u5236\u6574\u6BB5 Cookie \u7C98\u8D34\u5230\u8FD9\u91CC\uFF08\u53EA\u4FDD\u5B58\u5728\u672C\u673A\u4E66\u5E93\u76EE\u5F55\uFF0C\u4E0D\u4F1A\u4E0A\u4F20\uFF09\u3002",
+    "settings.cookieFromFile": "\u5DF2\u914D\u7F6E\uFF08\u6765\u81EA\u4E66\u6E90\u8BBE\u7F6E\uFF09",
+    "settings.cookieFromConfig": "\u5DF2\u914D\u7F6E\uFF08\u6765\u81EA\u63D2\u4EF6\u914D\u7F6E\uFF09",
+    "settings.cookieMissing": "\u672A\u914D\u7F6E\uFF1A\u53EA\u80FD\u641C\u7D22\uFF0C\u65E0\u6CD5\u4E0B\u8F7D\u9700\u8981\u767B\u5F55\u7684\u955C\u50CF\u8D44\u6E90",
+    "settings.cookiePlaceholder": "\u7C98\u8D34\u6D4F\u89C8\u5668\u91CC\u590D\u5236\u7684\u4E00\u6574\u6BB5 Cookie\uFF08\u652F\u6301\u5E26 Cookie: \u524D\u7F00\uFF09",
+    "settings.cookiePlaceholderOverride": "\u7C98\u8D34\u65B0\u7684 Cookie \u53EF\u8986\u76D6\u63D2\u4EF6\u914D\u7F6E\u91CC\u7684\u503C\uFF1B\u7559\u7A7A\u4FDD\u5B58\u5219\u5220\u9664\u672C\u673A\u6587\u4EF6",
+    "settings.cookieSaved": "\u5DF2\u4FDD\u5B58\uFF0C\u7ACB\u5373\u751F\u6548",
+    "settings.saving": "\u4FDD\u5B58\u4E2D\u2026",
+    "settings.saveCookie": "\u4FDD\u5B58 Cookie",
+    "settings.proxyTitle": "\u7F51\u7EDC\u4EE3\u7406",
+    "settings.proxyHint": "\u81EA\u52A8\u63A2\u6D4B\u987A\u5E8F\uFF1A\u63D2\u4EF6\u914D\u7F6E\u7684 proxy \u2192 \u7CFB\u7EDF\u4EE3\u7406\uFF08\u73AF\u5883\u53D8\u91CF / macOS \u7CFB\u7EDF\u8BBE\u7F6E / Windows Internet \u8BBE\u7F6E\uFF09\u2192 \u76F4\u8FDE\u3002\u67D0\u4E00\u8DF3\u5931\u8D25\u4F1A\u81EA\u52A8\u5C1D\u8BD5\u4E0B\u4E00\u8DF3\u3002",
+    "settings.proxyConfig": "\u5F53\u524D\u4F7F\u7528\u63D2\u4EF6\u914D\u7F6E\u4EE3\u7406\uFF1A{url}",
+    "settings.proxySystem": "\u5DF2\u81EA\u52A8\u68C0\u6D4B\u5230\u7CFB\u7EDF\u4EE3\u7406\uFF1A{url}",
+    "settings.proxyDirect": "\u672A\u68C0\u6D4B\u5230\u4EE3\u7406\uFF0C\u5C06\u76F4\u8FDE\u955C\u50CF\u7AD9"
   },
   en: {
     "app.title": "Study",
@@ -19217,6 +20105,29 @@ var DICT = {
     "reader.tocClose": "Collapse contents",
     "reader.summarize": "Summarize",
     "reader.immersiveExit": "Exit immersive",
+    "reader.noteEmpty": "(no note)",
+    "reader.noteGoto": "Go to this spot",
+    "pdf.pen": "Pen",
+    "pdf.penColor": "Pen color",
+    "pdf.penClear": "Clear page strokes",
+    "shelf.more": "More",
+    "shelf.download": "Download",
+    "shelf.downloading": "Downloading\u2026",
+    "shelf.summarizing": "Summarizing\u2026",
+    "shelf.summarize": "Summarize book",
+    "shelf.remove": "Remove from library",
+    "shelf.removing": "Removing\u2026",
+    "shelf.summaryTitle": "Summarize this book",
+    "shelf.summaryHint": "Send the opening excerpt to a chosen session and let AI outline the themes, chapters, and key points.",
+    "shelf.summaryPrompt": 'Summarize this book:\nTitle: "{title}"{author}{chars}\n\nOpening excerpt:\n\n{sample}\n\nIn English, cover: 1) the theme and central argument 2) chapter structure 3) key takeaways.',
+    "shelf.summaryExcerpt": "Preview the excerpt",
+    "shelf.excerptLabel": "Preview excerpt \xB7 {n} chars",
+    "shelf.sendTo": "Send to",
+    "shelf.send": "Send",
+    "shelf.sending": "Sending\u2026",
+    "shelf.cancel": "Cancel",
+    "reader.summarizePage": "Summarize page",
+    "reader.translate": "Translate",
     "reader.export": "Export notes",
     "reader.summarizing": "Summarizing\u2026",
     "reader.askFail": "Send failed (open a session outside the shelf first)",
@@ -19241,13 +20152,13 @@ var DICT = {
     "stats.ann": "ann.",
     "stats.bm": "bm.",
     "top.sources": "Sources",
-    "list.empty": "Library is empty",
+    "list.empty": 'Library is empty \xB7 Say "add <Title> to my library" in a chat',
     "list.nomatch": "No matching books",
     "item.downloaded": "Downloaded",
     "item.added": "Not downloaded",
     "item.unknown": "Unknown author",
     "item.read": "read",
-    "empty.title": '\u{1F4D6} Say "add <Atomic Habits> to my library" in a chat and books appear here.',
+    "empty.title": 'Say "add <Atomic Habits> to my library" in a chat and books appear here.',
     "empty.sub": "Click a title on the left to read (EPUB paginated, PDF in-browser, TXT/MD plain text).",
     "reader.loading": "Loading\u2026",
     "reader.error": "EPUB render failed: ",
@@ -19287,21 +20198,196 @@ var DICT = {
     "sources.challenge": "browser check",
     "sources.hint": "Book sources stay updated so your books are always findable.",
     "conn.error": "The study service is temporarily unavailable. Try again later.",
-    "conn.errorTail": ""
+    "conn.errorTail": "",
+    // Topbar / common / import
+    "app.back": "Back to library",
+    "app.search": "Search bookshelf",
+    "app.filter": "Filter by status",
+    "app.actions": "Study actions",
+    "app.import": "Import book",
+    "app.importing": "Importing book",
+    "app.retry": "Retry",
+    "app.close": "Close",
+    "app.dur.sec": "{n}s",
+    "app.dur.min": "{n} min",
+    "app.dur.hour": "{n} h",
+    "app.importSize": "Choose a non-empty file under 100 MB.",
+    "app.importFail": "Import failed, please try again.",
+    "app.importStartFail": "Could not start the import, please try again.",
+    "app.importNoId": "Import finished without a book id.",
+    "app.importExisting": "Opened the existing book with the same title.",
+    "app.continueTitle": 'Continue reading "{title}"',
+    "app.continue": "Continue reading",
+    "app.lastPosition": "Last position",
+    "app.unitPage": "p.",
+    "app.unitParagraph": "para.",
+    "app.position": "{unit} {n}",
+    "app.registered": "This book is registered. Import a matching file to start reading.",
+    "app.unsupported": "Unsupported format. Import EPUB, PDF, TXT or Markdown.",
+    "app.emptyHint": "Import a book or pick one from the shelf.",
+    "stats.neverTimed": "Not timed",
+    // Shelf menu / summary modal
+    "shelf.summaryExtractFail": "Cannot extract text from this book. Select text in the reader and ask AI instead.",
+    "shelf.summaryFail": "Summarize failed: ",
+    "shelf.sendFail": "Send failed. Check that the selected session is still available.",
+    "shelf.sent": 'Summary of "{title}" sent to the session',
+    "shelf.confirmRemove": 'Remove "{title}" from the library?\nThe local file will be deleted too. This cannot be undone.',
+    "shelf.removed": '"{title}" removed from the library',
+    "shelf.removeFail": "Remove failed: ",
+    "shelf.downloadNeedLogin": "This mirror requires login to download: set the cookie in Source settings, or import a local file",
+    "shelf.downloaded": '"{title}" downloaded',
+    "shelf.downloadFail": "Download failed",
+    "shelf.downloadFailPrefix": "Download failed: ",
+    "shelf.chars": "chars",
+    "session.placeholder": "Choose a DSH session",
+    "session.hint": "Open a DSH session first.",
+    // PDF reader
+    "pdf.mode": "PDF reading mode",
+    "pdf.scrollMode": "Continuous scroll",
+    "pdf.pageLabel": "Page {page}",
+    "pdf.immersive": "Immersive reading",
+    "pdf.retry": "Retry",
+    "pdf.renderRetry": "Retry page {page}",
+    // Navigation TOC / appearance popover
+    "reader.tocChapter": "Section {n}",
+    "reader.tocGotoFail": "Could not jump to that section.",
+    "reader.tocMissing": "The chapter for this entry was not found.",
+    "reader.appearance": "Layout",
+    "reader.fullscreen": "Fullscreen",
+    "reader.fullscreenExit": "Exit fullscreen",
+    "reader.immersive": "Immersive",
+    "reader.aiExcerpt": "Preview the text to send",
+    "reader.sendFail": "Send failed, please retry.",
+    "reader.fontSizeLabel": "Book font size",
+    "reader.themeLabel": "Book palette",
+    "reader.light": "Day",
+    "reader.sepiaTheme": "Sepia",
+    "reader.nightTheme": "Night",
+    "reader.paginated": "Pages",
+    "reader.scrolling": "Scroll",
+    "reader.fixedLayout": "This book uses fixed layout: its font size and colors are preserved.",
+    "reader.noteAria": "Edit note",
+    "reader.save": "Save",
+    // Reader popovers / contents / notices (were hardcoded Chinese)
+    "reader.retry": "Retry",
+    "reader.close": "Close",
+    "reader.loadFail": "Could not load this EPUB. Check the file and try again.",
+    "reader.tocFragmentMissing": "The subsection for this entry was not found.",
+    "reader.saveFail": "Save failed, please retry.",
+    "reader.highlighted": "Highlighted",
+    "reader.noteSaved": "Note saved",
+    "reader.highlightRemoved": "Highlight removed",
+    "reader.exportCopied": "Reading notes copied",
+    "reader.bookmarkAdded": "Bookmark added",
+    "reader.bookmarkFail": "Could not save the bookmark",
+    "reader.sentTo": "Sent to the selected session",
+    "reader.send": "Send",
+    "reader.cancel": "Cancel",
+    "reader.summarizeChapter": "Summarize chapter",
+    "reader.selectionAria": "Selected text actions",
+    "reader.selectionClose": "Close selection actions",
+    "reader.noteCancel": "Cancel note editing",
+    "reader.bookmarkPct": "At {n}%",
+    "reader.exportTitle": "Reading notes \u2014 {title}",
+    "reader.exportAnnotations": "Annotations ({n})",
+    "reader.exportNote": "Note: {note}",
+    "reader.exportBookmarks": "Bookmarks ({n})",
+    "reader.scopeExplain": "Explain the selection",
+    "reader.scopeTranslate": "Translate the selection",
+    "reader.scopeSummarize": "Summarize the chapter",
+    "reader.scopeSummarizeExcerpt": "Summarize the chapter excerpt",
+    "reader.noChapter": "The current chapter is not loaded yet",
+    "reader.noSection": "The current chapter could not be found",
+    "reader.emptyChapter": "This chapter has no body text to summarize",
+    "reader.promptExplain": 'I am reading "{title}". Chapter file: {href}, position: {cfi}. Please explain this passage and separate what the text says from your own inference.\n\n{text}',
+    "reader.promptTranslate": "Translate the passage below into English, keeping the meaning and tone, and output only the translation:\n\n{text}",
+    "reader.promptSummarize": 'Please summarize the text below. Book: "{title}", chapter file: {href}, current position: {cfi}.\n\n{excerpt}',
+    "text.opening": "Opening text\u2026",
+    // Source browsing (same-origin iframe + injected script)
+    "top.browse": "Search sources",
+    "browse.title": "Browse sources",
+    "browse.search": "Search a title or paste a page URL\u2026",
+    "browse.go": "Go",
+    "browse.loading": "Loading source page\u2026",
+    "browse.empty": "Enter a keyword to search the sources.",
+    "browse.ready": "Found {n} importable entries",
+    "browse.none": "No book entries found on this page",
+    "browse.import": "Import to library",
+    "browse.importing": "Importing\u2026",
+    "browse.imported": '"{title}" imported to the library',
+    "browse.importFail": "Import failed",
+    "browse.conflictTitle": '"{title}" is already in the library',
+    "browse.conflictHint": "Reuse the existing entry or create a new one?",
+    "browse.reuse": "Reuse existing",
+    "browse.create": "Create new",
+    "browse.cancel": "Cancel",
+    "browse.close": "Close",
+    "browse.needLogin": "Download needs mirror-site login: set zlibCookie in the plugin config",
+    "browse.needLoginHint": 'You can also download the file in your browser, then add it with "Import book".',
+    "browse.localImport": "Import from this device",
+    "browse.back": "Back",
+    "browse.home": "Source home",
+    "browse.searchPlaceholder": "Title, author or ISBN\u2026",
+    "browse.searchFail": "Search failed, please try again",
+    "browse.importingShort": "Importing\u2026",
+    "browse.importAgain": "Download again",
+    "browse.inLibrary": "In library",
+    "browse.untitled": "Untitled",
+    "browse.noResult": 'No books found for "{q}"',
+    "browse.noResultHint": "Try fewer keywords, or the original-language title.",
+    "browse.sourceSettings": "Source settings",
+    "browse.fillCookie": "Set cookie",
+    "browse.resultCount": "{n} results{filtered} \xB7 from {mirror}",
+    "browse.allExt": "All formats",
+    "browse.allLang": "All languages",
+    "browse.extFilter": "Filter format",
+    "browse.langFilter": "Filter language",
+    "app.clearSearch": "Clear search",
+    "app.searchCount": "{n}/{total}",
+    "list.nomatchQuery": 'No books match "{q}"',
+    "app.searchOnline": 'Search sources for "{q}"',
+    "settings.cookieTitle": "Mirror login cookie",
+    "settings.cookieHint": "Some mirrors require a login to download. Paste the full Cookie copied from your logged-in browser (stored only in the local library folder).",
+    "settings.cookieFromFile": "Configured (source settings)",
+    "settings.cookieFromConfig": "Configured (plugin config)",
+    "settings.cookieMissing": "Not configured: search works, downloads requiring login will fail",
+    "settings.cookiePlaceholder": "Paste the full cookie from your browser (Cookie: prefix is fine)",
+    "settings.cookiePlaceholderOverride": "Paste a new cookie to override plugin config; save empty to delete the local file",
+    "settings.cookieSaved": "Saved \u2014 effective immediately",
+    "settings.saving": "Saving\u2026",
+    "settings.saveCookie": "Save cookie",
+    "settings.proxyTitle": "Network proxy",
+    "settings.proxyHint": "Detection order: plugin proxy \u2192 system proxy (env / macOS / Windows) \u2192 direct. Failed hops fall through automatically.",
+    "settings.proxyConfig": "Using plugin proxy: {url}",
+    "settings.proxySystem": "Auto-detected system proxy: {url}",
+    "settings.proxyDirect": "No proxy detected; connecting directly"
   }
 };
 
 // src/client/remote.tsx
-var localeT = (_k, fallback) => fallback;
+var localeT = null;
 function setLocaleBinder(binder) {
   localeT = binder;
 }
+function fill(template, vars) {
+  return template.replace(/\{(\w+)\}/g, (match, name) => name in vars ? String(vars[name]) : match);
+}
 function t(key, fallback) {
-  return localeT(key, fallback);
+  if (!localeT) return fallback;
+  let text = "";
+  try {
+    text = localeT(key);
+  } catch {
+    return fallback;
+  }
+  return text && text !== key ? text : fallback;
+}
+function tf(key, fallback, vars = {}) {
+  return fill(t(key, fallback), vars);
 }
 
 // src/client/app.tsx
-var React4 = __toESM(require("react"), 1);
+var React6 = __toESM(require("react"), 1);
 
 // node_modules/lucide-react/dist/esm/createLucideIcon.mjs
 var import_react3 = require("react");
@@ -19641,8 +20727,21 @@ var __iconData7 = {
 __iconData7.node;
 var ChevronRight = createLucideIcon(__iconData7);
 
-// node_modules/lucide-react/dist/esm/icons/circle-x.mjs
+// node_modules/lucide-react/dist/esm/icons/circle-check.mjs
 var __iconData8 = {
+  name: "circle-check",
+  size: 24,
+  node: [
+    ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+    ["path", { d: "m16 9-5.5 5.5L8 12", key: "xofnsj" }]
+  ],
+  aliases: ["check-circle-2"]
+};
+__iconData8.node;
+var CircleCheck = createLucideIcon(__iconData8);
+
+// node_modules/lucide-react/dist/esm/icons/circle-x.mjs
+var __iconData9 = {
   name: "circle-x",
   size: 24,
   node: [
@@ -19652,11 +20751,11 @@ var __iconData8 = {
   ],
   aliases: ["x-circle"]
 };
-__iconData8.node;
-var CircleX = createLucideIcon(__iconData8);
+__iconData9.node;
+var CircleX = createLucideIcon(__iconData9);
 
 // node_modules/lucide-react/dist/esm/icons/copy.mjs
-var __iconData9 = {
+var __iconData10 = {
   name: "copy",
   size: 24,
   node: [
@@ -19664,11 +20763,11 @@ var __iconData9 = {
     ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
   ]
 };
-__iconData9.node;
-var Copy = createLucideIcon(__iconData9);
+__iconData10.node;
+var Copy = createLucideIcon(__iconData10);
 
 // node_modules/lucide-react/dist/esm/icons/download.mjs
-var __iconData10 = {
+var __iconData11 = {
   name: "download",
   size: 24,
   node: [
@@ -19677,11 +20776,43 @@ var __iconData10 = {
     ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
   ]
 };
-__iconData10.node;
-var Download = createLucideIcon(__iconData10);
+__iconData11.node;
+var Download = createLucideIcon(__iconData11);
+
+// node_modules/lucide-react/dist/esm/icons/ellipsis.mjs
+var __iconData12 = {
+  name: "ellipsis",
+  size: 24,
+  node: [
+    ["circle", { cx: "12", cy: "12", r: "1", key: "41hilf" }],
+    ["circle", { cx: "19", cy: "12", r: "1", key: "1wjl8i" }],
+    ["circle", { cx: "5", cy: "12", r: "1", key: "1pcz8c" }]
+  ],
+  aliases: ["more-horizontal"]
+};
+__iconData12.node;
+var Ellipsis = createLucideIcon(__iconData12);
+
+// node_modules/lucide-react/dist/esm/icons/eraser.mjs
+var __iconData13 = {
+  name: "eraser",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21",
+        key: "g5wo59"
+      }
+    ],
+    ["path", { d: "m5.082 11.09 8.828 8.828", key: "1wx5vj" }]
+  ]
+};
+__iconData13.node;
+var Eraser = createLucideIcon(__iconData13);
 
 // node_modules/lucide-react/dist/esm/icons/eye.mjs
-var __iconData11 = {
+var __iconData14 = {
   name: "eye",
   size: 24,
   node: [
@@ -19695,11 +20826,11 @@ var __iconData11 = {
     ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
   ]
 };
-__iconData11.node;
-var Eye = createLucideIcon(__iconData11);
+__iconData14.node;
+var Eye = createLucideIcon(__iconData14);
 
 // node_modules/lucide-react/dist/esm/icons/focus.mjs
-var __iconData12 = {
+var __iconData15 = {
   name: "focus",
   size: 24,
   node: [
@@ -19710,11 +20841,24 @@ var __iconData12 = {
     ["path", { d: "M7 21H5a2 2 0 0 1-2-2v-2", key: "ioqczr" }]
   ]
 };
-__iconData12.node;
-var Focus = createLucideIcon(__iconData12);
+__iconData15.node;
+var Focus = createLucideIcon(__iconData15);
+
+// node_modules/lucide-react/dist/esm/icons/globe.mjs
+var __iconData16 = {
+  name: "globe",
+  size: 24,
+  node: [
+    ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+    ["path", { d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20", key: "13o1zl" }],
+    ["path", { d: "M2 12h20", key: "9i4pu4" }]
+  ]
+};
+__iconData16.node;
+var Globe = createLucideIcon(__iconData16);
 
 // node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs
-var __iconData13 = {
+var __iconData17 = {
   name: "grip-vertical",
   size: 24,
   node: [
@@ -19726,11 +20870,11 @@ var __iconData13 = {
     ["circle", { cx: "15", cy: "19", r: "1", key: "f4zoj3" }]
   ]
 };
-__iconData13.node;
-var GripVertical = createLucideIcon(__iconData13);
+__iconData17.node;
+var GripVertical = createLucideIcon(__iconData17);
 
 // node_modules/lucide-react/dist/esm/icons/highlighter.mjs
-var __iconData14 = {
+var __iconData18 = {
   name: "highlighter",
   size: 24,
   node: [
@@ -19738,11 +20882,27 @@ var __iconData14 = {
     ["path", { d: "m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4", key: "14a9rk" }]
   ]
 };
-__iconData14.node;
-var Highlighter = createLucideIcon(__iconData14);
+__iconData18.node;
+var Highlighter = createLucideIcon(__iconData18);
+
+// node_modules/lucide-react/dist/esm/icons/languages.mjs
+var __iconData19 = {
+  name: "languages",
+  size: 24,
+  node: [
+    ["path", { d: "m5 8 6 6", key: "1wu5hv" }],
+    ["path", { d: "m4 14 6-6 2-3", key: "1k1g8d" }],
+    ["path", { d: "M2 5h12", key: "or177f" }],
+    ["path", { d: "M7 2h1", key: "1t2jsx" }],
+    ["path", { d: "m22 22-5-10-5 10", key: "don7ne" }],
+    ["path", { d: "M14 18h6", key: "1m8k6r" }]
+  ]
+};
+__iconData19.node;
+var Languages = createLucideIcon(__iconData19);
 
 // node_modules/lucide-react/dist/esm/icons/library.mjs
-var __iconData15 = {
+var __iconData20 = {
   name: "library",
   size: 24,
   node: [
@@ -19752,11 +20912,11 @@ var __iconData15 = {
     ["path", { d: "M4 4v16", key: "6qkkli" }]
   ]
 };
-__iconData15.node;
-var Library = createLucideIcon(__iconData15);
+__iconData20.node;
+var Library = createLucideIcon(__iconData20);
 
 // node_modules/lucide-react/dist/esm/icons/maximize.mjs
-var __iconData16 = {
+var __iconData21 = {
   name: "maximize",
   size: 24,
   node: [
@@ -19766,11 +20926,11 @@ var __iconData16 = {
     ["path", { d: "M16 21h3a2 2 0 0 0 2-2v-3", key: "18trek" }]
   ]
 };
-__iconData16.node;
-var Maximize = createLucideIcon(__iconData16);
+__iconData21.node;
+var Maximize = createLucideIcon(__iconData21);
 
 // node_modules/lucide-react/dist/esm/icons/message-square.mjs
-var __iconData17 = {
+var __iconData22 = {
   name: "message-square",
   size: 24,
   node: [
@@ -19783,11 +20943,11 @@ var __iconData17 = {
     ]
   ]
 };
-__iconData17.node;
-var MessageSquare = createLucideIcon(__iconData17);
+__iconData22.node;
+var MessageSquare = createLucideIcon(__iconData22);
 
 // node_modules/lucide-react/dist/esm/icons/minimize.mjs
-var __iconData18 = {
+var __iconData23 = {
   name: "minimize",
   size: 24,
   node: [
@@ -19797,20 +20957,20 @@ var __iconData18 = {
     ["path", { d: "M16 21v-3a2 2 0 0 1 2-2h3", key: "ph8mxp" }]
   ]
 };
-__iconData18.node;
-var Minimize = createLucideIcon(__iconData18);
+__iconData23.node;
+var Minimize = createLucideIcon(__iconData23);
 
 // node_modules/lucide-react/dist/esm/icons/minus.mjs
-var __iconData19 = {
+var __iconData24 = {
   name: "minus",
   size: 24,
   node: [["path", { d: "M5 12h14", key: "1ays0h" }]]
 };
-__iconData19.node;
-var Minus = createLucideIcon(__iconData19);
+__iconData24.node;
+var Minus = createLucideIcon(__iconData24);
 
 // node_modules/lucide-react/dist/esm/icons/moon.mjs
-var __iconData20 = {
+var __iconData25 = {
   name: "moon",
   size: 24,
   node: [
@@ -19823,11 +20983,11 @@ var __iconData20 = {
     ]
   ]
 };
-__iconData20.node;
-var Moon = createLucideIcon(__iconData20);
+__iconData25.node;
+var Moon = createLucideIcon(__iconData25);
 
 // node_modules/lucide-react/dist/esm/icons/move-horizontal.mjs
-var __iconData21 = {
+var __iconData26 = {
   name: "move-horizontal",
   size: 24,
   node: [
@@ -19836,11 +20996,11 @@ var __iconData21 = {
     ["path", { d: "m6 8-4 4 4 4", key: "15zrgr" }]
   ]
 };
-__iconData21.node;
-var MoveHorizontal = createLucideIcon(__iconData21);
+__iconData26.node;
+var MoveHorizontal = createLucideIcon(__iconData26);
 
 // node_modules/lucide-react/dist/esm/icons/move-vertical.mjs
-var __iconData22 = {
+var __iconData27 = {
   name: "move-vertical",
   size: 24,
   node: [
@@ -19849,11 +21009,11 @@ var __iconData22 = {
     ["path", { d: "m8 6 4-4 4 4", key: "ybng9g" }]
   ]
 };
-__iconData22.node;
-var MoveVertical = createLucideIcon(__iconData22);
+__iconData27.node;
+var MoveVertical = createLucideIcon(__iconData27);
 
 // node_modules/lucide-react/dist/esm/icons/palette.mjs
-var __iconData23 = {
+var __iconData28 = {
   name: "palette",
   size: 24,
   node: [
@@ -19870,11 +21030,11 @@ var __iconData23 = {
     ["circle", { cx: "8.5", cy: "7.5", r: ".5", fill: "currentColor", key: "fotxhn" }]
   ]
 };
-__iconData23.node;
-var Palette = createLucideIcon(__iconData23);
+__iconData28.node;
+var Palette = createLucideIcon(__iconData28);
 
 // node_modules/lucide-react/dist/esm/icons/panel-left-close.mjs
-var __iconData24 = {
+var __iconData29 = {
   name: "panel-left-close",
   size: 24,
   node: [
@@ -19884,11 +21044,11 @@ var __iconData24 = {
   ],
   aliases: ["sidebar-close"]
 };
-__iconData24.node;
-var PanelLeftClose = createLucideIcon(__iconData24);
+__iconData29.node;
+var PanelLeftClose = createLucideIcon(__iconData29);
 
 // node_modules/lucide-react/dist/esm/icons/panel-left-open.mjs
-var __iconData25 = {
+var __iconData30 = {
   name: "panel-left-open",
   size: 24,
   node: [
@@ -19898,11 +21058,29 @@ var __iconData25 = {
   ],
   aliases: ["sidebar-open"]
 };
-__iconData25.node;
-var PanelLeftOpen = createLucideIcon(__iconData25);
+__iconData30.node;
+var PanelLeftOpen = createLucideIcon(__iconData30);
+
+// node_modules/lucide-react/dist/esm/icons/pen.mjs
+var __iconData31 = {
+  name: "pen",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
+        key: "1a8usu"
+      }
+    ]
+  ],
+  aliases: ["edit-2"]
+};
+__iconData31.node;
+var Pen = createLucideIcon(__iconData31);
 
 // node_modules/lucide-react/dist/esm/icons/plus.mjs
-var __iconData26 = {
+var __iconData32 = {
   name: "plus",
   size: 24,
   node: [
@@ -19910,11 +21088,11 @@ var __iconData26 = {
     ["path", { d: "M12 5v14", key: "s699le" }]
   ]
 };
-__iconData26.node;
-var Plus = createLucideIcon(__iconData26);
+__iconData32.node;
+var Plus = createLucideIcon(__iconData32);
 
 // node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
-var __iconData27 = {
+var __iconData33 = {
   name: "refresh-cw",
   size: 24,
   node: [
@@ -19924,11 +21102,11 @@ var __iconData27 = {
     ["path", { d: "M8 16H3v5", key: "1cv678" }]
   ]
 };
-__iconData27.node;
-var RefreshCw = createLucideIcon(__iconData27);
+__iconData33.node;
+var RefreshCw = createLucideIcon(__iconData33);
 
 // node_modules/lucide-react/dist/esm/icons/search.mjs
-var __iconData28 = {
+var __iconData34 = {
   name: "search",
   size: 24,
   node: [
@@ -19936,11 +21114,29 @@ var __iconData28 = {
     ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
   ]
 };
-__iconData28.node;
-var Search = createLucideIcon(__iconData28);
+__iconData34.node;
+var Search = createLucideIcon(__iconData34);
+
+// node_modules/lucide-react/dist/esm/icons/send.mjs
+var __iconData35 = {
+  name: "send",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z",
+        key: "16rpl6"
+      }
+    ],
+    ["path", { d: "M20.7 3.3 9.34 14.66", key: "zlf921" }]
+  ]
+};
+__iconData35.node;
+var Send = createLucideIcon(__iconData35);
 
 // node_modules/lucide-react/dist/esm/icons/settings.mjs
-var __iconData29 = {
+var __iconData36 = {
   name: "settings",
   size: 24,
   node: [
@@ -19954,11 +21150,11 @@ var __iconData29 = {
     ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
   ]
 };
-__iconData29.node;
-var Settings = createLucideIcon(__iconData29);
+__iconData36.node;
+var Settings = createLucideIcon(__iconData36);
 
 // node_modules/lucide-react/dist/esm/icons/sparkles.mjs
-var __iconData30 = {
+var __iconData37 = {
   name: "sparkles",
   size: 24,
   node: [
@@ -19975,11 +21171,11 @@ var __iconData30 = {
   ],
   aliases: ["stars"]
 };
-__iconData30.node;
-var Sparkles = createLucideIcon(__iconData30);
+__iconData37.node;
+var Sparkles = createLucideIcon(__iconData37);
 
 // node_modules/lucide-react/dist/esm/icons/star.mjs
-var __iconData31 = {
+var __iconData38 = {
   name: "star",
   size: 24,
   node: [
@@ -19992,11 +21188,11 @@ var __iconData31 = {
     ]
   ]
 };
-__iconData31.node;
-var Star = createLucideIcon(__iconData31);
+__iconData38.node;
+var Star = createLucideIcon(__iconData38);
 
 // node_modules/lucide-react/dist/esm/icons/sticky-note.mjs
-var __iconData32 = {
+var __iconData39 = {
   name: "sticky-note",
   size: 24,
   node: [
@@ -20010,11 +21206,11 @@ var __iconData32 = {
     ["path", { d: "M15 3v5a1 1 0 0 0 1 1h5", key: "6s6qgf" }]
   ]
 };
-__iconData32.node;
-var StickyNote = createLucideIcon(__iconData32);
+__iconData39.node;
+var StickyNote = createLucideIcon(__iconData39);
 
 // node_modules/lucide-react/dist/esm/icons/sun.mjs
-var __iconData33 = {
+var __iconData40 = {
   name: "sun",
   size: 24,
   node: [
@@ -20029,11 +21225,11 @@ var __iconData33 = {
     ["path", { d: "m19.07 4.93-1.41 1.41", key: "1shlcs" }]
   ]
 };
-__iconData33.node;
-var Sun = createLucideIcon(__iconData33);
+__iconData40.node;
+var Sun = createLucideIcon(__iconData40);
 
 // node_modules/lucide-react/dist/esm/icons/trash.mjs
-var __iconData34 = {
+var __iconData41 = {
   name: "trash",
   size: 24,
   node: [
@@ -20045,11 +21241,31 @@ var __iconData34 = {
   ],
   aliases: ["trash-2"]
 };
-__iconData34.node;
-var Trash = createLucideIcon(__iconData34);
+__iconData41.node;
+var Trash = createLucideIcon(__iconData41);
+
+// node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs
+var __iconData42 = {
+  name: "triangle-exclamation-point",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
+        key: "wmoenq"
+      }
+    ],
+    ["path", { d: "M12 9v4", key: "juzpu7" }],
+    ["path", { d: "M12 17h.01", key: "p32p05" }]
+  ],
+  aliases: ["alert-triangle", "triangle-alert"]
+};
+__iconData42.node;
+var TriangleExclamationPoint = createLucideIcon(__iconData42);
 
 // node_modules/lucide-react/dist/esm/icons/type.mjs
-var __iconData35 = {
+var __iconData43 = {
   name: "type",
   size: 24,
   node: [
@@ -20058,11 +21274,11 @@ var __iconData35 = {
     ["path", { d: "M9 20h6", key: "s66wpe" }]
   ]
 };
-__iconData35.node;
-var Type = createLucideIcon(__iconData35);
+__iconData43.node;
+var Type = createLucideIcon(__iconData43);
 
 // node_modules/lucide-react/dist/esm/icons/x.mjs
-var __iconData36 = {
+var __iconData44 = {
   name: "x",
   size: 24,
   node: [
@@ -20070,11 +21286,11 @@ var __iconData36 = {
     ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
   ]
 };
-__iconData36.node;
-var X = createLucideIcon(__iconData36);
+__iconData44.node;
+var X = createLucideIcon(__iconData44);
 
 // node_modules/lucide-react/dist/esm/icons/zoom-in.mjs
-var __iconData37 = {
+var __iconData45 = {
   name: "zoom-in",
   size: 24,
   node: [
@@ -20084,11 +21300,11 @@ var __iconData37 = {
     ["line", { x1: "8", x2: "14", y1: "11", y2: "11", key: "durymu" }]
   ]
 };
-__iconData37.node;
-var ZoomIn = createLucideIcon(__iconData37);
+__iconData45.node;
+var ZoomIn = createLucideIcon(__iconData45);
 
 // node_modules/lucide-react/dist/esm/icons/zoom-out.mjs
-var __iconData38 = {
+var __iconData46 = {
   name: "zoom-out",
   size: 24,
   node: [
@@ -20097,8 +21313,58 @@ var __iconData38 = {
     ["line", { x1: "8", x2: "14", y1: "11", y2: "11", key: "durymu" }]
   ]
 };
-__iconData38.node;
-var ZoomOut = createLucideIcon(__iconData38);
+__iconData46.node;
+var ZoomOut = createLucideIcon(__iconData46);
+
+// src/client/session.ts
+function sessionSnapshot(sessions) {
+  const list = sessions?.list;
+  return list?.getSnapshot?.() ?? list?.get?.() ?? {};
+}
+function listSessions(sessions) {
+  return Object.entries(sessionSnapshot(sessions).byId ?? {}).map(([id, entry]) => ({
+    id,
+    label: entry.displayTitle || entry.title || id.slice(0, 12)
+  }));
+}
+function subscribeSessions(sessions, listener) {
+  const unsubscribe = sessions?.list?.subscribe?.(listener);
+  return typeof unsubscribe === "function" ? unsubscribe : void 0;
+}
+async function sendToSession(sessions, prompt, sessionId) {
+  try {
+    const svc = sessions;
+    if (!svc?.retain) return false;
+    const id = sessionId || listSessions(sessions)[0]?.id;
+    if (!id) return false;
+    const ref = svc.retain(id, { source: "dsh-book.reader" });
+    if (!ref) return false;
+    await ref.ready;
+    const result = await ref.binding?.session?.prompt?.([{ type: "text", text: prompt }], "queue");
+    ref.release?.();
+    return result?.ok !== false;
+  } catch {
+    return false;
+  }
+}
+
+// src/client/session-picker.tsx
+var React = __toESM(require("react"), 1);
+function useSessionOptions(sessions, enabled = true) {
+  const [options, setOptions] = React.useState(() => listSessions(sessions));
+  React.useEffect(() => {
+    if (!enabled) return;
+    const update = () => setOptions(listSessions(sessions));
+    update();
+    return subscribeSessions(sessions, update);
+  }, [enabled, sessions]);
+  return options;
+}
+function SessionSelect({ sessions, value, onChange, disabled = false, label }) {
+  const options = useSessionOptions(sessions);
+  const placeholder = t("session.placeholder", "\u9009\u62E9 DSH \u4F1A\u8BDD");
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("label", { className: "dshb-session-picker" }, /* @__PURE__ */ React.createElement("span", null, label ?? t("shelf.sendTo", "\u53D1\u9001\u5230")), /* @__PURE__ */ React.createElement("select", { value, onChange: (event) => onChange(event.target.value), disabled, "aria-label": placeholder }, /* @__PURE__ */ React.createElement("option", { value: "" }, placeholder), options.map((session) => /* @__PURE__ */ React.createElement("option", { key: session.id, value: session.id }, session.label)))), !options.length && /* @__PURE__ */ React.createElement("span", { className: "dshb-session-hint", role: "status" }, t("session.hint", "\u8BF7\u5148\u5728 DSH \u6253\u5F00\u4E00\u4E2A\u4F1A\u8BDD\u3002")));
+}
 
 // src/shared/types.ts
 var READER_CHUNK_SIZE = 256 * 1024;
@@ -20129,8 +21395,13 @@ function useReaderFetch() {
 }
 async function responseJson(response) {
   if (!response.ok) {
-    const detail = await response.json().catch(() => null);
-    throw new Error(detail?.error || "\u9605\u8BFB\u670D\u52A1\u8BF7\u6C42\u5931\u8D25\uFF08" + response.status + "\uFF09");
+    const text = await response.text().catch(() => "");
+    let detail = null;
+    try {
+      detail = JSON.parse(text);
+    } catch {
+    }
+    throw new Error(detail?.error || text.trim().slice(0, 200) || "\u9605\u8BFB\u670D\u52A1\u8BF7\u6C42\u5931\u8D25\uFF08" + response.status + "\uFF09");
   }
   return response.json();
 }
@@ -20157,36 +21428,92 @@ async function readFile(fetch2, path5, signal) {
   return contents.buffer;
 }
 
+// src/client/pdf-position.ts
+var READING_ANCHOR = 8;
+function clamp01(value) {
+  return Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0;
+}
+function restoreDelta(pageTop, containerTop, pageHeight, offset, anchor = READING_ANCHOR) {
+  if (!(pageHeight > 0)) return 0;
+  return pageTop - containerTop - anchor + pageHeight * clamp01(offset);
+}
+function readOffset(pageTop, containerTop, pageHeight, anchor = READING_ANCHOR) {
+  if (!(pageHeight > 0)) return 0;
+  return clamp01((containerTop + anchor - pageTop) / pageHeight);
+}
+function percentOf(page, offset, numPages) {
+  if (!(numPages > 0)) return 0;
+  return clamp01((Math.max(1, page) - 1 + clamp01(offset)) / numPages);
+}
+function choosePosition(local, remote) {
+  if (!remote) return local;
+  if (!local) return remote;
+  return local.updatedAt > remote.updatedAt ? local : remote;
+}
+
 // src/client/progress.ts
 var prefix = "dsh-book:position:";
+var legacyKey = "dsh-book:progress";
+function normalize(value) {
+  if (!value || typeof value !== "object") return null;
+  const raw = value;
+  const position = {
+    percent: typeof raw.percent === "number" ? clamp01(raw.percent) : 0,
+    offset: typeof raw.offset === "number" ? clamp01(raw.offset) : 0,
+    updatedAt: typeof raw.updatedAt === "string" ? raw.updatedAt : ""
+  };
+  if (typeof raw.href === "string" && raw.href) position.href = raw.href;
+  if (typeof raw.cfi === "string" && raw.cfi) position.cfi = raw.cfi;
+  if (typeof raw.page === "number" && Number.isSafeInteger(raw.page) && raw.page > 0) position.page = raw.page;
+  if (typeof raw.scrollTop === "number" && Number.isFinite(raw.scrollTop) && raw.scrollTop >= 0) position.scrollTop = raw.scrollTop;
+  if (typeof raw.scrollHeight === "number" && Number.isFinite(raw.scrollHeight) && raw.scrollHeight >= 0) position.scrollHeight = raw.scrollHeight;
+  if (!position.page && !position.cfi && !position.href) return null;
+  return position;
+}
 function localProgress(id) {
   try {
     const saved = localStorage.getItem(prefix + id);
-    if (saved) return JSON.parse(saved);
-    const legacy = JSON.parse(localStorage.getItem("dsh-book:progress") || "{}")[id];
-    if (typeof legacy === "string") {
-      return { cfi: legacy.startsWith("epubcfi(") ? legacy : "", href: legacy, percent: 0, updatedAt: "" };
+    if (saved) return normalize(JSON.parse(saved));
+    const legacy = JSON.parse(localStorage.getItem(legacyKey) || "{}")[id];
+    if (typeof legacy === "string" && legacy) {
+      return {
+        cfi: legacy.startsWith("epubcfi(") ? legacy : "",
+        href: legacy.startsWith("epubcfi(") ? "" : legacy,
+        percent: 0,
+        offset: 0,
+        updatedAt: ""
+      };
     }
   } catch {
   }
   return null;
 }
+function cacheProgress(id, position) {
+  try {
+    localStorage.setItem(prefix + id, JSON.stringify(position));
+  } catch {
+  }
+}
 async function loadProgress(fetch2, id) {
   const local = localProgress(id);
   try {
     const response = await responseJson(await fetch2(bookRoute(id, "progress")));
-    if (!response.progress || local && local.updatedAt > response.progress.updatedAt) return local;
-    return response.progress;
+    const remote = normalize(response.progress);
+    const chosen = choosePosition(local, remote);
+    if (chosen && chosen !== local) cacheProgress(id, chosen);
+    return chosen;
   } catch {
     return local;
   }
 }
 function rememberProgress(id, fields) {
-  const position = { ...fields, updatedAt: (/* @__PURE__ */ new Date()).toISOString() };
-  try {
-    localStorage.setItem(prefix + id, JSON.stringify(position));
-  } catch {
-  }
+  const position = {
+    ...fields,
+    percent: clamp01(fields.percent ?? 0),
+    offset: clamp01(fields.offset ?? 0),
+    updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+  };
+  cacheProgress(id, position);
   return position;
 }
 async function saveProgress(fetch2, id, position) {
@@ -20247,7 +21574,7 @@ function useReadingTimer(bookId, active = true) {
 }
 
 // src/client/panel-entry.tsx
-var React = __toESM(require("react"), 1);
+var React2 = __toESM(require("react"), 1);
 
 // icon.svg
 var icon_default = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-labelledby="title">\n  <title id="title">\u4E66\u623F</title>\n  <rect x="2" y="2" width="92" height="92" rx="23" fill="#173B36"/>\n  <path fill="#F5E9CF" d="M17 28c10-2 21 1 28 7v38c-8-6-18-9-28-7V28Z"/>\n  <path fill="#E9D0A2" d="M51 35c7-6 18-9 28-7v38c-10-2-20 1-28 7V35Z"/>\n  <path fill="#C25B46" d="M62 26c4-2 7-3 11-3v28l-5.5-4-5.5 6V26Z"/>\n</svg>\n';
@@ -20255,11 +21582,258 @@ var icon_default = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="9
 // src/client/panel-entry.tsx
 var source = "data:image/svg+xml," + encodeURIComponent(icon_default);
 function PanelEntry({ size = 18 }) {
-  return /* @__PURE__ */ React.createElement("img", { src: source, width: size, height: size, alt: "", "aria-hidden": "true" });
+  return /* @__PURE__ */ React2.createElement("img", { src: source, width: size, height: size, alt: "", "aria-hidden": "true" });
+}
+
+// src/client/browse-modal.tsx
+var React3 = __toESM(require("react"), 1);
+function hostOf(base) {
+  try {
+    return new URL(base).host;
+  } catch {
+    return base;
+  }
+}
+function normalizeExt(value) {
+  return value.trim().toUpperCase().replace(/^\./, "");
+}
+function BrowseModal({ onClose, onImported, onPickLocal, books, initialQuery = "" }) {
+  const fetch2 = useReaderFetch();
+  const inputRef = React3.useRef(null);
+  const searchSeq = React3.useRef(0);
+  const [query, setQuery] = React3.useState(initialQuery);
+  const [submitted, setSubmitted] = React3.useState("");
+  const [results, setResults] = React3.useState([]);
+  const [base, setBase] = React3.useState("");
+  const [loading, setLoading] = React3.useState(false);
+  const [error, setError] = React3.useState("");
+  const [status, setStatus] = React3.useState("");
+  const [busyHref, setBusyHref] = React3.useState("");
+  const [needsLogin, setNeedsLogin] = React3.useState(false);
+  const [conflict, setConflict] = React3.useState(null);
+  const [extFilter, setExtFilter] = React3.useState("all");
+  const [langFilter, setLangFilter] = React3.useState("all");
+  const [importedKeys, setImportedKeys] = React3.useState(() => /* @__PURE__ */ new Set());
+  const [settingsOpen, setSettingsOpen] = React3.useState(false);
+  const [settings, setSettings] = React3.useState(null);
+  const [settingsError, setSettingsError] = React3.useState("");
+  const [cookieDraft, setCookieDraft] = React3.useState("");
+  const [savingCookie, setSavingCookie] = React3.useState(false);
+  const [cookieSaved, setCookieSaved] = React3.useState("");
+  const runSearch = React3.useCallback(async (raw) => {
+    const q = raw.trim();
+    if (!q) return;
+    const seq = ++searchSeq.current;
+    setSubmitted(q);
+    setLoading(true);
+    setError("");
+    setStatus("");
+    setNeedsLogin(false);
+    setExtFilter("all");
+    setLangFilter("all");
+    try {
+      const reply = await responseJson(
+        await fetch2("/api/zlib/search?q=" + encodeURIComponent(q))
+      );
+      if (seq !== searchSeq.current) return;
+      setResults(reply.results || []);
+      setBase(reply.base || "");
+    } catch (e) {
+      if (seq !== searchSeq.current) return;
+      setResults([]);
+      setBase("");
+      setError(e.message || t("browse.searchFail", "\u641C\u7D22\u5931\u8D25\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5"));
+    } finally {
+      if (seq === searchSeq.current) setLoading(false);
+    }
+  }, [fetch2]);
+  React3.useEffect(() => {
+    inputRef.current?.focus();
+    if (initialQuery.trim()) void runSearch(initialQuery);
+  }, []);
+  const loadSettings = React3.useCallback(async () => {
+    setSettingsError("");
+    try {
+      setSettings(await responseJson(await fetch2("/api/settings")));
+    } catch (e) {
+      setSettingsError(e.message);
+    }
+  }, [fetch2]);
+  const toggleSettings = () => {
+    const next = !settingsOpen;
+    setSettingsOpen(next);
+    setCookieSaved("");
+    if (next) void loadSettings();
+  };
+  const saveCookie = async () => {
+    setSavingCookie(true);
+    setSettingsError("");
+    setCookieSaved("");
+    try {
+      const reply = await responseJson(await fetch2("/api/settings", postJson({ zlibCookie: cookieDraft })));
+      setSettings(reply);
+      setCookieDraft("");
+      setCookieSaved(t("settings.cookieSaved", "\u5DF2\u4FDD\u5B58\uFF0C\u7ACB\u5373\u751F\u6548"));
+      setNeedsLogin(!reply.cookieConfigured && needsLogin);
+    } catch (e) {
+      setSettingsError(e.message);
+    } finally {
+      setSavingCookie(false);
+    }
+  };
+  const doImport = async (req, mode) => {
+    setBusyHref(req.href);
+    setError("");
+    setNeedsLogin(false);
+    setStatus(t("browse.importing", "\u6B63\u5728\u5BFC\u5165\u2026"));
+    try {
+      const reply = await responseJson(
+        await fetch2("/api/books/import-url", postJson({ ...req, base: base || void 0, mode }))
+      );
+      if (reply.needLogin) {
+        setNeedsLogin(true);
+        setError(reply.error || t("browse.needLogin", "\u8BE5\u955C\u50CF\u7AD9\u4E0B\u8F7D\u9700\u8981\u767B\u5F55\u6001\uFF0C\u8BF7\u5728\u300C\u4E66\u6E90\u8BBE\u7F6E\u300D\u4E2D\u586B\u5199 Cookie"));
+        setStatus("");
+        return;
+      }
+      if (!reply.ok) {
+        setError(reply.error || t("browse.importFail", "\u5BFC\u5165\u5931\u8D25"));
+        setStatus("");
+        return;
+      }
+      setConflict(null);
+      setImportedKeys((prev) => new Set(prev).add(req.href));
+      onImported();
+      setStatus(tf("browse.imported", "\u300A{title}\u300B\u5DF2\u5BFC\u5165\u4E66\u5E93", { title: req.title || req.href }));
+    } catch (e) {
+      setError(e.message);
+      setStatus("");
+    } finally {
+      setBusyHref("");
+    }
+  };
+  const requestImport = (result) => {
+    if (!result.href) return;
+    const req = { href: result.href, title: result.title, author: result.author };
+    const same = books.find((b) => result.title && (b.title === result.title || b.titleZh === result.title) || b.title === result.title);
+    if (same) setConflict({ req, base });
+    else void doImport(req, "create");
+  };
+  const extOptions = React3.useMemo(
+    () => [...new Set(results.map((r) => normalizeExt(r.ext)).filter(Boolean))],
+    [results]
+  );
+  const langOptions = React3.useMemo(
+    () => [...new Set(results.map((r) => (r.lang || "").trim()).filter(Boolean))],
+    [results]
+  );
+  const visibleResults = React3.useMemo(() => results.filter((r) => {
+    if (extFilter !== "all" && normalizeExt(r.ext) !== extFilter) return false;
+    if (langFilter !== "all" && (r.lang || "").trim() !== langFilter) return false;
+    return true;
+  }), [results, extFilter, langFilter]);
+  const inLibrary = (result) => importedKeys.has(result.href) || books.some((b) => b.title === result.title || b.titleZh === result.title);
+  return /* @__PURE__ */ React3.createElement("div", { className: "dshb-modal-backdrop", onClick: onClose }, /* @__PURE__ */ React3.createElement(
+    "div",
+    {
+      className: "dshb-modal dshb-browse-modal",
+      role: "dialog",
+      "aria-modal": "true",
+      "aria-label": t("browse.title", "\u641C\u7D22\u4E66\u6E90"),
+      onClick: (e) => e.stopPropagation()
+    },
+    /* @__PURE__ */ React3.createElement("div", { className: "dshb-modal-head" }, /* @__PURE__ */ React3.createElement("span", null, /* @__PURE__ */ React3.createElement(Globe, { size: 15, style: { verticalAlign: "middle", marginRight: 6 } }), t("browse.title", "\u641C\u7D22\u4E66\u6E90")), /* @__PURE__ */ React3.createElement("button", { onClick: onClose }, t("browse.close", "\u5173\u95ED"))),
+    /* @__PURE__ */ React3.createElement("div", { className: "dshb-browse-bar" }, /* @__PURE__ */ React3.createElement("form", { onSubmit: (e) => {
+      e.preventDefault();
+      void runSearch(query);
+    } }, /* @__PURE__ */ React3.createElement(
+      "input",
+      {
+        ref: inputRef,
+        value: query,
+        onChange: (e) => setQuery(e.target.value),
+        placeholder: t("browse.searchPlaceholder", "\u8F93\u5165\u4E66\u540D\u3001\u4F5C\u8005\u6216 ISBN\u2026"),
+        "aria-label": t("browse.searchPlaceholder", "\u8F93\u5165\u4E66\u540D\u3001\u4F5C\u8005\u6216 ISBN\u2026")
+      }
+    ), query && /* @__PURE__ */ React3.createElement(
+      "button",
+      {
+        type: "button",
+        className: "dshb-search-clear",
+        style: { position: "static", transform: "none" },
+        onClick: () => {
+          setQuery("");
+          inputRef.current?.focus();
+        },
+        "aria-label": t("app.clearSearch", "\u6E05\u7A7A\u641C\u7D22")
+      },
+      /* @__PURE__ */ React3.createElement(X, { size: 14 })
+    ), /* @__PURE__ */ React3.createElement("button", { type: "submit", className: "dshb-primary", disabled: loading || !query.trim() }, /* @__PURE__ */ React3.createElement(Search, { size: 14 }), " ", t("browse.go", "\u641C\u7D22"))), /* @__PURE__ */ React3.createElement("div", { className: "dshb-browse-actions" }, /* @__PURE__ */ React3.createElement(
+      "button",
+      {
+        type: "button",
+        className: "dshb-ghost-btn" + (settingsOpen ? " active" : ""),
+        onClick: toggleSettings,
+        "aria-expanded": settingsOpen
+      },
+      /* @__PURE__ */ React3.createElement(Settings, { size: 13 }),
+      " ",
+      t("browse.sourceSettings", "\u4E66\u6E90\u8BBE\u7F6E")
+    ), onPickLocal && /* @__PURE__ */ React3.createElement("button", { type: "button", className: "dshb-ghost-btn", onClick: () => {
+      onClose();
+      onPickLocal();
+    } }, /* @__PURE__ */ React3.createElement(BookOpen, { size: 13 }), " ", t("browse.localImport", "\u4ECE\u672C\u673A\u5BFC\u5165")))),
+    settingsOpen && /* @__PURE__ */ React3.createElement("div", { className: "dshb-browse-toolbar", style: { alignItems: "stretch", flexDirection: "column" } }, settingsError && /* @__PURE__ */ React3.createElement("div", { className: "dshb-browse-notice error" }, settingsError), /* @__PURE__ */ React3.createElement("div", { className: "dshb-settings-section", style: { borderTop: "none", paddingTop: 0 } }, /* @__PURE__ */ React3.createElement("h4", null, t("settings.cookieTitle", "\u955C\u50CF\u7AD9\u767B\u5F55 Cookie")), /* @__PURE__ */ React3.createElement("p", { className: "dshb-settings-hint" }, t("settings.cookieHint", "\u90E8\u5206\u955C\u50CF\u7AD9\u4E0B\u8F7D\u9700\u8981\u767B\u5F55\u6001\u3002\u5728\u6D4F\u89C8\u5668\u767B\u5F55\u955C\u50CF\u7AD9\u540E\u590D\u5236\u6574\u6BB5 Cookie \u7C98\u8D34\u5230\u8FD9\u91CC\uFF08\u53EA\u4FDD\u5B58\u5728\u672C\u673A\u4E66\u5E93\u76EE\u5F55\uFF0C\u4E0D\u4F1A\u4E0A\u4F20\uFF09\u3002")), /* @__PURE__ */ React3.createElement("div", { className: "dshb-settings-status" }, settings?.cookieConfigured ? /* @__PURE__ */ React3.createElement(React3.Fragment, null, /* @__PURE__ */ React3.createElement(CircleCheck, { size: 13 }), " ", settings.cookieFromFile ? t("settings.cookieFromFile", "\u5DF2\u914D\u7F6E\uFF08\u6765\u81EA\u4E66\u6E90\u8BBE\u7F6E\uFF09") : t("settings.cookieFromConfig", "\u5DF2\u914D\u7F6E\uFF08\u6765\u81EA\u63D2\u4EF6\u914D\u7F6E\uFF09")) : /* @__PURE__ */ React3.createElement(React3.Fragment, null, /* @__PURE__ */ React3.createElement(TriangleExclamationPoint, { size: 13 }), " ", t("settings.cookieMissing", "\u672A\u914D\u7F6E\uFF1A\u53EA\u80FD\u641C\u7D22\uFF0C\u65E0\u6CD5\u4E0B\u8F7D\u9700\u8981\u767B\u5F55\u7684\u955C\u50CF\u8D44\u6E90"))), /* @__PURE__ */ React3.createElement(
+      "textarea",
+      {
+        className: "dshb-cookie-input",
+        value: cookieDraft,
+        onChange: (e) => setCookieDraft(e.target.value),
+        placeholder: settings?.cookieFromConfig ? t("settings.cookiePlaceholderOverride", "\u7C98\u8D34\u65B0\u7684 Cookie \u53EF\u8986\u76D6\u63D2\u4EF6\u914D\u7F6E\u91CC\u7684\u503C\uFF1B\u7559\u7A7A\u4FDD\u5B58\u5219\u5220\u9664\u672C\u673A\u6587\u4EF6") : t("settings.cookiePlaceholder", "\u7C98\u8D34\u6D4F\u89C8\u5668\u91CC\u590D\u5236\u7684\u4E00\u6574\u6BB5 Cookie\uFF08\u652F\u6301\u5E26 Cookie: \u524D\u7F00\uFF09")
+      }
+    ), /* @__PURE__ */ React3.createElement("div", { className: "dshb-settings-actions" }, /* @__PURE__ */ React3.createElement(
+      "button",
+      {
+        type: "button",
+        className: "dshb-primary",
+        disabled: savingCookie,
+        onClick: () => void saveCookie()
+      },
+      savingCookie ? t("settings.saving", "\u4FDD\u5B58\u4E2D\u2026") : t("settings.saveCookie", "\u4FDD\u5B58 Cookie")
+    ), cookieSaved && /* @__PURE__ */ React3.createElement("span", { className: "dshb-settings-saved" }, cookieSaved))), /* @__PURE__ */ React3.createElement("div", { className: "dshb-settings-section" }, /* @__PURE__ */ React3.createElement("h4", null, t("settings.proxyTitle", "\u7F51\u7EDC\u4EE3\u7406")), /* @__PURE__ */ React3.createElement("p", { className: "dshb-settings-hint" }, t("settings.proxyHint", "\u81EA\u52A8\u63A2\u6D4B\u987A\u5E8F\uFF1A\u63D2\u4EF6\u914D\u7F6E\u7684 proxy \u2192 \u7CFB\u7EDF\u4EE3\u7406\uFF08\u73AF\u5883\u53D8\u91CF / macOS \u7CFB\u7EDF\u8BBE\u7F6E / Windows Internet \u8BBE\u7F6E\uFF09\u2192 \u76F4\u8FDE\u3002\u67D0\u4E00\u8DF3\u5931\u8D25\u4F1A\u81EA\u52A8\u5C1D\u8BD5\u4E0B\u4E00\u8DF3\u3002")), settings?.proxy && /* @__PURE__ */ React3.createElement("div", { className: "dshb-settings-status" + (settings.proxy.active ? " ok" : " warn") }, settings.proxy.source === "config" && tf("settings.proxyConfig", "\u5F53\u524D\u4F7F\u7528\u63D2\u4EF6\u914D\u7F6E\u4EE3\u7406\uFF1A{url}", { url: settings.proxy.configured }), settings.proxy.source === "system" && tf("settings.proxySystem", "\u5DF2\u81EA\u52A8\u68C0\u6D4B\u5230\u7CFB\u7EDF\u4EE3\u7406\uFF1A{url}", { url: settings.proxy.detected }), settings.proxy.source === "direct" && t("settings.proxyDirect", "\u672A\u68C0\u6D4B\u5230\u4EE3\u7406\uFF0C\u5C06\u76F4\u8FDE\u955C\u50CF\u7AD9")))),
+    error && /* @__PURE__ */ React3.createElement("div", { className: "dshb-browse-notice error", role: "alert" }, /* @__PURE__ */ React3.createElement("span", null, error), needsLogin && /* @__PURE__ */ React3.createElement("button", { type: "button", onClick: () => {
+      if (!settingsOpen) toggleSettings();
+      else void loadSettings();
+    } }, t("browse.fillCookie", "\u586B\u5199 Cookie"))),
+    status && !error && /* @__PURE__ */ React3.createElement("div", { className: "dshb-browse-status", role: "status" }, status),
+    results.length > 0 && /* @__PURE__ */ React3.createElement("div", { className: "dshb-browse-toolbar" }, /* @__PURE__ */ React3.createElement("select", { "aria-label": t("browse.extFilter", "\u683C\u5F0F\u7B5B\u9009"), value: extFilter, onChange: (e) => setExtFilter(e.target.value) }, /* @__PURE__ */ React3.createElement("option", { value: "all" }, t("browse.allExt", "\u5168\u90E8\u683C\u5F0F")), extOptions.map((ext) => /* @__PURE__ */ React3.createElement("option", { key: ext, value: ext }, ext))), /* @__PURE__ */ React3.createElement("select", { "aria-label": t("browse.langFilter", "\u8BED\u8A00\u7B5B\u9009"), value: langFilter, onChange: (e) => setLangFilter(e.target.value) }, /* @__PURE__ */ React3.createElement("option", { value: "all" }, t("browse.allLang", "\u5168\u90E8\u8BED\u8A00")), langOptions.map((lang) => /* @__PURE__ */ React3.createElement("option", { key: lang, value: lang }, lang))), /* @__PURE__ */ React3.createElement("span", { className: "dshb-browse-count" }, tf("browse.resultCount", "\u5171 {n} \u6761{filtered} \xB7 \u6765\u6E90 {mirror}", {
+      n: visibleResults.length,
+      filtered: visibleResults.length !== results.length ? ` / ${results.length}` : "",
+      mirror: hostOf(base)
+    }))),
+    /* @__PURE__ */ React3.createElement("div", { className: "dshb-browse-results" }, loading && /* @__PURE__ */ React3.createElement("div", { className: "dshb-browse-loading", role: "status", "aria-label": t("browse.loading", "\u6B63\u5728\u641C\u7D22\u2026") }, /* @__PURE__ */ React3.createElement("div", { className: "dshb-skeleton" }), /* @__PURE__ */ React3.createElement("div", { className: "dshb-skeleton" }), /* @__PURE__ */ React3.createElement("div", { className: "dshb-skeleton" })), !loading && !submitted && /* @__PURE__ */ React3.createElement("div", { className: "dshb-browse-placeholder" }, t("browse.empty", "\u8F93\u5165\u5173\u952E\u8BCD\u5F00\u59CB\u641C\u7D22\u4E66\u6E90\u3002")), !loading && submitted && results.length === 0 && !error && /* @__PURE__ */ React3.createElement("div", { className: "dshb-search-empty" }, /* @__PURE__ */ React3.createElement(Search, { size: 22, style: { opacity: 0.45 } }), /* @__PURE__ */ React3.createElement("span", null, tf("browse.noResult", "\u6CA1\u6709\u627E\u5230\u4E0E\u300C{q}\u300D\u76F8\u5173\u7684\u4E66", { q: submitted })), /* @__PURE__ */ React3.createElement("span", { style: { fontSize: 12 } }, t("browse.noResultHint", "\u53EF\u4EE5\u8BD5\u8BD5\u53EA\u8F93\u5165\u4E66\u540D\u5173\u952E\u8BCD\uFF0C\u6216\u5207\u6362\u82F1\u6587/\u4E2D\u6587\u4E66\u540D\u3002"))), !loading && visibleResults.map((result, index) => {
+      const ext = normalizeExt(result.ext);
+      const already = inLibrary(result);
+      const busy = busyHref === result.href;
+      return /* @__PURE__ */ React3.createElement("div", { className: "dshb-result-card", key: result.href + ":" + index }, /* @__PURE__ */ React3.createElement("div", { className: "dshb-result-main" }, /* @__PURE__ */ React3.createElement("div", { className: "dshb-result-title" }, result.title || t("browse.untitled", "\u672A\u547D\u540D")), result.author && /* @__PURE__ */ React3.createElement("div", { className: "dshb-result-author" }, result.author), /* @__PURE__ */ React3.createElement("div", { className: "dshb-result-meta" }, ext && /* @__PURE__ */ React3.createElement("span", { className: "dshb-result-chip ext" }, ext), result.size && /* @__PURE__ */ React3.createElement("span", { className: "dshb-result-chip" }, result.size), result.year && /* @__PURE__ */ React3.createElement("span", { className: "dshb-result-chip" }, result.year), result.lang && /* @__PURE__ */ React3.createElement("span", { className: "dshb-result-chip" }, result.lang), result.publisher && /* @__PURE__ */ React3.createElement("span", { className: "dshb-result-chip" }, result.publisher))), /* @__PURE__ */ React3.createElement("div", { className: "dshb-result-actions" }, already ? /* @__PURE__ */ React3.createElement("span", { className: "dshb-result-inlib" }, t("browse.inLibrary", "\u5DF2\u5728\u4E66\u5E93")) : null, /* @__PURE__ */ React3.createElement(
+        "button",
+        {
+          type: "button",
+          className: "dshb-primary",
+          disabled: Boolean(busyHref),
+          onClick: () => requestImport(result)
+        },
+        /* @__PURE__ */ React3.createElement(Download, { size: 13 }),
+        " ",
+        busy ? t("browse.importingShort", "\u5BFC\u5165\u4E2D\u2026") : already ? t("browse.importAgain", "\u91CD\u65B0\u4E0B\u8F7D") : t("browse.import", "\u5BFC\u5165\u5230\u4E66\u5E93")
+      )));
+    })),
+    conflict && /* @__PURE__ */ React3.createElement("div", { className: "dshb-browse-confirm-backdrop" }, /* @__PURE__ */ React3.createElement("div", { className: "dshb-browse-confirm", role: "alertdialog", "aria-modal": "true" }, /* @__PURE__ */ React3.createElement("h3", null, tf("browse.conflictTitle", "\u4E66\u5E93\u91CC\u5DF2\u6709\u300A{title}\u300B", { title: conflict.req.title || conflict.req.href })), /* @__PURE__ */ React3.createElement("p", null, t("browse.conflictHint", "\u8981\u590D\u7528\u5DF2\u6709\u8BB0\u5F55\uFF0C\u8FD8\u662F\u65B0\u5EFA\u4E00\u6761\uFF1F")), /* @__PURE__ */ React3.createElement("div", { className: "dshb-browse-confirm-actions" }, /* @__PURE__ */ React3.createElement("button", { className: "dshb-primary", disabled: Boolean(busyHref), onClick: () => void doImport(conflict.req, "reuse") }, t("browse.reuse", "\u590D\u7528\u5DF2\u6709\u8BB0\u5F55")), /* @__PURE__ */ React3.createElement("button", { disabled: Boolean(busyHref), onClick: () => void doImport(conflict.req, "create") }, t("browse.create", "\u65B0\u5EFA\u4E00\u6761")), /* @__PURE__ */ React3.createElement("button", { disabled: Boolean(busyHref), onClick: () => setConflict(null) }, t("browse.cancel", "\u53D6\u6D88")))))
+  ));
 }
 
 // src/client/epub-reader.tsx
-var React2 = __toESM(require("react"), 1);
+var React4 = __toESM(require("react"), 1);
 
 // node_modules/epubjs/src/book.js
 var import_event_emitter10 = __toESM(require_event_emitter());
@@ -23951,12 +25525,12 @@ var Resources = class {
    * @param  {method} [resolver]
    * @return {Promise}
    */
-  replaceCss(archive, resolver) {
+  replaceCss(archive2, resolver) {
     var replaced = [];
-    archive = archive || this.settings.archive;
+    archive2 = archive2 || this.settings.archive;
     resolver = resolver || this.settings.resolver;
     this.cssUrls.forEach(function(href) {
-      var replacement = this.createCssFile(href, archive, resolver).then(function(replacementUrl) {
+      var replacement = this.createCssFile(href, archive2, resolver).then(function(replacementUrl) {
         var indexInUrls = this.urls.indexOf(href);
         if (indexInUrls > -1) {
           this.replacementUrls[indexInUrls] = replacementUrl;
@@ -30578,77 +32152,191 @@ var epub_default = ePub;
 // node_modules/epubjs/src/index.js
 var src_default = epub_default;
 
+// src/client/epub-appearance.ts
+var colors = {
+  light: { paper: "#fdfbf7", ink: "#262726", link: "#235c77" },
+  sepia: { paper: "#f4ecd8", ink: "#483725", link: "#775029" },
+  night: { paper: "#1c1d20", ink: "#e2dfd8", link: "#91c9ed" }
+};
+var textStyles = /* @__PURE__ */ new WeakMap();
+function applyAppearance(document2, font, theme) {
+  if (!document2.body || !document2.defaultView) return;
+  const palette = colors[theme];
+  let styles = textStyles.get(document2);
+  if (!styles) {
+    styles = [document2.documentElement, document2.body, ...document2.body.querySelectorAll("*")].filter((element) => element.namespaceURI === "http://www.w3.org/1999/xhtml" && !element.closest("style, script, math, svg, video, audio")).map((element) => {
+      const computed = document2.defaultView.getComputedStyle(element);
+      return {
+        element,
+        size: parseFloat(computed.fontSize),
+        font: element.style.getPropertyValue("font-size"),
+        priority: element.style.getPropertyPriority("font-size"),
+        background: computed.backgroundColor !== "rgba(0, 0, 0, 0)"
+      };
+    });
+    textStyles.set(document2, styles);
+  }
+  for (const { element, size, font: original, priority, background } of styles) {
+    element.style.setProperty("color", element.closest("a[href]") ? palette.link : palette.ink, "important");
+    if (element === document2.body || element === document2.documentElement) {
+      element.style.setProperty("background-color", palette.paper, "important");
+    } else if (background) {
+      element.style.setProperty("background-color", "transparent", "important");
+    }
+    if (font !== 100 && Number.isFinite(size)) {
+      element.style.setProperty("font-size", `${size * font / 100}px`, "important");
+    } else if (original) element.style.setProperty("font-size", original, priority);
+    else element.style.removeProperty("font-size");
+  }
+}
+
+// src/client/epub-toc.ts
+var archive = "https://epub.invalid/";
+function decode(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+function fileOf(url) {
+  return decode(url.pathname);
+}
+function resolveTocTarget(href, spine, navigationPath, packagePath) {
+  if (!href || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href)) return null;
+  try {
+    const packageUrl = new URL(packagePath || "/", archive);
+    const navUrl = new URL(navigationPath || "", packageUrl);
+    for (const base of [navUrl, packageUrl, new URL(archive)]) {
+      const target = new URL(href, base);
+      const item = spine.find((section) => fileOf(new URL(section.url || section.href, packageUrl)) === fileOf(target));
+      if (item) return { item, fragment: decode(target.hash.slice(1)) };
+    }
+  } catch {
+  }
+  return null;
+}
+
 // src/client/epub-reader.tsx
-var HL_STYLES = { fill: "rgba(255, 214, 64, 0.38)", "fill-opacity": "0.38" };
+function textBoundary(container, offset, start) {
+  if (container.nodeType === Node.TEXT_NODE) return [container, offset];
+  const first = start ? container.childNodes[offset] : container.childNodes[offset - 1];
+  const child = first || (start ? container.childNodes[offset - 1] : container.childNodes[offset]);
+  if (!child || !child.ownerDocument) return [container, offset];
+  const atStart = start === Boolean(first);
+  if (child.nodeType === Node.TEXT_NODE) return [child, atStart ? 0 : child.textContent?.length || 0];
+  const walker = child.ownerDocument.createTreeWalker(child, NodeFilter.SHOW_TEXT);
+  let text = walker.nextNode();
+  if (text && !atStart) {
+    for (let next = walker.nextNode(); next; next = walker.nextNode()) text = next;
+  }
+  return text ? [text, atStart ? 0 : text.textContent?.length || 0] : [container, offset];
+}
+var HL_STYLES = { fill: "#edc465", "fill-opacity": "0.32", "mix-blend-mode": "normal" };
 function EpubReader({ bookId, title, url, sessions, onImmersiveChange }) {
   const fetch2 = useReaderFetch();
-  const bookBytes = React2.useRef(null);
-  const hostRef = React2.useRef(null);
-  const stageRef = React2.useRef(null);
-  const renditionRef = React2.useRef(null);
-  const bookRef = React2.useRef(null);
-  const annotationsRef = React2.useRef([]);
-  const [toc, setToc] = React2.useState([]);
-  const [chapterReady, setChapterReady] = React2.useState(false);
-  const [progress, setProgress] = React2.useState("");
-  const [font, setFont] = React2.useState(() => Number(localStorage.getItem("dsh-book:font") || 100));
-  const [theme, setTheme] = React2.useState(() => {
+  const bookBytes = React4.useRef(null);
+  const hostRef = React4.useRef(null);
+  const stageRef = React4.useRef(null);
+  const renditionRef = React4.useRef(null);
+  const bookRef = React4.useRef(null);
+  const annotationsRef = React4.useRef([]);
+  const visibleAnnotations = React4.useRef(/* @__PURE__ */ new Set());
+  const [toc, setToc] = React4.useState([]);
+  const [activeToc, setActiveToc] = React4.useState("");
+  const [fixedLayout, setFixedLayout] = React4.useState(false);
+  const [chapterReady, setChapterReady] = React4.useState(false);
+  const [progress, setProgress] = React4.useState("");
+  const [font, setFont] = React4.useState(() => Math.min(200, Math.max(80, Number(localStorage.getItem("dsh-book:font")) || 100)));
+  const [theme, setTheme] = React4.useState(() => {
     const saved = localStorage.getItem("dsh-book:theme");
-    if (saved) return saved;
+    if (saved === "light" || saved === "sepia" || saved === "night") return saved;
     return document.body?.hasAttribute?.("data-ds-dark-theme") ? "night" : "light";
   });
-  const [error, setError] = React2.useState("");
-  const [loading, setLoading] = React2.useState(true);
-  const [tocOpen, setTocOpen] = React2.useState(false);
-  const [isFullscreen, setIsFullscreen] = React2.useState(false);
-  const [immersive, setImmersive] = React2.useState(false);
-  const [flow, setFlow] = React2.useState(() => localStorage.getItem("dsh-book:flow") || "paginated");
-  const [fontPanelOpen, setFontPanelOpen] = React2.useState(false);
-  const [bookmarkPanelOpen, setBookmarkPanelOpen] = React2.useState(false);
-  const [annotationPanelOpen, setAnnotationPanelOpen] = React2.useState(false);
-  const [annotations, setAnnotations] = React2.useState([]);
-  const [bookmarks, setBookmarks] = React2.useState([]);
-  const [selection, setSelection] = React2.useState(null);
-  const selectionRef = React2.useRef(null);
-  const selectionBarRef = React2.useRef(null);
-  selectionRef.current = selection;
-  const [noteDraft, setNoteDraft] = React2.useState("");
-  const [askState, setAskState] = React2.useState("");
-  const [summarizing, setSummarizing] = React2.useState(false);
-  const [mutationError, setMutationError] = React2.useState("");
-  const [saving, setSaving] = React2.useState(false);
-  const [aiDraft, setAiDraft] = React2.useState(null);
-  const [target, setTarget] = React2.useState("");
-  const [appearance, showAppearance] = React2.useState(false);
-  const [attempt, retry] = React2.useReducer((value) => value + 1, 0);
-  const sessionsSvc = sessions;
-  const [sessionOptions, setSessionOptions] = React2.useState([]);
-  React2.useEffect(() => {
-    if (!aiDraft) return;
-    const list = sessionsSvc?.list;
-    const update = () => {
-      const snapshot = list?.getSnapshot?.() ?? list?.get?.();
-      setSessionOptions(Object.entries(snapshot?.byId ?? {}).map(([id, entry]) => {
-        const item = entry;
-        return { id, label: item.displayTitle || item.title || id.slice(0, 12) };
-      }));
+  const [error, setError] = React4.useState("");
+  const [loading, setLoading] = React4.useState(true);
+  const [tocOpen, setTocOpen] = React4.useState(false);
+  const [isFullscreen, setIsFullscreen] = React4.useState(false);
+  const [immersive, setImmersive] = React4.useState(false);
+  const [flow, setFlow] = React4.useState(() => localStorage.getItem("dsh-book:flow") || "paginated");
+  const [bookmarkPanelOpen, setBookmarkPanelOpen] = React4.useState(false);
+  const [annotationPanelOpen, setAnnotationPanelOpen] = React4.useState(false);
+  const [notePopup, setNotePopup] = React4.useState(null);
+  const [annotations, setAnnotations] = React4.useState([]);
+  const [bookmarks, setBookmarks] = React4.useState([]);
+  const [selection, setSelection] = React4.useState(null);
+  const selectionRef = React4.useRef(null);
+  const selectionBarRef = React4.useRef(null);
+  const [menuStyle, setMenuStyle] = React4.useState({});
+  const preferences = React4.useRef({ font, theme });
+  const relayout = React4.useRef(void 0);
+  const tocRequest = React4.useRef(0);
+  const mutationInFlight = React4.useRef(false);
+  const [feedback, setFeedback] = React4.useState("");
+  function select(value) {
+    selectionRef.current = value;
+    setSelection(value);
+  }
+  React4.useLayoutEffect(() => {
+    const stage = stageRef.current;
+    const menu = selectionBarRef.current;
+    if (!selection || !stage || !menu) return;
+    const place = () => {
+      const anchor = selection.rect;
+      const maxLeft = Math.max(8, stage.clientWidth - menu.offsetWidth - 8);
+      const maxTop = Math.max(8, stage.clientHeight - menu.offsetHeight - 8);
+      if (!anchor || selection.noting || anchor.bottom < 0 || anchor.top > stage.clientHeight) {
+        setMenuStyle({ left: 8, bottom: 8 });
+        return;
+      }
+      const after = anchor.bottom + 8;
+      const before = anchor.top - menu.offsetHeight - 8;
+      const top = after <= maxTop ? after : before >= 8 ? before : maxTop;
+      setMenuStyle({ left: Math.max(8, Math.min(anchor.left, maxLeft)), top: Math.max(8, top) });
     };
-    update();
-    const unsubscribe = list?.subscribe?.(update);
-    return typeof unsubscribe === "function" ? unsubscribe : void 0;
-  }, [aiDraft, sessionsSvc]);
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(stage);
+    observer.observe(menu);
+    return () => observer.disconnect();
+  }, [selection]);
+  const [noteDraft, setNoteDraft] = React4.useState("");
+  const [askState, setAskState] = React4.useState("");
+  const [summarizing, setSummarizing] = React4.useState(false);
+  const [mutationError, setMutationError] = React4.useState("");
+  const [saving, setSaving] = React4.useState(false);
+  const [aiDraft, setAiDraft] = React4.useState(null);
+  const [target, setTarget] = React4.useState("");
+  const [appearance, showAppearance] = React4.useState(false);
+  const [attempt, retry] = React4.useReducer((value) => value + 1, 0);
+  const sessionsSvc = sessions;
+  const sessionOptions = useSessionOptions(sessionsSvc, Boolean(aiDraft));
   annotationsRef.current = annotations;
-  React2.useEffect(() => {
-    const renderer = renditionRef.current;
-    if (!renderer) return;
-    for (const item of annotations) {
+  function syncHighlights(renderer, items) {
+    const desired = new Set(items.map((item) => item.cfi));
+    const installed = visibleAnnotations.current;
+    for (const cfi of installed) {
+      if (desired.has(cfi)) continue;
+      renderer.annotations.remove(cfi, "highlight");
+      installed.delete(cfi);
+    }
+    for (const item of items) {
+      if (installed.has(item.cfi)) continue;
       try {
-        renderer.annotations.add("highlight", item.cfi, item, null, null, HL_STYLES);
+        renderer.annotations.add("highlight", item.cfi, { text: item.text }, () => {
+          const a = annotationsRef.current.find((x) => x.cfi === item.cfi);
+          setNotePopup(a ? { cfi: a.cfi, text: a.text, note: a.note } : { cfi: item.cfi, text: item.text });
+        }, "dshb-hl", HL_STYLES);
+        installed.add(item.cfi);
       } catch {
       }
     }
+  }
+  React4.useEffect(() => {
+    const renderer = renditionRef.current;
+    if (renderer) syncHighlights(renderer, annotations);
   }, [annotations]);
-  React2.useEffect(() => {
+  React4.useEffect(() => {
     let cancelled = false;
     const abort = new AbortController();
     const el = hostRef.current;
@@ -30667,9 +32355,11 @@ function EpubReader({ bookId, title, url, sessions, onImmersiveChange }) {
       manager: flow === "scrolled" ? "continuous" : "default"
     });
     renditionRef.current = rendition;
+    visibleAnnotations.current = /* @__PURE__ */ new Set();
+    syncHighlights(rendition, annotationsRef.current);
     book.loaded.navigation.then((nav) => {
       if (cancelled) return;
-      const flat = (items) => items.map((it) => ({ label: it.label.trim(), href: it.href, children: it.subitems ? flat(it.subitems) : [] }));
+      const flat = (items) => items.map((it) => ({ label: String(it.label || "").trim(), href: it.href, children: it.subitems ? flat(it.subitems) : [] }));
       setToc(flat(nav.toc));
     }).catch(() => {
     });
@@ -30691,7 +32381,17 @@ function EpubReader({ bookId, title, url, sessions, onImmersiveChange }) {
       if (snapshot) void saveProgress(fetch2, bookId, snapshot).catch(() => {
       });
     };
+    const stage = stageRef.current;
+    const resize = new ResizeObserver(() => {
+      if (!progressUnlocked || cancelled || !stage?.clientWidth || !stage.clientHeight) return;
+      rendition.resize(stage.clientWidth, stage.clientHeight);
+    });
+    if (stage) resize.observe(stage);
     window.addEventListener("pagehide", flushProgress);
+    const onVis = () => {
+      if (document.hidden) flushProgress();
+    };
+    document.addEventListener("visibilitychange", onVis);
     const restore = async () => {
       const [bytes, previous] = await Promise.all([
         bookBytes.current || readFile(fetch2, url, abort.signal),
@@ -30701,6 +32401,7 @@ function EpubReader({ bookId, title, url, sessions, onImmersiveChange }) {
       bookBytes.current = bytes;
       await book.open(bytes, "binary");
       if (cancelled) return;
+      setFixedLayout(book.packaging?.metadata?.layout === "pre-paginated");
       try {
         await rendition.display(previous?.cfi || previous?.href || void 0);
       } catch {
@@ -30715,43 +32416,36 @@ function EpubReader({ bookId, title, url, sessions, onImmersiveChange }) {
     void restore().catch(() => {
       if (!cancelled) {
         setLoading(false);
-        setError("EPUB \u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u786E\u8BA4\u6587\u4EF6\u5B8C\u6574\u540E\u91CD\u8BD5\u3002");
+        setError(t("reader.loadFail", "EPUB \u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u786E\u8BA4\u6587\u4EF6\u5B8C\u6574\u540E\u91CD\u8BD5\u3002"));
       }
     });
-    const showSelection = (next) => {
-      const previous = selectionRef.current;
-      if (previous?.noting || previous?.cfi === next.cfi && previous.text === next.text) return;
-      selectionRef.current = next;
-      setSelection(next);
-      setNoteDraft("");
-    };
-    rendition.on("selected", (cfiRange, contents) => {
+    const updateSelection = (doc, contents, chapter) => {
+      if (cancelled || selectionRef.current?.noting || mutationInFlight.current) return;
+      const native = doc.getSelection();
+      if (!native || native.isCollapsed || !native.rangeCount) return;
+      const text = native.toString().trim();
+      if (!text) return;
       try {
-        const text = contents.window.getSelection?.().toString?.() || "";
-        if (!text || !text.trim()) return;
-        let pos = null;
-        try {
-          const sel = contents.window.getSelection();
-          const range = sel.rangeCount ? sel.getRangeAt(0) : null;
-          const rect = range?.getBoundingClientRect?.();
-          const iframe = contents.element || contents.iframe;
-          const iRect = iframe?.getBoundingClientRect?.() || { left: 0, top: 0 };
-          const stageRect = stageRef.current?.getBoundingClientRect?.() || { left: 0, top: 0 };
-          if (rect && rect.width > 0) {
-            pos = {
-              left: rect.left + iRect.left - stageRect.left,
-              top: rect.bottom + iRect.top - stageRect.top,
-              bottom: rect.top + iRect.top - stageRect.top
-            };
-          }
-        } catch {
-        }
-        showSelection({ cfi: cfiRange, text: text.trim().slice(0, 800), pos });
+        const original = native.getRangeAt(0);
+        const range = original.cloneRange();
+        range.setStart(...textBoundary(original.startContainer, original.startOffset, true));
+        range.setEnd(...textBoundary(original.endContainer, original.endOffset, false));
+        const cfi = contents.cfiFromRange(range);
+        const frame = doc.defaultView?.frameElement?.getBoundingClientRect();
+        const stage2 = stageRef.current?.getBoundingClientRect();
+        const rects = Array.from(range.getClientRects()).filter((rect2) => rect2.width > 0 && rect2.height > 0);
+        const visible = frame && stage2 ? rects.filter((rect2) => rect2.right + frame.left > stage2.left && rect2.left + frame.left < stage2.right && rect2.bottom + frame.top > stage2.top && rect2.top + frame.top < stage2.bottom).at(-1) : void 0;
+        const rect = visible && frame && stage2 ? {
+          left: visible.left + frame.left - stage2.left,
+          top: visible.top + frame.top - stage2.top,
+          bottom: visible.bottom + frame.top - stage2.top
+        } : void 0;
+        if (selectionRef.current?.cfi !== cfi) setNoteDraft("");
+        select({ cfi, text: text.slice(0, 800), chapter, rect });
       } catch {
       }
-    });
+    };
     rendition.on("relocated", (loc) => {
-      if (!selectionRef.current?.noting) setSelection(null);
       const cfi = loc?.start?.cfi || "";
       const href = loc?.start?.href || "";
       if (href) setChapterReady(true);
@@ -30765,70 +32459,66 @@ function EpubReader({ bookId, title, url, sessions, onImmersiveChange }) {
       clearTimeout(progressTimer);
       progressTimer = setTimeout(flushProgress, 500);
     });
-    const replayed = /* @__PURE__ */ new Set();
-    rendition.on("rendered", (section, view) => {
-      for (const a of annotationsRef.current) {
-        if (replayed.has(a.cfi)) continue;
-        try {
-          rendition.annotations.add("highlight", a.cfi, { text: a.text, note: a.note }, void 0, void 0, HL_STYLES);
-          replayed.add(a.cfi);
-        } catch {
-        }
-      }
-      const contents = view?.contents;
-      if (!contents) return;
-      try {
-        const doc = contents.window?.document;
-        if (!doc || doc._dshbSelBound) return;
-        doc._dshbSelBound = true;
-        doc.addEventListener("keydown", (event) => {
-          if (event.altKey || event.metaKey || event.ctrlKey) return;
-          if (event.key === "Escape") {
-            setImmersive(false);
-            onImmersiveChange?.(false);
-          } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-            event.preventDefault();
-            if (event.key === "ArrowLeft") void rendition.prev();
-            else void rendition.next();
-          }
-        });
-        doc.addEventListener("selectionchange", () => {
-          try {
-            const sel = doc.defaultView?.getSelection();
-            if (!sel) return;
-            if (sel.isCollapsed) {
-              if (selectionRef.current && !selectionRef.current.noting) setSelection(null);
-              return;
-            }
-            const text = sel.toString().trim();
-            if (!text) return;
-            const range = sel.getRangeAt(0);
-            const cfi = typeof contents.cfiFromRange === "function" ? contents.cfiFromRange(range) : null;
-            if (!cfi) return;
-            const rect = range.getBoundingClientRect();
-            const iframe = contents.element || contents.iframe;
-            const iRect = iframe?.getBoundingClientRect?.() || { left: 0, top: 0 };
-            const stageRect = stageRef.current?.getBoundingClientRect?.() || { left: 0, top: 0 };
-            showSelection({
-              cfi,
-              text: text.slice(0, 800),
-              pos: rect && rect.width > 0 ? {
-                left: rect.left + iRect.left - stageRect.left,
-                top: rect.bottom + iRect.top - stageRect.top,
-                bottom: rect.top + iRect.top - stageRect.top
-              } : null
-            });
-          } catch {
-          }
-        });
-      } catch {
-      }
+    const bound = /* @__PURE__ */ new WeakSet();
+    rendition.hooks.content.register((contents) => {
+      if (book.packaging?.metadata?.layout === "pre-paginated") return;
+      const { font: font2, theme: theme2 } = preferences.current;
+      applyAppearance(contents.document, font2, theme2);
     });
-    rendition.themes.fontSize(font + "%");
-    applyTheme(rendition, theme);
+    rendition.on("rendered", (section, view) => {
+      view?.pane?.render();
+      const contents = view?.contents;
+      const doc = contents?.document;
+      if (!doc || bound.has(doc)) return;
+      bound.add(doc);
+      let timer;
+      const update = () => {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => updateSelection(doc, contents, section.href), 90);
+      };
+      doc.addEventListener("selectionchange", update);
+      if (flow === "scrolled") {
+        let scrollTimer;
+        const onScrollStop = () => {
+          window.clearTimeout(scrollTimer);
+          scrollTimer = window.setTimeout(() => {
+            try {
+              const loc = renditionRef.current?.currentLocation?.();
+              if (loc?.start && latestProgress) {
+                latestProgress = {
+                  href: loc.start.href,
+                  cfi: loc.start.cfi,
+                  percent: loc.percentage != null ? loc.percentage : loc.start.percentage,
+                  updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+                };
+                progressTimer = setTimeout(flushProgress, 300);
+              }
+            } catch {
+            }
+          }, 250);
+        };
+        doc.defaultView?.addEventListener("scroll", onScrollStop, { passive: true });
+      }
+      doc.addEventListener("pointerup", update);
+      doc.addEventListener("pointerdown", () => {
+        window.clearTimeout(timer);
+        if (!selectionRef.current?.noting && !mutationInFlight.current) select(null);
+      });
+      doc.addEventListener("keydown", (event) => {
+        if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+        if (event.key === "Escape") {
+          select(null);
+          setImmersive(false);
+          onImmersiveChange?.(false);
+        } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          turnPage(event.key === "ArrowLeft" ? -1 : 1);
+        }
+      });
+    });
     const onDocMouseDown = (e) => {
       if (selectionRef.current && !selectionRef.current.noting && selectionBarRef.current && !selectionBarRef.current.contains(e.target)) {
-        setSelection(null);
+        select(null);
       }
     };
     document.addEventListener("mousedown", onDocMouseDown);
@@ -30837,7 +32527,10 @@ function EpubReader({ bookId, title, url, sessions, onImmersiveChange }) {
     return () => {
       cancelled = true;
       abort.abort();
+      resize.disconnect();
+      cancelAnimationFrame(relayout.current ?? 0);
       window.removeEventListener("pagehide", flushProgress);
+      document.removeEventListener("visibilitychange", onVis);
       flushProgress();
       document.removeEventListener("mousedown", onDocMouseDown);
       document.removeEventListener("fullscreenchange", onFsChange);
@@ -30853,58 +32546,67 @@ function EpubReader({ bookId, title, url, sessions, onImmersiveChange }) {
       bookRef.current = null;
     };
   }, [bookId, url, flow, fetch2, attempt]);
-  function applyTheme(rendition, name) {
-    try {
-      rendition.themes.register("night", {
-        body: { background: "#1c1c1c", color: "#d8d8d8" },
-        "a, a:visited": { color: "#7ab4e8" },
-        img: { filter: "brightness(0.82) contrast(0.95)" }
+  function setReadingAppearance(nextFont, nextTheme) {
+    const font2 = Math.min(200, Math.max(80, nextFont));
+    const fontChanged = font2 !== preferences.current.font;
+    preferences.current = { font: font2, theme: nextTheme };
+    setFont(font2);
+    setTheme(nextTheme);
+    localStorage.setItem("dsh-book:font", String(font2));
+    localStorage.setItem("dsh-book:theme", nextTheme);
+    const renderer = renditionRef.current;
+    if (!renderer || bookRef.current?.packaging?.metadata?.layout === "pre-paginated") return;
+    const anchor = renderer.location?.start?.cfi;
+    for (const content of renderer.getContents()) applyAppearance(content.document, font2, nextTheme);
+    renderer.views().forEach((view) => view.pane?.render());
+    if (fontChanged && anchor) {
+      cancelAnimationFrame(relayout.current ?? 0);
+      relayout.current = requestAnimationFrame(() => {
+        if (renditionRef.current === renderer) void renderer.display(anchor).catch(() => {
+        });
       });
-      rendition.themes.register("sepia", {
-        body: { background: "#f4ecd8", color: "#3d3325" }
-      });
-      rendition.themes.select(name === "night" ? "night" : name === "sepia" ? "sepia" : "default");
-    } catch {
     }
   }
-  function changeFont(delta) {
-    const next = Math.min(200, Math.max(80, font + delta));
-    setFont(next);
-    localStorage.setItem("dsh-book:font", String(next));
-    const renderer = renditionRef.current;
-    const anchor = renderer?.location?.start?.cfi;
-    renderer?.themes.fontSize(next + "%");
-    if (anchor) void renderer.display(anchor).catch(() => {
-    });
-  }
-  function switchTheme(name) {
-    setTheme(name);
-    localStorage.setItem("dsh-book:theme", name);
-    applyTheme(renditionRef.current, name);
+  function turnPage(direction) {
+    tocRequest.current += 1;
+    setActiveToc("");
+    if (!selectionRef.current?.noting) select(null);
+    if (direction === -1) void renditionRef.current?.prev();
+    else void renditionRef.current?.next();
   }
   async function gotoHref(href) {
     const book = bookRef.current;
+    const renderer = renditionRef.current;
+    if (!book || !renderer || loading) return;
+    const request2 = ++tocRequest.current;
+    const latest = () => renditionRef.current === renderer && request2 === tocRequest.current;
+    setMutationError("");
+    if (!selectionRef.current?.noting) select(null);
     try {
-      const spineObj = book?.spine?.spine?.length ? book.spine : await book?.loaded?.spine;
-      const spine = spineObj?.spine || [];
-      const clean = (h) => String(h || "").split("#")[0].replace(/^\.\//, "").replace(/^\//, "");
-      const target2 = clean(href);
-      const idx = spine.findIndex((item) => {
-        const itemHref = clean(item.href);
-        return itemHref === target2 || itemHref.endsWith("/" + target2) || target2.endsWith("/" + itemHref);
-      });
-      if (idx >= 0) {
-        const item = spine[idx];
-        if (item?.cfiBase) {
-          renditionRef.current?.display(item.cfiBase);
-        } else {
-          renditionRef.current?.display(idx);
-        }
-        return;
+      const spine = await book.loaded.spine;
+      const pack = book.packaging;
+      const target2 = resolveTocTarget(href, spine.spineItems, pack.navPath || pack.ncxPath || "", book.path?.path || "/");
+      if (!target2) throw new Error(t("reader.tocMissing", "\u627E\u4E0D\u5230\u76EE\u5F55\u6307\u5411\u7684\u7AE0\u8282\u3002"));
+      const { item, fragment } = target2;
+      let location = item.index;
+      if (fragment) {
+        await item.load(book.load.bind(book));
+        const doc = item.document;
+        const anchor = doc.getElementById(fragment) || Array.from(doc.getElementsByName(fragment))[0];
+        if (!anchor) throw new Error(t("reader.tocFragmentMissing", "\u627E\u4E0D\u5230\u76EE\u5F55\u6307\u5411\u7684\u5C0F\u8282\u3002"));
+        location = item.cfiFromElement(anchor);
       }
-    } catch {
+      if (!latest()) return;
+      cancelAnimationFrame(relayout.current ?? 0);
+      const stage = stageRef.current;
+      if (stage?.clientWidth && stage.clientHeight) {
+        renderer.resize(stage.clientWidth, stage.clientHeight, typeof location === "string" ? location : void 0);
+      }
+      await renderer.display(location);
+      if (latest()) setActiveToc(href);
+    } catch (error2) {
+      if (latest()) setMutationError(error2.message || t("reader.tocGotoFail", "\u76EE\u5F55\u8DF3\u8F6C\u5931\u8D25\u3002"));
     }
-    renditionRef.current?.display(href);
   }
   async function toggleFullscreen() {
     try {
@@ -30921,7 +32623,8 @@ function EpubReader({ bookId, title, url, sessions, onImmersiveChange }) {
     });
   }
   async function annotationChange(data) {
-    if (saving) return false;
+    if (mutationInFlight.current) return false;
+    mutationInFlight.current = true;
     setSaving(true);
     setMutationError("");
     try {
@@ -30931,24 +32634,28 @@ function EpubReader({ bookId, title, url, sessions, onImmersiveChange }) {
       setAnnotations(saved);
       return true;
     } catch (failure) {
-      setMutationError(failure.message || "\u4FDD\u5B58\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002");
+      setMutationError(failure.message || t("reader.saveFail", "\u4FDD\u5B58\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002"));
       return false;
     } finally {
+      mutationInFlight.current = false;
       setSaving(false);
     }
   }
   async function saveHighlight(withNote = false) {
-    if (!selection) return;
-    const { cfi, text } = selection;
-    if (await annotationChange({ action: "add", cfi, text, note: withNote ? noteDraft.trim() : "" })) {
-      setSelection(null);
+    const current = selectionRef.current;
+    if (!current) return;
+    const { cfi, text } = current;
+    const existing = annotationsRef.current.some((annotation) => annotation.cfi === cfi);
+    if (await annotationChange({ action: existing ? "update" : "add", cfi, text, note: withNote ? noteDraft.trim() : "" })) {
+      if (selectionRef.current?.cfi === cfi) select(null);
       setNoteDraft("");
+      setFeedback(withNote ? t("reader.noteSaved", "\u5DF2\u4FDD\u5B58\u5907\u6CE8") : t("reader.highlighted", "\u5DF2\u6807\u6CE8"));
     }
   }
   async function removeHighlight(cfi) {
     if (await annotationChange({ action: "remove", cfi })) {
-      renditionRef.current?.annotations.remove(cfi, "highlight");
-      setSelection(null);
+      if (selectionRef.current?.cfi === cfi) select(null);
+      setFeedback(t("reader.highlightRemoved", "\u5DF2\u79FB\u9664\u6807\u6CE8"));
     }
   }
   async function updateNote(cfi, note) {
@@ -30956,33 +32663,38 @@ function EpubReader({ bookId, title, url, sessions, onImmersiveChange }) {
   }
   async function exportNotes() {
     const lines = [
-      `# \u300A${title}\u300B\u9605\u8BFB\u7B14\u8BB0`,
+      `# ${tf("reader.exportTitle", "\u300A{title}\u300B\u9605\u8BFB\u7B14\u8BB0", { title })}`,
       "",
-      `## \u6807\u6CE8\uFF08${annotations.length}\uFF09`
+      `## ${tf("reader.exportAnnotations", "\u6807\u6CE8\uFF08{n}\uFF09", { n: annotations.length })}`
     ];
     for (const a of annotations) {
       lines.push(`- \u201C${a.text}\u201D${a.note ? `
-  \u5907\u6CE8\uFF1A${a.note}` : ""}`);
+  ${tf("reader.exportNote", "\u5907\u6CE8\uFF1A{note}", { note: a.note })}` : ""}`);
     }
-    lines.push("", `## \u4E66\u7B7E\uFF08${bookmarks.length}\uFF09`);
+    lines.push("", `## ${tf("reader.exportBookmarks", "\u4E66\u7B7E\uFF08{n}\uFF09", { n: bookmarks.length })}`);
     for (const b of bookmarks) {
-      lines.push(`- ${b.label || `\u7B2C ${Math.round((b.percent || 0) * 100)}% \u5904`}`);
+      lines.push(`- ${b.label || tf("reader.bookmarkPct", "\u7B2C {n}% \u5904", { n: Math.round((b.percent || 0) * 100) })}`);
     }
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
-      setAskState("sent");
-      setTimeout(() => setAskState(""), 2500);
+      setFeedback(t("reader.exportCopied", "\u5DF2\u590D\u5236\u9605\u8BFB\u7B14\u8BB0"));
     } catch {
     }
   }
   async function addBookmark() {
-    const loc = renditionRef.current?.currentLocation?.();
+    const loc = renditionRef.current?.location ?? await renditionRef.current?.currentLocation?.();
     const cfi = selection?.cfi || loc?.start?.cfi || "";
     const pct = loc?.start?.percentage || 0;
     if (!cfi) return;
-    const item = { cfi, label: selection?.text?.slice(0, 30) || `${t("reader.chapter", "\u7B2C")} ${Math.round(pct * 100)}%`, percent: pct };
-    await changeBookmark({ action: "add", ...item });
-    setSelection(null);
+    const item = {
+      cfi,
+      label: selection?.text?.slice(0, 30) || tf("reader.bookmarkPct", "\u7B2C {n}% \u5904", { n: Math.round(pct * 100) }),
+      percent: pct
+    };
+    if (await changeBookmark({ action: "add", ...item })) {
+      select(null);
+      setFeedback(t("reader.bookmarkAdded", "\u5DF2\u6DFB\u52A0\u4E66\u7B7E"));
+    }
   }
   function removeBookmark(cfi) {
     void changeBookmark({ action: "remove", cfi });
@@ -30994,39 +32706,49 @@ function EpubReader({ bookId, title, url, sessions, onImmersiveChange }) {
         await fetch2(bookRoute(bookId, "bookmarks"), postJson(data))
       );
       setBookmarks(bookmarks2);
+      return true;
     } catch (error2) {
-      setMutationError(error2.message || "\u4E66\u7B7E\u4FDD\u5B58\u5931\u8D25");
+      setMutationError(error2.message || t("reader.bookmarkFail", "\u4E66\u7B7E\u4FDD\u5B58\u5931\u8D25"));
+      return false;
     }
   }
   async function sendDraft() {
-    if (!target || !aiDraft || !sessionsSvc?.retain) return;
+    if (!target || !aiDraft) return;
     setAskState("asking");
-    let ref;
-    try {
-      ref = sessionsSvc.retain(target, { source: "dsh-book.reader" });
-      await ref.ready;
-      const result = await ref.binding.session.prompt([{ type: "text", text: aiDraft.prompt }], "queue");
-      if (result?.ok === false) throw new Error("\u53D1\u9001\u5931\u8D25");
-      setAskState("sent");
-      setAiDraft(null);
-      setSelection(null);
-    } catch {
+    const ok = await sendToSession(sessionsSvc, aiDraft.prompt, target);
+    if (!ok) {
       setAskState("error");
-    } finally {
-      ref?.release();
+      return;
     }
+    setAskState("sent");
+    setAiDraft(null);
+    select(null);
   }
   function askAI() {
     if (!selection) return;
     setAskState("");
-    const chapter = renditionRef.current?.location?.start?.href || "";
+    const text = selection.text;
     setAiDraft({
-      scope: "\u89E3\u91CA\u9009\u6BB5",
-      excerpt: selection.text,
-      prompt: `\u6211\u6B63\u5728\u8BFB\u300A${title}\u300B\u3002\u7AE0\u8282\u6587\u4EF6\uFF1A${chapter}\uFF0C\u539F\u6587\u5B9A\u4F4D\uFF1A${selection.cfi}\u3002\u8BF7\u89E3\u91CA\u8FD9\u6BB5\u6587\u5B57\u5E76\u533A\u5206\u539F\u6587\u548C\u63A8\u65AD\u3002
-
-${selection.text}`
+      scope: t("reader.scopeExplain", "\u89E3\u91CA\u9009\u6BB5"),
+      excerpt: text,
+      prompt: tf(
+        "reader.promptExplain",
+        "\u6211\u6B63\u5728\u8BFB\u300A{title}\u300B\u3002\u7AE0\u8282\u6587\u4EF6\uFF1A{href}\uFF0C\u539F\u6587\u5B9A\u4F4D\uFF1A{cfi}\u3002\u8BF7\u89E3\u91CA\u8FD9\u6BB5\u6587\u5B57\u5E76\u533A\u5206\u539F\u6587\u548C\u63A8\u65AD\u3002\n\n{text}",
+        { title, href: selection.chapter, cfi: selection.cfi, text }
+      )
     });
+    select(null);
+  }
+  function translateSelection() {
+    if (!selection) return;
+    setAskState("");
+    const text = selection.text;
+    setAiDraft({
+      scope: t("reader.scopeTranslate", "\u7FFB\u8BD1\u9009\u6BB5"),
+      excerpt: text,
+      prompt: tf("reader.promptTranslate", "\u8BF7\u628A\u4E0B\u9762\u8FD9\u6BB5\u6587\u5B57\u7FFB\u8BD1\u6210\u4E2D\u6587\uFF0C\u4FDD\u6301\u539F\u610F\u4E0E\u8BED\u6C14\uFF0C\u53EA\u8F93\u51FA\u8BD1\u6587\uFF1A\n\n{text}", { text })
+    });
+    select(null);
   }
   async function summarizeChapter() {
     if (summarizing) return;
@@ -31037,17 +32759,23 @@ ${selection.text}`
       const renderer = renditionRef.current;
       const position = renderer?.location?.start?.href ? renderer.location : await renderer?.currentLocation?.();
       const start = position?.start;
-      if (!book || !start?.href) throw new Error("\u5F53\u524D\u7AE0\u8282\u5C1A\u672A\u52A0\u8F7D");
+      if (!book || !start?.href) throw new Error(t("reader.noChapter", "\u5F53\u524D\u7AE0\u8282\u5C1A\u672A\u52A0\u8F7D"));
       const section = book.section(start.index);
-      if (!section) throw new Error("\u627E\u4E0D\u5230\u5F53\u524D\u7AE0\u8282");
+      if (!section) throw new Error(t("reader.noSection", "\u627E\u4E0D\u5230\u5F53\u524D\u7AE0\u8282"));
       const content = await section.load(book.load.bind(book));
       const text = (content.querySelector("body")?.textContent || "").trim();
-      if (!text) throw new Error("\u672C\u7AE0\u6CA1\u6709\u53EF\u7528\u4E8E\u603B\u7ED3\u7684\u6B63\u6587");
+      if (!text) throw new Error(t("reader.emptyChapter", "\u672C\u7AE0\u6CA1\u6709\u53EF\u7528\u4E8E\u603B\u7ED3\u7684\u6B63\u6587"));
       const excerpt = text.slice(0, 12e3);
-      const scope = excerpt.length < text.length ? "\u603B\u7ED3\u672C\u7AE0\u8282\u9009" : "\u603B\u7ED3\u672C\u7AE0";
-      setAiDraft({ scope, excerpt, prompt: `\u8BF7\u6839\u636E\u63D0\u4F9B\u7684\u6B63\u6587${scope}\u3002\u4E66\u540D\u300A${title}\u300B\uFF0C\u7AE0\u8282\u6587\u4EF6\uFF1A${start.href}\uFF0C\u5F53\u524D\u539F\u6587\u4F4D\u7F6E\uFF1A${start.cfi}\u3002
-
-${excerpt}` });
+      const scope = excerpt.length < text.length ? t("reader.scopeSummarizeExcerpt", "\u603B\u7ED3\u672C\u7AE0\u8282\u9009") : t("reader.scopeSummarize", "\u603B\u7ED3\u672C\u7AE0");
+      setAiDraft({
+        scope,
+        excerpt,
+        prompt: tf(
+          "reader.promptSummarize",
+          "\u8BF7\u6839\u636E\u4E0B\u9762\u7684\u6B63\u6587\u505A\u603B\u7ED3\u3002\u4E66\u540D\u300A{title}\u300B\uFF0C\u7AE0\u8282\u6587\u4EF6\uFF1A{href}\uFF0C\u5F53\u524D\u539F\u6587\u4F4D\u7F6E\uFF1A{cfi}\u3002\n\n{excerpt}",
+          { title, href: start.href, cfi: start.cfi, excerpt }
+        )
+      });
     } catch (failure) {
       setMutationError(failure.message);
     } finally {
@@ -31055,10 +32783,12 @@ ${excerpt}` });
     }
   }
   useReadingTimer(bookId, !loading && !error);
-  const isSelectedHighlighted = selection && annotations.some((a) => a.cfi === selection.cfi);
-  return /* @__PURE__ */ React2.createElement(
+  const selectedAnnotation = selection && annotations.find((item) => item.cfi === selection.cfi);
+  const tocList = (items) => /* @__PURE__ */ React4.createElement("ul", null, items.map((item, index) => /* @__PURE__ */ React4.createElement("li", { key: item.href + ":" + index }, /* @__PURE__ */ React4.createElement("button", { disabled: loading, "aria-current": item.href === activeToc ? "location" : void 0, onClick: () => void gotoHref(item.href) }, item.label || tf("reader.tocChapter", "\u7B2C {n} \u8282", { n: index + 1 })), item.children.length > 0 && tocList(item.children))));
+  return /* @__PURE__ */ React4.createElement(
     "div",
     {
+      "data-reading-theme": theme,
       className: "dshb-reader" + (immersive ? " immersive" : "") + (isFullscreen ? " fullscreen" : "") + " flow-" + flow,
       tabIndex: 0,
       "aria-label": title,
@@ -31066,6 +32796,7 @@ ${excerpt}` });
         if (event.target.matches("input, textarea, select, [contenteditable]")) return;
         if (event.key === "Escape") {
           if (aiDraft) setAiDraft(null);
+          else select(null);
           if (immersive) {
             setImmersive(false);
             onImmersiveChange?.(false);
@@ -31073,109 +32804,72 @@ ${excerpt}` });
         }
         if (!event.altKey && !event.metaKey && !event.ctrlKey && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
           event.preventDefault();
-          if (event.key === "ArrowLeft") void renditionRef.current?.prev();
-          else void renditionRef.current?.next();
+          turnPage(event.key === "ArrowLeft" ? -1 : 1);
         }
       }
     },
-    !immersive && /* @__PURE__ */ React2.createElement("div", { className: "dshb-reader-toolbar" }, /* @__PURE__ */ React2.createElement(
+    !immersive && /* @__PURE__ */ React4.createElement("div", { className: "dshb-reader-toolbar" }, /* @__PURE__ */ React4.createElement(
       "button",
       {
-        className: "dshb-toc-open" + (tocOpen ? " active" : ""),
+        className: "dshb-shelf-btn dshb-toc-open" + (tocOpen ? " active" : ""),
+        "aria-expanded": tocOpen,
         onClick: () => setTocOpen((v) => !v),
         title: tocOpen ? t("reader.tocClose", "\u6536\u8D77\u76EE\u5F55") : t("reader.toc", "\u76EE\u5F55")
       },
-      tocOpen ? /* @__PURE__ */ React2.createElement(PanelLeftClose, { size: 15 }) : /* @__PURE__ */ React2.createElement(PanelLeftOpen, { size: 15 })
-    ), /* @__PURE__ */ React2.createElement("span", { className: "dshb-reader-title", title }, title), /* @__PURE__ */ React2.createElement("span", { className: "dshb-reader-progress" }, progress), /* @__PURE__ */ React2.createElement("div", { className: "dshb-reader-actions" }, /* @__PURE__ */ React2.createElement(
+      tocOpen ? /* @__PURE__ */ React4.createElement(PanelLeftClose, { size: 14 }) : /* @__PURE__ */ React4.createElement(PanelLeftOpen, { size: 14 })
+    ), /* @__PURE__ */ React4.createElement("span", { className: "dshb-reader-title", title }, title), /* @__PURE__ */ React4.createElement("span", { className: "dshb-reader-progress" }, progress), /* @__PURE__ */ React4.createElement("div", { className: "dshb-reader-actions" }, /* @__PURE__ */ React4.createElement(
       "button",
       {
         onClick: () => setBookmarkPanelOpen((v) => !v),
         title: t("reader.bookmarks", "\u4E66\u7B7E"),
         className: bookmarkPanelOpen || bookmarks.length ? "active" : ""
       },
-      bookmarks.length ? /* @__PURE__ */ React2.createElement(BookmarkCheck, { size: 15 }) : /* @__PURE__ */ React2.createElement(Bookmark, { size: 15 })
-    ), /* @__PURE__ */ React2.createElement(
+      bookmarks.length ? /* @__PURE__ */ React4.createElement(BookmarkCheck, { size: 15 }) : /* @__PURE__ */ React4.createElement(Bookmark, { size: 15 })
+    ), /* @__PURE__ */ React4.createElement(
       "button",
       {
         onClick: () => setAnnotationPanelOpen((v) => !v),
         title: t("reader.annotations", "\u6807\u6CE8"),
         className: annotationPanelOpen || annotations.length ? "active" : ""
       },
-      /* @__PURE__ */ React2.createElement(Highlighter, { size: 15 })
-    ), /* @__PURE__ */ React2.createElement("button", { onClick: () => renditionRef.current?.prev(), title: t("reader.prev", "\u4E0A\u4E00\u9875") }, /* @__PURE__ */ React2.createElement(ChevronLeft, { size: 15 })), /* @__PURE__ */ React2.createElement("button", { onClick: () => renditionRef.current?.next(), title: t("reader.next", "\u4E0B\u4E00\u9875") }, /* @__PURE__ */ React2.createElement(ChevronRight, { size: 15 })), /* @__PURE__ */ React2.createElement("button", { onClick: () => showAppearance((value) => !value), "aria-expanded": appearance, "aria-label": "\u6392\u7248", title: "\u6392\u7248" }, /* @__PURE__ */ React2.createElement(Type, { size: 16 })), /* @__PURE__ */ React2.createElement("button", { onClick: summarizeChapter, "aria-label": "\u603B\u7ED3\u672C\u7AE0", title: "\u603B\u7ED3\u672C\u7AE0", disabled: summarizing || !chapterReady }, /* @__PURE__ */ React2.createElement(Sparkles, { size: 15 })), /* @__PURE__ */ React2.createElement("button", { onClick: toggleFullscreen, title: isFullscreen ? "\u9000\u51FA\u5168\u5C4F" : "\u5168\u5C4F" }, isFullscreen ? /* @__PURE__ */ React2.createElement(Minimize, { size: 15 }) : /* @__PURE__ */ React2.createElement(Maximize, { size: 15 })), !immersive && /* @__PURE__ */ React2.createElement("button", { onClick: toggleImmersive, title: t("reader.immersive", "\u6C89\u6D78\u6A21\u5F0F") }, /* @__PURE__ */ React2.createElement(Focus, { size: 15 })))),
-    mutationError && /* @__PURE__ */ React2.createElement("div", { role: "alert", className: "dshb-conn-error" }, mutationError, " ", /* @__PURE__ */ React2.createElement("button", { onClick: () => setMutationError("") }, "\u5173\u95ED")),
-    askState === "sent" && !aiDraft && /* @__PURE__ */ React2.createElement("div", { className: "dshb-reader-feedback", role: "status" }, "\u5DF2\u53D1\u9001\u5230\u6240\u9009\u4F1A\u8BDD ", /* @__PURE__ */ React2.createElement("button", { onClick: () => setAskState("") }, "\u5173\u95ED")),
-    aiDraft && /* @__PURE__ */ React2.createElement("div", { className: "dshb-ai-draft" }, /* @__PURE__ */ React2.createElement("strong", null, aiDraft.scope), /* @__PURE__ */ React2.createElement("details", null, /* @__PURE__ */ React2.createElement("summary", null, "\u67E5\u770B\u5C06\u53D1\u9001\u7684\u539F\u6587"), /* @__PURE__ */ React2.createElement("p", null, aiDraft.excerpt)), /* @__PURE__ */ React2.createElement("label", null, "\u53D1\u9001\u5230 ", /* @__PURE__ */ React2.createElement("select", { value: target, onChange: (event) => setTarget(event.target.value) }, /* @__PURE__ */ React2.createElement("option", { value: "" }, "\u9009\u62E9 DSH \u4F1A\u8BDD"), sessionOptions.map((session) => /* @__PURE__ */ React2.createElement("option", { key: session.id, value: session.id }, session.label)))), !sessionOptions.length && /* @__PURE__ */ React2.createElement("span", null, "\u8BF7\u5148\u5728 DSH \u6253\u5F00\u4E00\u4E2A\u4F1A\u8BDD\u3002"), /* @__PURE__ */ React2.createElement("button", { disabled: !sessionOptions.some((session) => session.id === target) || askState === "asking", onClick: sendDraft }, "\u53D1\u9001"), /* @__PURE__ */ React2.createElement("button", { onClick: () => setAiDraft(null) }, "\u53D6\u6D88"), askState === "error" && /* @__PURE__ */ React2.createElement("span", { role: "alert" }, "\u53D1\u9001\u5931\u8D25\uFF0C\u53EF\u4EE5\u91CD\u8BD5\u3002")),
-    appearance && !immersive && /* @__PURE__ */ React2.createElement("div", { className: "dshb-reading-settings", "aria-label": "\u9605\u8BFB\u6392\u7248" }, /* @__PURE__ */ React2.createElement("button", { onClick: () => changeFont(-10), title: t("reader.fontDec", "\u51CF\u5C0F\u5B57\u53F7") }, /* @__PURE__ */ React2.createElement(Minus, { size: 15 })), /* @__PURE__ */ React2.createElement(
-      "button",
-      {
-        className: "dshb-font-value" + (fontPanelOpen ? " active" : ""),
-        onClick: () => setFontPanelOpen((v) => !v),
-        title: t("reader.fontSize", "\u5B57\u4F53\u5927\u5C0F")
-      },
-      /* @__PURE__ */ React2.createElement(Type, { size: 14 }),
-      /* @__PURE__ */ React2.createElement("span", { className: "dshb-font-num" }, font, "%")
-    ), /* @__PURE__ */ React2.createElement("button", { onClick: () => changeFont(10), title: t("reader.fontInc", "\u589E\u5927\u5B57\u53F7") }, /* @__PURE__ */ React2.createElement(Plus, { size: 15 })), /* @__PURE__ */ React2.createElement(
-      "button",
-      {
-        className: theme === "night" ? "active" : "",
-        onClick: () => switchTheme(theme === "night" ? "light" : "night"),
-        title: t("reader.night", "\u591C\u95F4\u6A21\u5F0F")
-      },
-      theme === "night" ? /* @__PURE__ */ React2.createElement(Sun, { size: 15 }) : /* @__PURE__ */ React2.createElement(Moon, { size: 15 })
-    ), /* @__PURE__ */ React2.createElement(
-      "button",
-      {
-        className: theme === "sepia" ? "active" : "",
-        onClick: () => switchTheme(theme === "sepia" ? "light" : "sepia"),
-        title: t("reader.sepia", "\u62A4\u773C\u6A21\u5F0F")
-      },
-      /* @__PURE__ */ React2.createElement(Palette, { size: 15 })
-    ), /* @__PURE__ */ React2.createElement(
-      "button",
-      {
-        onClick: () => setFlow((f) => {
-          const next = f === "paginated" ? "scrolled" : "paginated";
-          localStorage.setItem("dsh-book:flow", next);
-          return next;
-        }),
-        title: flow === "paginated" ? t("reader.scroll", "\u4E0A\u4E0B\u6EDA\u52A8") : t("reader.page", "\u5DE6\u53F3\u7FFB\u9875"),
-        className: flow === "scrolled" ? "active" : ""
-      },
-      flow === "paginated" ? /* @__PURE__ */ React2.createElement(MoveVertical, { size: 15 }) : /* @__PURE__ */ React2.createElement(MoveHorizontal, { size: 15 })
-    )),
-    fontPanelOpen && /* @__PURE__ */ React2.createElement("div", { className: "dshb-font-panel" }, /* @__PURE__ */ React2.createElement("div", { className: "dshb-font-presets" }, [80, 100, 120, 150, 180, 200].map((v) => /* @__PURE__ */ React2.createElement("button", { key: v, className: font === v ? "active" : "", onClick: () => changeFont(v - font) }, v, "%"))), /* @__PURE__ */ React2.createElement(
+      /* @__PURE__ */ React4.createElement(Highlighter, { size: 15 })
+    ), /* @__PURE__ */ React4.createElement("button", { onClick: () => turnPage(-1), title: t("reader.prev", "\u4E0A\u4E00\u9875") }, /* @__PURE__ */ React4.createElement(ChevronLeft, { size: 15 })), /* @__PURE__ */ React4.createElement("button", { onClick: () => turnPage(1), title: t("reader.next", "\u4E0B\u4E00\u9875") }, /* @__PURE__ */ React4.createElement(ChevronRight, { size: 15 })), /* @__PURE__ */ React4.createElement("button", { onClick: () => showAppearance((value) => !value), "aria-expanded": appearance, "aria-label": t("reader.appearance", "\u6392\u7248"), title: t("reader.appearance", "\u6392\u7248") }, /* @__PURE__ */ React4.createElement(Type, { size: 16 })), /* @__PURE__ */ React4.createElement("button", { onClick: summarizeChapter, "aria-label": t("reader.summarizeChapter", "\u603B\u7ED3\u672C\u7AE0"), title: t("reader.summarizeChapter", "\u603B\u7ED3\u672C\u7AE0"), disabled: summarizing || !chapterReady }, /* @__PURE__ */ React4.createElement(Sparkles, { size: 15 })), /* @__PURE__ */ React4.createElement("button", { onClick: toggleFullscreen, title: isFullscreen ? t("reader.fullscreenExit", "\u9000\u51FA\u5168\u5C4F") : t("reader.fullscreen", "\u5168\u5C4F") }, isFullscreen ? /* @__PURE__ */ React4.createElement(Minimize, { size: 15 }) : /* @__PURE__ */ React4.createElement(Maximize, { size: 15 })), !immersive && /* @__PURE__ */ React4.createElement("button", { onClick: toggleImmersive, title: t("reader.immersive", "\u6C89\u6D78\u6A21\u5F0F") }, /* @__PURE__ */ React4.createElement(Focus, { size: 15 })))),
+    /* @__PURE__ */ React4.createElement("span", { className: "dshb-sr-only", role: "status" }, feedback),
+    mutationError && /* @__PURE__ */ React4.createElement("div", { role: "alert", className: "dshb-conn-error" }, mutationError, " ", /* @__PURE__ */ React4.createElement("button", { onClick: () => setMutationError("") }, t("reader.close", "\u5173\u95ED"))),
+    askState === "sent" && !aiDraft && /* @__PURE__ */ React4.createElement("div", { className: "dshb-reader-feedback", role: "status" }, t("reader.sentTo", "\u5DF2\u53D1\u9001\u5230\u6240\u9009\u4F1A\u8BDD"), " ", /* @__PURE__ */ React4.createElement("button", { onClick: () => setAskState("") }, t("reader.close", "\u5173\u95ED"))),
+    aiDraft && /* @__PURE__ */ React4.createElement("div", { className: "dshb-ai-draft" }, /* @__PURE__ */ React4.createElement("strong", null, aiDraft.scope), /* @__PURE__ */ React4.createElement("details", null, /* @__PURE__ */ React4.createElement("summary", null, t("reader.aiExcerpt", "\u67E5\u770B\u5C06\u53D1\u9001\u7684\u539F\u6587")), /* @__PURE__ */ React4.createElement("p", null, aiDraft.excerpt)), /* @__PURE__ */ React4.createElement(SessionSelect, { sessions: sessionsSvc, value: target, onChange: setTarget, disabled: askState === "asking" }), /* @__PURE__ */ React4.createElement("button", { disabled: !sessionOptions.some((session) => session.id === target) || askState === "asking", onClick: sendDraft }, askState === "asking" ? t("reader.asking", "\u53D1\u9001\u4E2D\u2026") : t("reader.send", "\u53D1\u9001")), /* @__PURE__ */ React4.createElement("button", { onClick: () => setAiDraft(null) }, t("reader.cancel", "\u53D6\u6D88")), askState === "error" && /* @__PURE__ */ React4.createElement("span", { role: "alert" }, t("reader.sendFail", "\u53D1\u9001\u5931\u8D25\uFF0C\u53EF\u4EE5\u91CD\u8BD5\u3002"))),
+    appearance && !immersive && /* @__PURE__ */ React4.createElement("div", { className: "dshb-reading-settings", role: "group", "aria-label": t("reader.appearance", "\u6392\u7248") }, fixedLayout ? /* @__PURE__ */ React4.createElement("span", null, t("reader.fixedLayout", "\u8FD9\u672C\u4E66\u91C7\u7528\u56FA\u5B9A\u7248\u5F0F\uFF0C\u4FDD\u7559\u539F\u4E66\u7684\u5B57\u53F7\u548C\u914D\u8272\u3002")) : /* @__PURE__ */ React4.createElement(React4.Fragment, null, /* @__PURE__ */ React4.createElement("div", { className: "dshb-type-settings" }, /* @__PURE__ */ React4.createElement("button", { onClick: () => setReadingAppearance(font - 10, theme), "aria-label": t("reader.fontDec", "\u51CF\u5C0F\u5B57\u53F7"), title: t("reader.fontDec", "\u51CF\u5C0F\u5B57\u53F7"), disabled: font <= 80 }, /* @__PURE__ */ React4.createElement(Minus, { size: 15 })), /* @__PURE__ */ React4.createElement("label", null, t("reader.fontSizeLabel", "\u5168\u4E66\u5B57\u53F7"), " ", /* @__PURE__ */ React4.createElement(
       "input",
       {
+        "aria-label": t("reader.fontSizeLabel", "\u5168\u4E66\u5B57\u53F7"),
         type: "range",
         min: 80,
         max: 200,
         step: 5,
         value: font,
-        onChange: (e) => {
-          const v = Number(e.target.value);
-          setFont(v);
-          localStorage.setItem("dsh-book:font", String(v));
-          renditionRef.current?.themes.fontSize(v + "%");
-        }
+        onChange: (event) => setReadingAppearance(Number(event.target.value), theme)
       }
-    ), /* @__PURE__ */ React2.createElement("div", { className: "dshb-font-current" }, font, "%")),
-    bookmarkPanelOpen && /* @__PURE__ */ React2.createElement("div", { className: "dshb-bookmark-panel" }, /* @__PURE__ */ React2.createElement("div", { className: "dshb-bookmark-head" }, t("reader.bookmarks", "\u4E66\u7B7E"), " ", /* @__PURE__ */ React2.createElement("span", { className: "dshb-group-count" }, bookmarks.length)), bookmarks.length === 0 ? /* @__PURE__ */ React2.createElement("div", { className: "dshb-bookmark-empty" }, t("reader.bookmarkEmpty", "\u8FD8\u6CA1\u6709\u4E66\u7B7E\u3002\u9009\u4E2D\u6587\u5B57\u6216\u70B9\u8FD9\u91CC\u6DFB\u52A0\u5F53\u524D\u9875\u3002"), /* @__PURE__ */ React2.createElement("button", { className: "dshb-refresh", onClick: addBookmark }, t("reader.addBookmark", "\u6DFB\u52A0\u4E66\u7B7E"))) : bookmarks.map((b) => /* @__PURE__ */ React2.createElement("div", { key: b.cfi, className: "dshb-bookmark-item" }, /* @__PURE__ */ React2.createElement("button", { className: "dshb-bookmark-goto", onClick: () => renditionRef.current?.display(b.cfi) }, /* @__PURE__ */ React2.createElement("span", { className: "dshb-bookmark-label" }, b.label), /* @__PURE__ */ React2.createElement("span", { className: "dshb-bookmark-pct" }, Math.round((b.percent || 0) * 100), "%")), /* @__PURE__ */ React2.createElement("button", { className: "dshb-bookmark-del", onClick: () => removeBookmark(b.cfi) }, /* @__PURE__ */ React2.createElement(Trash, { size: 13 }))))),
-    annotationPanelOpen && /* @__PURE__ */ React2.createElement("div", { className: "dshb-bookmark-panel wide" }, /* @__PURE__ */ React2.createElement("div", { className: "dshb-bookmark-head" }, /* @__PURE__ */ React2.createElement("span", null, t("reader.annotations", "\u6807\u6CE8"), " ", /* @__PURE__ */ React2.createElement("span", { className: "dshb-group-count" }, annotations.length)), annotations.length > 0 && /* @__PURE__ */ React2.createElement("button", { className: "dshb-export-btn", onClick: exportNotes, title: t("reader.export", "\u5BFC\u51FA\u7B14\u8BB0") }, /* @__PURE__ */ React2.createElement(Download, { size: 13 }), " ", t("reader.export", "\u5BFC\u51FA"))), annotations.length === 0 ? /* @__PURE__ */ React2.createElement("div", { className: "dshb-bookmark-empty" }, t("reader.annotationEmpty", "\u8FD8\u6CA1\u6709\u6807\u6CE8\u3002\u9009\u4E2D\u6587\u5B57\u540E\u70B9\u300C\u9AD8\u4EAE\u300D\u6216\u300C\u5907\u6CE8\u300D\u3002")) : annotations.map((a) => /* @__PURE__ */ React2.createElement("div", { key: a.cfi, className: "dshb-annotation-item" }, /* @__PURE__ */ React2.createElement("button", { className: "dshb-bookmark-goto", onClick: () => renditionRef.current?.display(a.cfi) }, /* @__PURE__ */ React2.createElement("span", { className: "dshb-annotation-text" }, "\u201C", a.text.slice(0, 50), a.text.length > 50 ? "\u2026" : "", "\u201D")), /* @__PURE__ */ React2.createElement("form", { className: "dshb-note-form", onSubmit: (event) => {
+    )), /* @__PURE__ */ React4.createElement("output", null, font, "%"), /* @__PURE__ */ React4.createElement("button", { onClick: () => setReadingAppearance(font + 10, theme), "aria-label": t("reader.fontInc", "\u589E\u5927\u5B57\u53F7"), title: t("reader.fontInc", "\u589E\u5927\u5B57\u53F7"), disabled: font >= 200 }, /* @__PURE__ */ React4.createElement(Plus, { size: 15 }))), /* @__PURE__ */ React4.createElement("div", { className: "dshb-type-settings", role: "group", "aria-label": t("reader.themeLabel", "\u5168\u4E66\u914D\u8272") }, /* @__PURE__ */ React4.createElement("button", { "aria-pressed": theme === "light", onClick: () => setReadingAppearance(font, "light") }, /* @__PURE__ */ React4.createElement(Sun, { size: 14 }), " ", t("reader.light", "\u767D\u5929")), /* @__PURE__ */ React4.createElement("button", { "aria-pressed": theme === "sepia", onClick: () => setReadingAppearance(font, "sepia") }, /* @__PURE__ */ React4.createElement(Palette, { size: 14 }), " ", t("reader.sepiaTheme", "\u62A4\u773C")), /* @__PURE__ */ React4.createElement("button", { "aria-pressed": theme === "night", onClick: () => setReadingAppearance(font, "night") }, /* @__PURE__ */ React4.createElement(Moon, { size: 14 }), " ", t("reader.nightTheme", "\u591C\u95F4"))), /* @__PURE__ */ React4.createElement("button", { "aria-pressed": flow === "scrolled", onClick: () => {
+      const next = flow === "paginated" ? "scrolled" : "paginated";
+      localStorage.setItem("dsh-book:flow", next);
+      setFlow(next);
+    } }, flow === "paginated" ? /* @__PURE__ */ React4.createElement(MoveHorizontal, { size: 15 }) : /* @__PURE__ */ React4.createElement(MoveVertical, { size: 15 }), flow === "paginated" ? t("reader.paginated", "\u5206\u9875") : t("reader.scrolling", "\u6EDA\u52A8")))),
+    bookmarkPanelOpen && /* @__PURE__ */ React4.createElement("div", { className: "dshb-bookmark-panel" }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-bookmark-head" }, t("reader.bookmarks", "\u4E66\u7B7E"), " ", /* @__PURE__ */ React4.createElement("span", { className: "dshb-group-count" }, bookmarks.length)), bookmarks.length === 0 ? /* @__PURE__ */ React4.createElement("div", { className: "dshb-bookmark-empty" }, t("reader.bookmarkEmpty", "\u8FD8\u6CA1\u6709\u4E66\u7B7E\u3002\u9009\u4E2D\u6587\u5B57\u6216\u70B9\u8FD9\u91CC\u6DFB\u52A0\u5F53\u524D\u9875\u3002"), /* @__PURE__ */ React4.createElement("button", { className: "dshb-refresh", onClick: addBookmark }, t("reader.addBookmark", "\u6DFB\u52A0\u4E66\u7B7E"))) : bookmarks.map((b) => /* @__PURE__ */ React4.createElement("div", { key: b.cfi, className: "dshb-bookmark-item" }, /* @__PURE__ */ React4.createElement("button", { className: "dshb-bookmark-goto", onClick: () => renditionRef.current?.display(b.cfi) }, /* @__PURE__ */ React4.createElement("span", { className: "dshb-bookmark-label" }, b.label), /* @__PURE__ */ React4.createElement("span", { className: "dshb-bookmark-pct" }, Math.round((b.percent || 0) * 100), "%")), /* @__PURE__ */ React4.createElement("button", { className: "dshb-bookmark-del", onClick: () => removeBookmark(b.cfi) }, /* @__PURE__ */ React4.createElement(Trash, { size: 13 }))))),
+    annotationPanelOpen && /* @__PURE__ */ React4.createElement("div", { className: "dshb-bookmark-panel wide" }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-bookmark-head" }, /* @__PURE__ */ React4.createElement("span", null, t("reader.annotations", "\u6807\u6CE8"), " ", /* @__PURE__ */ React4.createElement("span", { className: "dshb-group-count" }, annotations.length)), annotations.length > 0 && /* @__PURE__ */ React4.createElement("button", { className: "dshb-export-btn", onClick: exportNotes, title: t("reader.export", "\u5BFC\u51FA\u7B14\u8BB0") }, /* @__PURE__ */ React4.createElement(Download, { size: 13 }), " ", t("reader.export", "\u5BFC\u51FA"))), annotations.length === 0 ? /* @__PURE__ */ React4.createElement("div", { className: "dshb-bookmark-empty" }, t("reader.annotationEmpty", "\u8FD8\u6CA1\u6709\u6807\u6CE8\u3002\u9009\u4E2D\u6587\u5B57\u540E\u70B9\u300C\u9AD8\u4EAE\u300D\u6216\u300C\u5907\u6CE8\u300D\u3002")) : annotations.map((a) => /* @__PURE__ */ React4.createElement("div", { key: a.cfi, className: "dshb-annotation-item" }, /* @__PURE__ */ React4.createElement("button", { className: "dshb-bookmark-goto", onClick: () => renditionRef.current?.display(a.cfi) }, /* @__PURE__ */ React4.createElement("span", { className: "dshb-annotation-text" }, "\u201C", a.text.slice(0, 50), a.text.length > 50 ? "\u2026" : "", "\u201D")), /* @__PURE__ */ React4.createElement("form", { className: "dshb-note-form", onSubmit: (event) => {
       event.preventDefault();
       const value = new FormData(event.currentTarget).get("note");
       if (typeof value === "string") void updateNote(a.cfi, value.trim());
-    } }, /* @__PURE__ */ React2.createElement(
+    } }, /* @__PURE__ */ React4.createElement(
       "input",
       {
         name: "note",
-        "aria-label": "\u7F16\u8F91\u5907\u6CE8",
+        "aria-label": t("reader.noteAria", "\u7F16\u8F91\u5907\u6CE8"),
         className: "dshb-note-input",
         placeholder: t("reader.notePlaceholder", "\u5907\u6CE8\u2026"),
         defaultValue: a.note || ""
       }
-    ), /* @__PURE__ */ React2.createElement("button", { disabled: saving }, "\u4FDD\u5B58")), /* @__PURE__ */ React2.createElement("button", { className: "dshb-bookmark-del", onClick: () => removeHighlight(a.cfi) }, /* @__PURE__ */ React2.createElement(Trash, { size: 13 }))))),
-    /* @__PURE__ */ React2.createElement("div", { className: "dshb-reader-body" }, !immersive && tocOpen && /* @__PURE__ */ React2.createElement("div", { className: "dshb-reader-toc" }, /* @__PURE__ */ React2.createElement("div", { className: "dshb-toc-head-row" }, /* @__PURE__ */ React2.createElement("span", { className: "dshb-toc-head" }, t("reader.toc", "\u76EE\u5F55"))), toc.length ? /* @__PURE__ */ React2.createElement("ul", null, toc.map((it, i) => /* @__PURE__ */ React2.createElement("li", { key: i }, /* @__PURE__ */ React2.createElement("button", { onClick: () => gotoHref(it.href) }, it.label || `${t("reader.chapter", "\u7B2C")} ${i + 1} ${t("reader.section", "\u8282")}`), it.children?.length > 0 && /* @__PURE__ */ React2.createElement("ul", null, it.children.map((c, j) => /* @__PURE__ */ React2.createElement("li", { key: j }, /* @__PURE__ */ React2.createElement("button", { onClick: () => gotoHref(c.href) }, c.label))))))) : /* @__PURE__ */ React2.createElement("div", { className: "dshb-toc-empty" }, t("reader.tocEmpty", "\u6B63\u5728\u52A0\u8F7D\u76EE\u5F55\u2026"))), /* @__PURE__ */ React2.createElement("div", { className: "dshb-reader-stage", ref: stageRef }, loading && /* @__PURE__ */ React2.createElement("div", { className: "dshb-reader-loading" }, t("reader.loading", "\u52A0\u8F7D\u4E2D\u2026")), error && /* @__PURE__ */ React2.createElement("div", { className: "dshb-reader-error", role: "alert" }, error, " ", /* @__PURE__ */ React2.createElement("button", { onClick: retry }, "\u91CD\u8BD5")), /* @__PURE__ */ React2.createElement("div", { className: "dshb-reader-host", ref: hostRef }), immersive && /* @__PURE__ */ React2.createElement(
+    ), /* @__PURE__ */ React4.createElement("button", { disabled: saving }, t("reader.save", "\u4FDD\u5B58"))), /* @__PURE__ */ React4.createElement("button", { className: "dshb-bookmark-del", onClick: () => removeHighlight(a.cfi) }, /* @__PURE__ */ React4.createElement(Trash, { size: 13 }))))),
+    /* @__PURE__ */ React4.createElement("div", { className: "dshb-reader-body" }, !immersive && tocOpen && /* @__PURE__ */ React4.createElement("div", { className: "dshb-reader-toc" }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-toc-head-row" }, /* @__PURE__ */ React4.createElement("span", { className: "dshb-toc-head" }, t("reader.toc", "\u76EE\u5F55"))), toc.length ? tocList(toc) : /* @__PURE__ */ React4.createElement("div", { className: "dshb-toc-empty" }, t("reader.tocEmpty", "\u6B63\u5728\u52A0\u8F7D\u76EE\u5F55\u2026"))), /* @__PURE__ */ React4.createElement("div", { className: "dshb-reader-stage", ref: stageRef }, loading && /* @__PURE__ */ React4.createElement("div", { className: "dshb-reader-loading" }, t("reader.loading", "\u52A0\u8F7D\u4E2D\u2026")), error && /* @__PURE__ */ React4.createElement("div", { className: "dshb-reader-error", role: "alert" }, error, " ", /* @__PURE__ */ React4.createElement("button", { onClick: retry }, t("reader.retry", "\u91CD\u8BD5"))), /* @__PURE__ */ React4.createElement("div", { className: "dshb-reader-host", ref: hostRef }), immersive && /* @__PURE__ */ React4.createElement(
       "button",
       {
         className: "dshb-immersive-exit",
@@ -31185,42 +32879,52 @@ ${excerpt}` });
         },
         title: t("reader.immersiveExit", "\u9000\u51FA\u6C89\u6D78")
       },
-      /* @__PURE__ */ React2.createElement(Eye, { size: 16 })
-    ), selection && /* @__PURE__ */ React2.createElement(
+      /* @__PURE__ */ React4.createElement(Eye, { size: 16 })
+    ), notePopup && /* @__PURE__ */ React4.createElement(
+      "div",
+      {
+        className: "dshb-note-popup",
+        onClick: (e) => {
+          if (e.target === e.currentTarget) setNotePopup(null);
+        },
+        role: "dialog"
+      },
+      /* @__PURE__ */ React4.createElement("div", { className: "dshb-note-popup-head" }, /* @__PURE__ */ React4.createElement("span", null, t("reader.note", "\u5907\u6CE8")), /* @__PURE__ */ React4.createElement("button", { className: "dshb-selection-close", onClick: () => setNotePopup(null) }, /* @__PURE__ */ React4.createElement(X, { size: 14 }))),
+      /* @__PURE__ */ React4.createElement("div", { className: "dshb-note-popup-text" }, "\u201C", notePopup.text, "\u201D"),
+      /* @__PURE__ */ React4.createElement("div", { className: "dshb-note-popup-body" }, notePopup.note || /* @__PURE__ */ React4.createElement("span", { className: "dshb-note-popup-empty" }, t("reader.noteEmpty", "\uFF08\u65E0\u5907\u6CE8\u5185\u5BB9\uFF09"))),
+      /* @__PURE__ */ React4.createElement("button", { className: "dshb-note-popup-goto", onClick: () => {
+        renditionRef.current?.display(notePopup.cfi);
+        setNotePopup(null);
+      } }, t("reader.noteGoto", "\u8DF3\u5230\u8BE5\u5904"))
+    ), selection && /* @__PURE__ */ React4.createElement(
       "div",
       {
         ref: selectionBarRef,
         className: "dshb-selection-bar",
-        style: selection.pos ? (() => {
-          const stage = stageRef.current;
-          const barH = 58;
-          const stageH = stage?.clientHeight || 600;
-          const flip = selection.pos.top + barH > stageH;
-          return {
-            position: "absolute",
-            left: Math.min(Math.max(selection.pos.left, 8), (stage?.clientWidth || 800) - 340),
-            top: flip ? void 0 : selection.pos.top + 8,
-            bottom: flip ? stageH - selection.pos.bottom + 8 : void 0
-          };
-        })() : { position: "absolute", left: 12, bottom: 12 }
+        role: "group",
+        "aria-label": t("reader.selectionAria", "\u9009\u4E2D\u6587\u672C\u64CD\u4F5C"),
+        style: menuStyle,
+        onMouseDown: (event) => {
+          if (event.target instanceof Element && event.target.closest("button") && !selection.noting) event.preventDefault();
+        }
       },
-      /* @__PURE__ */ React2.createElement("span", { className: "dshb-selection-text" }, "\u201C", selection.text.slice(0, 60), selection.text.length > 60 ? "\u2026" : "", "\u201D"),
-      /* @__PURE__ */ React2.createElement("div", { className: "dshb-selection-actions" }, isSelectedHighlighted ? /* @__PURE__ */ React2.createElement("button", { onClick: () => removeHighlight(selection.cfi), title: t("reader.unhighlight", "\u53D6\u6D88\u9AD8\u4EAE") }, /* @__PURE__ */ React2.createElement(Highlighter, { size: 14 }), " ", t("reader.unhighlight", "\u53D6\u6D88\u9AD8\u4EAE")) : /* @__PURE__ */ React2.createElement("button", { onClick: () => saveHighlight(false), title: t("reader.highlight", "\u9AD8\u4EAE") }, /* @__PURE__ */ React2.createElement(Highlighter, { size: 14 }), " ", t("reader.highlight", "\u9AD8\u4EAE")), /* @__PURE__ */ React2.createElement(
+      /* @__PURE__ */ React4.createElement("span", { className: "dshb-selection-text" }, "\u201C", selection.text.slice(0, 60), selection.text.length > 60 ? "\u2026" : "", "\u201D"),
+      /* @__PURE__ */ React4.createElement("div", { className: "dshb-selection-actions" }, selectedAnnotation ? /* @__PURE__ */ React4.createElement("button", { disabled: saving, onClick: () => removeHighlight(selection.cfi), title: t("reader.unhighlight", "\u53D6\u6D88\u9AD8\u4EAE") }, /* @__PURE__ */ React4.createElement(Highlighter, { size: 14 }), " ", t("reader.unhighlight", "\u53D6\u6D88\u9AD8\u4EAE")) : /* @__PURE__ */ React4.createElement("button", { disabled: saving, onClick: () => saveHighlight(false), title: t("reader.highlight", "\u9AD8\u4EAE") }, /* @__PURE__ */ React4.createElement(Highlighter, { size: 14 }), " ", t("reader.annotations", "\u6807\u6CE8")), /* @__PURE__ */ React4.createElement(
         "button",
         {
           onClick: () => {
             if (selection.noting) return;
-            const editor = { ...selection, noting: true };
-            selectionRef.current = editor;
-            setSelection(editor);
+            setNoteDraft(selectedAnnotation?.note || "");
+            setMutationError("");
+            select({ ...selection, noting: true });
           },
           title: t("reader.note", "\u5907\u6CE8")
         },
-        /* @__PURE__ */ React2.createElement(StickyNote, { size: 14 }),
+        /* @__PURE__ */ React4.createElement(StickyNote, { size: 14 }),
         " ",
         t("reader.note", "\u5907\u6CE8")
-      ), /* @__PURE__ */ React2.createElement("button", { onClick: addBookmark, title: t("reader.addBookmark", "\u4E66\u7B7E") }, /* @__PURE__ */ React2.createElement(Bookmark, { size: 14 })), /* @__PURE__ */ React2.createElement("button", { onClick: askAI, title: t("reader.askAI", "\u95EE AI") }, /* @__PURE__ */ React2.createElement(MessageSquare, { size: 14 }), " ", t("reader.askAI", "\u95EE AI")), /* @__PURE__ */ React2.createElement("button", { onClick: () => navigator.clipboard?.writeText(selection.text), title: t("reader.copy", "\u590D\u5236") }, /* @__PURE__ */ React2.createElement(Copy, { size: 14 })), /* @__PURE__ */ React2.createElement("button", { className: "dshb-selection-close", onClick: () => setSelection(null) }, /* @__PURE__ */ React2.createElement(X, { size: 14 }))),
-      selection.noting && /* @__PURE__ */ React2.createElement("div", { className: "dshb-note-editor" }, /* @__PURE__ */ React2.createElement(
+      ), /* @__PURE__ */ React4.createElement("button", { onClick: addBookmark, title: t("reader.addBookmark", "\u4E66\u7B7E") }, /* @__PURE__ */ React4.createElement(Bookmark, { size: 14 })), /* @__PURE__ */ React4.createElement("button", { onClick: askAI, title: t("reader.askAI", "\u95EE AI") }, /* @__PURE__ */ React4.createElement(MessageSquare, { size: 14 }), " ", t("reader.askAI", "\u95EE AI")), /* @__PURE__ */ React4.createElement("button", { onClick: translateSelection, title: t("reader.translate", "\u7FFB\u8BD1") }, /* @__PURE__ */ React4.createElement(Languages, { size: 14 }), " ", t("reader.translate", "\u7FFB\u8BD1")), /* @__PURE__ */ React4.createElement("button", { onClick: () => navigator.clipboard?.writeText(selection.text), title: t("reader.copy", "\u590D\u5236") }, /* @__PURE__ */ React4.createElement(Copy, { size: 14 })), /* @__PURE__ */ React4.createElement("button", { className: "dshb-selection-close", onClick: () => select(null), "aria-label": t("reader.selectionClose", "\u5173\u95ED\u9009\u533A\u64CD\u4F5C"), title: t("reader.close", "\u5173\u95ED") }, /* @__PURE__ */ React4.createElement(X, { size: 14 }))),
+      selection.noting && /* @__PURE__ */ React4.createElement("div", { className: "dshb-note-editor" }, /* @__PURE__ */ React4.createElement(
         "input",
         {
           className: "dshb-note-input inline",
@@ -31232,16 +32936,80 @@ ${excerpt}` });
             if (e.key === "Enter") saveHighlight(true);
           }
         }
-      ), /* @__PURE__ */ React2.createElement("button", { onClick: () => saveHighlight(true) }, t("reader.noteSave", "\u4FDD\u5B58")), /* @__PURE__ */ React2.createElement("button", { onClick: () => setSelection({ ...selection, noting: false }) }, /* @__PURE__ */ React2.createElement(CircleX, { size: 14 }))),
-      askState && /* @__PURE__ */ React2.createElement("div", { className: "dshb-ask-state " + askState }, askState === "asking" ? t("reader.asking", "\u53D1\u9001\u4E2D\u2026") : askState === "sent" ? t("reader.sent", "\u5DF2\u53D1\u9001\u7ED9 AI") : t("reader.askFail", "\u53D1\u9001\u5931\u8D25"))
+      ), /* @__PURE__ */ React4.createElement("button", { disabled: saving, onClick: () => saveHighlight(true) }, t("reader.noteSave", "\u4FDD\u5B58")), /* @__PURE__ */ React4.createElement("button", { "aria-label": t("reader.noteCancel", "\u53D6\u6D88\u7F16\u8F91\u5907\u6CE8"), title: t("reader.cancel", "\u53D6\u6D88"), onClick: () => select({ ...selection, noting: false }) }, /* @__PURE__ */ React4.createElement(CircleX, { size: 14 })))
     )))
   );
 }
 
 // src/client/pdf-reader.tsx
-var React3 = __toESM(require("react"), 1);
+var React5 = __toESM(require("react"), 1);
 
 // node_modules/pdfjs-dist/build/pdf.mjs
+var pdf_exports = {};
+__export(pdf_exports, {
+  AbortException: () => AbortException,
+  AnnotationEditorLayer: () => AnnotationEditorLayer,
+  AnnotationEditorParamsType: () => AnnotationEditorParamsType,
+  AnnotationEditorType: () => AnnotationEditorType,
+  AnnotationEditorUIManager: () => AnnotationEditorUIManager,
+  AnnotationLayer: () => AnnotationLayer,
+  AnnotationMode: () => AnnotationMode,
+  AnnotationType: () => AnnotationType,
+  CSSConstants: () => CSSConstants,
+  ColorPicker: () => ColorPicker,
+  DOMSVGFactory: () => DOMSVGFactory,
+  DrawLayer: () => DrawLayer,
+  FeatureTest: () => FeatureTest,
+  GlobalWorkerOptions: () => GlobalWorkerOptions,
+  ImageKind: () => ImageKind,
+  InvalidPDFException: () => InvalidPDFException,
+  MathClamp: () => MathClamp,
+  OPS: () => OPS,
+  OutputScale: () => OutputScale,
+  PDFDataRangeTransport: () => PDFDataRangeTransport,
+  PDFDateString: () => PDFDateString,
+  PDFWorker: () => PDFWorker,
+  PasswordException: () => PasswordException,
+  PasswordResponses: () => PasswordResponses,
+  PermissionFlag: () => PermissionFlag,
+  PixelsPerInch: () => PixelsPerInch,
+  RenderingCancelledException: () => RenderingCancelledException,
+  ResponseException: () => ResponseException,
+  SignatureExtractor: () => SignatureExtractor,
+  SupportedImageMimeTypes: () => SupportedImageMimeTypes,
+  TextLayer: () => TextLayer,
+  TextLayerImages: () => TextLayerImages,
+  TouchManager: () => TouchManager,
+  Util: () => Util,
+  VerbosityLevel: () => VerbosityLevel,
+  XfaLayer: () => XfaLayer,
+  applyOpacity: () => applyOpacity,
+  build: () => build,
+  createValidAbsoluteUrl: () => createValidAbsoluteUrl,
+  fetchData: () => fetchData,
+  findContrastColor: () => findContrastColor,
+  getDocument: () => getDocument,
+  getFilenameFromUrl: () => getFilenameFromUrl,
+  getPdfFilenameFromUrl: () => getPdfFilenameFromUrl,
+  getRGB: () => getRGB,
+  getRGBA: () => getRGBA,
+  getUuid: () => getUuid,
+  isDataScheme: () => isDataScheme,
+  isPdfFile: () => isPdfFile,
+  isValidExplicitDest: () => isValidExplicitDest,
+  makeArr: () => makeArr,
+  makeMap: () => makeMap,
+  makeObj: () => makeObj,
+  makeSet: () => makeSet,
+  noContextMenu: () => noContextMenu,
+  normalizeUnicode: () => normalizeUnicode,
+  renderRichText: () => renderRichText,
+  setLayerDimensions: () => setLayerDimensions,
+  shadow: () => shadow,
+  stopEvent: () => stopEvent,
+  updateUrlHash: () => updateUrlHash,
+  version: () => version
+});
 var import_meta = {};
 var isNodeJS = typeof process === "object" && process + "" === "[object process]" && !process.versions.nw && !(process.versions.electron && process.type && process.type !== "browser");
 var BBOX_INIT = [Infinity, Infinity, -Infinity, -Infinity];
@@ -32692,7 +34460,7 @@ function getPdfFilenameFromUrl(url, defaultFilename = "document.pdf") {
   if (!newURL) {
     return defaultFilename;
   }
-  const decode = (name) => {
+  const decode2 = (name) => {
     try {
       let decoded = decodeURIComponent(name);
       if (decoded.includes("/")) {
@@ -32709,13 +34477,13 @@ function getPdfFilenameFromUrl(url, defaultFilename = "document.pdf") {
   const pdfRegex = /\.pdf$/i;
   const filename = stripPath(newURL.pathname);
   if (pdfRegex.test(filename)) {
-    return decode(filename);
+    return decode2(filename);
   }
   if (newURL.searchParams.size > 0) {
     const getLast = (iterator) => [...iterator].findLast((v) => pdfRegex.test(v));
     const name = getLast(newURL.searchParams.values()) ?? getLast(newURL.searchParams.keys());
     if (name) {
-      return decode(name);
+      return decode2(name);
     }
   }
   if (newURL.hash) {
@@ -32734,7 +34502,7 @@ function getPdfFilenameFromUrl(url, defaultFilename = "document.pdf") {
         filenameStart--;
       }
       if (filenameStart < extensionStart) {
-        return decode(hash.slice(filenameStart, extensionStart + 4));
+        return decode2(hash.slice(filenameStart, extensionStart + 4));
       }
     }
   }
@@ -32791,15 +34559,15 @@ var PDFDateString = class {
     return new Date(Date.UTC(year, month, day, hour, minute, second));
   }
 };
-function getColorValues(colors) {
+function getColorValues(colors2) {
   const span = document.createElement("span");
   span.style.visibility = "hidden";
   span.style.colorScheme = "only light";
   document.body.append(span);
-  for (const name of colors.keys()) {
+  for (const name of colors2.keys()) {
     span.style.color = name;
     const computedColor = window.getComputedStyle(span).color;
-    colors.set(name, getRGB(computedColor));
+    colors2.set(name, getRGB(computedColor));
   }
   span.remove();
 }
@@ -33615,9 +35383,9 @@ var KeyboardManager = class _KeyboardManager {
 var ColorManager = class _ColorManager {
   static _colorsMapping = /* @__PURE__ */ new Map([["CanvasText", [0, 0, 0]], ["Canvas", [255, 255, 255]]]);
   get _colors() {
-    const colors = /* @__PURE__ */ new Map([["CanvasText", null], ["Canvas", null]]);
-    getColorValues(colors);
-    return shadow(this, "_colors", colors);
+    const colors2 = /* @__PURE__ */ new Map([["CanvasText", null], ["Canvas", null]]);
+    getColorValues(colors2);
+    return shadow(this, "_colors", colors2);
   }
   convert(color) {
     const rgb = getRGB(color);
@@ -40103,7 +41871,7 @@ var RadialAxialShadingPattern = class extends BaseShadingPattern {
   }
 };
 function drawTriangle(data, context, p1, p2, p3, c1, c2, c3) {
-  const coords = context.coords, colors = context.colors;
+  const coords = context.coords, colors2 = context.colors;
   const bytes = data.data, rowSize = data.width * 4;
   let tmp;
   if (coords[p1 * 2 + 1] > coords[p2 * 2 + 1]) {
@@ -40139,9 +41907,9 @@ function drawTriangle(data, context, p1, p2, p3, c1, c2, c3) {
   if (y1 >= y3) {
     return;
   }
-  const c1r = colors[c1 * 4], c1g = colors[c1 * 4 + 1], c1b = colors[c1 * 4 + 2];
-  const c2r = colors[c2 * 4], c2g = colors[c2 * 4 + 1], c2b = colors[c2 * 4 + 2];
-  const c3r = colors[c3 * 4], c3g = colors[c3 * 4 + 1], c3b = colors[c3 * 4 + 2];
+  const c1r = colors2[c1 * 4], c1g = colors2[c1 * 4 + 1], c1b = colors2[c1 * 4 + 2];
+  const c2r = colors2[c2 * 4], c2g = colors2[c2 * 4 + 1], c2b = colors2[c2 * 4 + 2];
+  const c3r = colors2[c3 * 4], c3g = colors2[c3 * 4 + 1], c3b = colors2[c3 * 4 + 2];
   const minY = Math.round(y1), maxY = Math.round(y3);
   let xa, car, cag, cab;
   let xb, cbr, cbg, cbb;
@@ -45424,7 +47192,7 @@ var PatternInfo = class {
     let offset = 20;
     const coords = new Float32Array(this.buffer, offset, nCoord * 2);
     offset += nCoord * 8;
-    const colors = new Uint8Array(this.buffer, offset, nColor * 4);
+    const colors2 = new Uint8Array(this.buffer, offset, nColor * 4);
     offset += nColor * 4;
     const stops = [];
     for (let i = 0; i < nStop; ++i) {
@@ -45462,7 +47230,7 @@ var PatternInfo = class {
           Util.pointBoundingBox(coords[i], coords[i + 1], bounds2);
         }
       }
-      return ["Mesh", shadingType, coords, colors, nCoord, bounds2, bbox, background];
+      return ["Mesh", shadingType, coords, colors2, nCoord, bounds2, bbox, background];
     }
     throw new Error(`Unsupported pattern kind: ${kind}`);
   }
@@ -59952,20 +61720,90 @@ function loadWorker(fetch2) {
   });
   return workerReady;
 }
-function PdfPage({ pdf, page, width, estimate, root }) {
-  const element = React3.useRef(null);
-  const canvas = React3.useRef(null);
-  const [visible, setVisible] = React3.useState(false);
-  const [ratio, setRatio] = React3.useState(estimate);
-  const [failure, setFailure] = React3.useState(false);
-  const [attempt, retry] = React3.useReducer((value) => value + 1, 0);
-  React3.useEffect(() => {
+var WHOLE_FILE_LIMIT = 16 * 1024 * 1024;
+function createRangeTransport(pdfjsModule, length, initialData, load, onFailure) {
+  const transport = new pdfjsModule.PDFDataRangeTransport(length, initialData, false);
+  let aborted = false;
+  transport.requestDataRange = (begin, end) => {
+    const from = Math.max(0, Math.min(length, Math.floor(begin)));
+    const to = Math.max(from, Math.min(length, Math.floor(end)));
+    if (to <= from) {
+      queueMicrotask(() => {
+        if (aborted) return;
+        try {
+          transport.onDataRange(begin, new Uint8Array(0));
+        } catch {
+        }
+      });
+      return;
+    }
+    void load(from, to).then((bytes) => {
+      if (aborted) return;
+      try {
+        transport.onDataRange(begin, bytes);
+      } catch {
+      }
+    }).catch((cause) => {
+      if (aborted) return;
+      onFailure(cause instanceof Error ? cause : new Error(String(cause)));
+    });
+  };
+  const baseAbort = typeof transport.abort === "function" ? transport.abort.bind(transport) : null;
+  transport.abort = () => {
+    aborted = true;
+    try {
+      baseAbort?.();
+    } catch {
+    }
+  };
+  return transport;
+}
+async function loadRange(fetch2, url, begin, end, signal) {
+  const expected = end - begin;
+  if (expected <= 0) return new Uint8Array(0);
+  const chunks = [];
+  let received = 0;
+  for (let start = begin; start < end; start += READER_CHUNK_SIZE) {
+    const stop = Math.min(end, start + READER_CHUNK_SIZE);
+    const bytes = await readRange(fetch2, url, start, stop, signal);
+    chunks.push(bytes);
+    received += bytes.byteLength;
+  }
+  if (received < expected) {
+    const merged2 = new Uint8Array(received);
+    let offset2 = 0;
+    for (const chunk of chunks) {
+      merged2.set(chunk, offset2);
+      offset2 += chunk.byteLength;
+    }
+    throw new Error(`PDF \u6570\u636E\u5206\u7247\u4E0D\u5B8C\u6574\uFF08${received}/${expected} \u5B57\u8282\uFF09`);
+  }
+  if (chunks.length === 1 && chunks[0].byteLength === expected) return chunks[0];
+  const merged = new Uint8Array(expected);
+  let offset = 0;
+  for (const chunk of chunks) {
+    const slice = chunk.byteLength > expected - offset ? chunk.subarray(0, expected - offset) : chunk;
+    merged.set(slice, offset);
+    offset += slice.byteLength;
+  }
+  return merged;
+}
+function PdfPage({ pdf, page, width, estimate, root, bookId, drawing, penColor, clearSignal }) {
+  const element = React5.useRef(null);
+  const canvas = React5.useRef(null);
+  const overlay = React5.useRef(null);
+  const painting = React5.useRef(false);
+  const last = React5.useRef(null);
+  const [visible, setVisible] = React5.useState(false);
+  const [failure, setFailure] = React5.useState(false);
+  const [attempt, retry] = React5.useReducer((value) => value + 1, 0);
+  React5.useEffect(() => {
     if (!element.current) return;
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { root: root.current, rootMargin: "550px" });
     observer.observe(element.current);
     return () => observer.disconnect();
   }, [root]);
-  React3.useEffect(() => {
+  React5.useEffect(() => {
     if (!visible || width <= 0) return;
     let cancelled = false;
     let task;
@@ -59973,7 +61811,6 @@ function PdfPage({ pdf, page, width, estimate, root }) {
       const source2 = await pdf.getPage(page);
       if (cancelled || !canvas.current) return;
       const natural = source2.getViewport({ scale: 1 });
-      setRatio(natural.height / natural.width);
       const deviceScale = Math.min(window.devicePixelRatio || 1, 2, 3e3 / width);
       const viewport = source2.getViewport({ scale: width * deviceScale / natural.width });
       const buffer = document.createElement("canvas");
@@ -59995,48 +61832,161 @@ function PdfPage({ pdf, page, width, estimate, root }) {
       task?.cancel();
     };
   }, [pdf, visible, page, width, attempt]);
-  return /* @__PURE__ */ React3.createElement("div", { ref: element, "data-page": page, className: "dshb-pdf-page", style: { width, height: width * ratio } }, visible && /* @__PURE__ */ React3.createElement("canvas", { ref: canvas, "aria-label": `\u7B2C ${page} \u9875` }), failure && visible && /* @__PURE__ */ React3.createElement("button", { onClick: retry }, "\u91CD\u65B0\u6E32\u67D3\u7B2C ", page, " \u9875"));
+  const drawKey = `dsh-book:pdfdraw:${bookId}:${page}`;
+  const stroke = (point) => {
+    const c = overlay.current;
+    if (!c) return;
+    const ctx = c.getContext("2d");
+    if (!ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const p = last.current ?? point;
+    ctx.strokeStyle = penColor;
+    ctx.lineWidth = 2.5 * dpr;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(p.x * dpr, p.y * dpr);
+    ctx.lineTo(point.x * dpr, point.y * dpr);
+    ctx.stroke();
+    last.current = point;
+  };
+  React5.useEffect(() => {
+    if (!visible || !overlay.current || !element.current) return;
+    const c = overlay.current;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    c.width = element.current.clientWidth * dpr;
+    c.height = element.current.clientHeight * dpr;
+    c.style.width = element.current.clientWidth + "px";
+    c.style.height = element.current.clientHeight + "px";
+    try {
+      const saved = localStorage.getItem(drawKey);
+      if (saved) {
+        const ctx = c.getContext("2d");
+        const img = new Image();
+        img.onload = () => {
+          ctx?.drawImage(img, 0, 0, c.width, c.height);
+        };
+        img.src = saved;
+      }
+    } catch {
+    }
+  }, [visible, width, drawKey]);
+  React5.useEffect(() => {
+    if (!clearSignal) return;
+    const c = overlay.current;
+    if (!c) return;
+    c.getContext("2d")?.clearRect(0, 0, c.width, c.height);
+    localStorage.removeItem(drawKey);
+  }, [clearSignal]);
+  const saveDrawing = () => {
+    const c = overlay.current;
+    if (!c) return;
+    try {
+      localStorage.setItem(drawKey, c.toDataURL("image/png"));
+    } catch {
+    }
+  };
+  return /* @__PURE__ */ React5.createElement("div", { ref: element, "data-page": page, className: "dshb-pdf-page", style: { width, height: width * estimate } }, visible && /* @__PURE__ */ React5.createElement("canvas", { ref: canvas, "aria-label": tf("pdf.pageLabel", "\u7B2C {page} \u9875", { page }) }), visible && /* @__PURE__ */ React5.createElement(
+    "canvas",
+    {
+      ref: overlay,
+      className: "dshb-pdf-overlay" + (drawing ? " active" : ""),
+      onPointerDown: (e) => {
+        if (!drawing || !overlay.current) return;
+        e.preventDefault();
+        painting.current = true;
+        last.current = null;
+        const rect = overlay.current.getBoundingClientRect();
+        stroke({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+      },
+      onPointerMove: (e) => {
+        if (!painting.current || !overlay.current) return;
+        const rect = overlay.current.getBoundingClientRect();
+        stroke({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+      },
+      onPointerUp: () => {
+        if (painting.current) {
+          painting.current = false;
+          saveDrawing();
+        }
+      },
+      onPointerLeave: () => {
+        if (painting.current) {
+          painting.current = false;
+          saveDrawing();
+        }
+      }
+    }
+  ), failure && visible && /* @__PURE__ */ React5.createElement("button", { onClick: retry }, tf("pdf.renderRetry", "\u91CD\u65B0\u6E32\u67D3\u7B2C {page} \u9875", { page })));
 }
 function PdfReader({ bookId, title, url, onImmersiveChange }) {
   const fetch2 = useReaderFetch();
-  const container = React3.useRef(null);
-  const observerFrame = React3.useRef(0);
-  const positioning = React3.useRef(false);
-  const current = React3.useRef({ page: 1, offset: 0 });
-  const pending = React3.useRef(null);
-  const timer = React3.useRef(void 0);
-  const [pdf, setPdf] = React3.useState(null);
-  const [ratio, setRatio] = React3.useState(1.42);
-  const [page, setPage] = React3.useState(1);
-  const [mode, setMode] = React3.useState(() => {
+  const container = React5.useRef(null);
+  const observerFrame = React5.useRef(0);
+  const restoreTarget = React5.useRef(null);
+  const pendingAnchor = React5.useRef(null);
+  const pendingScroll = React5.useRef(null);
+  const restored = React5.useRef(false);
+  const cancelTransport = React5.useRef(null);
+  const current = React5.useRef({ page: 1, offset: 0 });
+  const pending = React5.useRef(null);
+  const timer = React5.useRef(void 0);
+  const [pdf, setPdf] = React5.useState(null);
+  const [ratio, setRatio] = React5.useState(1.42);
+  const [page, setPage] = React5.useState(1);
+  const [mode, setMode] = React5.useState(() => {
     const saved = localStorage.getItem("dsh-book:pdf-mode");
     return saved === "cover" || saved === "stretch" ? saved : "scroll";
   });
-  const [scale, setScale] = React3.useState(() => Number(localStorage.getItem("dsh-book:pdf-scale")) || 1);
-  const [size, setSize] = React3.useState({ width: 0, height: 0 });
-  const [immersive, setImmersive] = React3.useState(false);
-  const [error, setError] = React3.useState("");
-  const [attempt, retry] = React3.useReducer((value) => value + 1, 0);
-  const flush = React3.useCallback(() => {
+  const [scale, setScale] = React5.useState(() => Number(localStorage.getItem("dsh-book:pdf-scale")) || 1);
+  const [size, setSize] = React5.useState({ width: 0, height: 0 });
+  const sizeRef = React5.useRef(size);
+  const scaleRef = React5.useRef(scale);
+  const modeRef = React5.useRef(mode);
+  const [immersive, setImmersive] = React5.useState(false);
+  const [drawing, setDrawing] = React5.useState(false);
+  const [penColor, setPenColor] = React5.useState("#e74c3c");
+  const [clearSignal, setClearSignal] = React5.useState(0);
+  const [error, setError] = React5.useState("");
+  const [attempt, retry] = React5.useReducer((value) => value + 1, 0);
+  const flush = React5.useCallback(() => {
     clearTimeout(timer.current);
     const snapshot = pending.current;
+    if (!snapshot) return;
     pending.current = null;
-    if (snapshot) void saveProgress(fetch2, bookId, snapshot).catch(() => {
+    void saveProgress(fetch2, bookId, snapshot).catch(() => {
+      if (!pending.current) pending.current = snapshot;
     });
   }, [bookId, fetch2]);
-  React3.useEffect(() => {
+  React5.useEffect(() => {
+    const onVis = () => {
+      if (document.hidden) flush();
+    };
+    document.addEventListener("visibilitychange", onVis);
     window.addEventListener("pagehide", flush);
     return () => {
+      document.removeEventListener("visibilitychange", onVis);
       window.removeEventListener("pagehide", flush);
       flush();
     };
   }, [flush]);
-  React3.useEffect(() => {
+  React5.useEffect(() => {
     const abort = new AbortController();
     let task;
-    let rangeError = "";
+    let loadError = "";
     setError("");
     setPdf(null);
+    restoreTarget.current = null;
+    pendingAnchor.current = null;
+    pendingScroll.current = null;
+    restored.current = false;
+    const fail = (cause) => {
+      if (abort.signal.aborted) return;
+      loadError = cause instanceof Error ? cause.message : String(cause);
+      setError(loadError);
+      void task?.destroy?.().catch(() => {
+      });
+    };
     const load = async () => {
       const [, metadata, position] = await Promise.all([
         loadWorker(fetch2),
@@ -60045,22 +61995,6 @@ function PdfReader({ bookId, title, url, onImmersiveChange }) {
       ]);
       const length = Number(metadata.headers.get("content-length"));
       if (!metadata.ok || !length) throw new Error("\u6587\u4EF6\u65E0\u6CD5\u8BFB\u53D6\u6216\u4E3A\u7A7A");
-      const initialData = await readRange(fetch2, url, 0, Math.min(READER_CHUNK_SIZE, length), abort.signal);
-      const transport = new PDFDataRangeTransport(length, initialData, false);
-      transport.requestDataRange = (begin, end) => {
-        void (async () => {
-          for (let start = begin; start < end; start += READER_CHUNK_SIZE) {
-            const bytes = await readRange(fetch2, url, start, Math.min(end, start + READER_CHUNK_SIZE), abort.signal);
-            if (!abort.signal.aborted) transport.onDataRange(start, bytes);
-          }
-        })().catch((cause) => {
-          if (abort.signal.aborted) return;
-          rangeError = cause.message;
-          setError(rangeError);
-          void task?.destroy().catch(() => {
-          });
-        });
-      };
       const pdfAssets = { cMapUrl: "cmaps", standardFontDataUrl: "standard_fonts", wasmUrl: "wasm" };
       class BinaryDataFactory {
         async fetch({ kind, filename }) {
@@ -60071,11 +62005,7 @@ function PdfReader({ bookId, title, url, onImmersiveChange }) {
           return new Uint8Array(await asset.arrayBuffer());
         }
       }
-      task = getDocument({
-        range: transport,
-        rangeChunkSize: READER_CHUNK_SIZE,
-        disableStream: true,
-        disableAutoFetch: true,
+      const documentOptions = {
         isEvalSupported: false,
         enableScripting: false,
         useWorkerFetch: false,
@@ -60084,107 +62014,214 @@ function PdfReader({ bookId, title, url, onImmersiveChange }) {
         standardFontDataUrl: "/pdf-assets/standard_fonts/",
         wasmUrl: "/pdf-assets/wasm/",
         BinaryDataFactory
-      });
+      };
+      if (length <= WHOLE_FILE_LIMIT) {
+        const buffer = await readFile(fetch2, url, abort.signal);
+        if (abort.signal.aborted) return;
+        task = getDocument({ ...documentOptions, data: new Uint8Array(buffer) });
+      } else {
+        const initialData = await readRange(fetch2, url, 0, Math.min(READER_CHUNK_SIZE, length), abort.signal);
+        if (abort.signal.aborted) return;
+        const transport = createRangeTransport(
+          pdf_exports,
+          length,
+          initialData,
+          (begin, end) => loadRange(fetch2, url, begin, end, abort.signal),
+          fail
+        );
+        cancelTransport.current = () => transport.abort();
+        task = getDocument({
+          ...documentOptions,
+          range: transport,
+          rangeChunkSize: READER_CHUNK_SIZE,
+          disableStream: true,
+          disableAutoFetch: true
+        });
+      }
       const doc = await task.promise;
       const target = Math.min(doc.numPages, Math.max(1, position?.page || 1));
+      const offset = position?.offset || 0;
       const viewport = (await doc.getPage(target)).getViewport({ scale: 1 });
       if (abort.signal.aborted) return;
-      current.current = { page: target, offset: position?.offset || 0 };
+      current.current = { page: target, offset };
+      restoreTarget.current = { page: target, offset };
+      if (typeof position?.scrollTop === "number" && Number.isFinite(position.scrollTop) && position.scrollTop >= 0) {
+        pendingScroll.current = position.scrollTop;
+      }
       setPage(target);
       setRatio(viewport.height / viewport.width);
       setPdf(doc);
       void saveCover(fetch2, doc, bookId, abort.signal);
     };
     void load().catch((cause) => {
-      if (!abort.signal.aborted) setError(rangeError || cause.message);
+      if (!abort.signal.aborted) setError(loadError || (cause instanceof Error ? cause.message : String(cause)));
     });
     return () => {
       abort.abort();
-      void task?.destroy().catch(() => {
+      cancelTransport.current?.();
+      cancelTransport.current = null;
+      void task?.destroy?.().catch(() => {
       });
     };
   }, [url, bookId, fetch2, attempt]);
-  React3.useLayoutEffect(() => {
+  const readCurrent = React5.useCallback(() => {
+    const element = container.current;
+    if (!element || modeRef.current === "cover") return null;
+    const containerTop = element.getBoundingClientRect().top;
+    const top = containerTop + READING_ANCHOR;
+    const elements = element.querySelectorAll("[data-page]");
+    if (!elements.length) return null;
+    let low = 0;
+    let high = elements.length - 1;
+    while (low < high) {
+      const middle = low + high >> 1;
+      if (elements[middle].getBoundingClientRect().bottom >= top) high = middle;
+      else low = middle + 1;
+    }
+    const item = elements[low];
+    if (!item) return null;
+    const box = item.getBoundingClientRect();
+    return { page: Number(item.dataset.page), offset: readOffset(box.top, containerTop, box.height) };
+  }, []);
+  const applyAnchor = React5.useCallback((anchor) => {
+    const element = container.current;
+    if (!element || modeRef.current === "cover") return false;
+    const target = element.querySelector(`[data-page="${anchor.page}"]`);
+    if (!target) return false;
+    const box = target.getBoundingClientRect();
+    const delta = restoreDelta(box.top, element.getBoundingClientRect().top, box.height, anchor.offset);
+    if (delta) element.scrollTop += delta;
+    return true;
+  }, []);
+  const captureAnchor = React5.useCallback(() => {
+    const at = readCurrent();
+    if (at) current.current = at;
+    return at;
+  }, [readCurrent]);
+  React5.useLayoutEffect(() => {
     const element = container.current;
     if (!element || !pdf) return;
-    const measure = () => setSize({ width: element.clientWidth, height: element.clientHeight });
+    const measure = () => {
+      const next = { width: element.clientWidth, height: element.clientHeight };
+      const previous = sizeRef.current;
+      if (next.width === previous.width && next.height === previous.height) return;
+      if (previous.width > 0 && modeRef.current !== "cover" && next.width !== previous.width) {
+        const at = captureAnchor();
+        if (at) pendingAnchor.current = at;
+      }
+      sizeRef.current = next;
+      setSize(next);
+    };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     return () => observer.disconnect();
-  }, [pdf]);
+  }, [pdf, captureAnchor]);
   const width = Math.max(1, Math.floor((mode === "cover" ? Math.min(size.width - 32, (size.height - 32) / ratio) : size.width * (mode === "stretch" ? 1 : 0.88)) * scale));
-  React3.useLayoutEffect(() => {
+  modeRef.current = mode;
+  React5.useLayoutEffect(() => {
+    if (!pdf || !size.width) return;
     const element = container.current;
-    if (!element || !pdf || !size.width || mode === "cover") return;
-    const target = element.querySelector(`[data-page="${current.current.page}"]`);
-    if (!target) return;
-    positioning.current = true;
-    element.scrollTop += target.getBoundingClientRect().top - element.getBoundingClientRect().top + target.offsetHeight * current.current.offset;
-    const frame = requestAnimationFrame(() => {
-      positioning.current = false;
-    });
-    return () => {
-      cancelAnimationFrame(frame);
-      positioning.current = false;
-    };
-  }, [pdf, mode, width, size.width]);
-  const remember = (next, offset) => {
+    if (mode === "cover") {
+      pendingAnchor.current = null;
+      pendingScroll.current = null;
+      restoreTarget.current = null;
+      restored.current = true;
+      return;
+    }
+    if (pendingScroll.current !== null && element) {
+      const top = pendingScroll.current;
+      pendingScroll.current = null;
+      pendingAnchor.current = null;
+      restoreTarget.current = null;
+      element.scrollTop = top;
+      const at = readCurrent();
+      if (at) {
+        current.current = at;
+        setPage(at.page);
+      }
+      restored.current = true;
+      return;
+    }
+    const anchor = pendingAnchor.current ?? restoreTarget.current;
+    pendingAnchor.current = null;
+    restoreTarget.current = null;
+    if (anchor) applyAnchor(anchor);
+    restored.current = true;
+  }, [pdf, mode, width, size.width, ratio, applyAnchor, readCurrent]);
+  const remember = (next, offset, scrollTop, scrollHeight) => {
     current.current = { page: next, offset };
     setPage(next);
-    pending.current = rememberProgress(bookId, { page: next, offset, percent: next / pdf.numPages });
+    pending.current = rememberProgress(bookId, {
+      page: next,
+      offset,
+      ...typeof scrollTop === "number" && Number.isFinite(scrollTop) ? { scrollTop: Math.max(0, scrollTop) } : {},
+      ...typeof scrollHeight === "number" && Number.isFinite(scrollHeight) ? { scrollHeight: Math.max(0, scrollHeight) } : {},
+      percent: percentOf(next, offset, pdf?.numPages || 1)
+    });
     clearTimeout(timer.current);
     timer.current = setTimeout(flush, 500);
   };
   const onScroll = () => {
-    if (positioning.current || mode === "cover" || !container.current) return;
+    if (!restored.current || mode === "cover" || !container.current) return;
     cancelAnimationFrame(observerFrame.current);
     observerFrame.current = requestAnimationFrame(() => {
-      if (positioning.current) return;
-      const element = container.current;
-      if (!element) return;
-      const top = element.getBoundingClientRect().top + 8;
-      const elements = element.querySelectorAll("[data-page]");
-      let low = 0;
-      let high = elements.length - 1;
-      while (low < high) {
-        const middle = low + high >> 1;
-        if (elements[middle].getBoundingClientRect().bottom >= top) high = middle;
-        else low = middle + 1;
-      }
-      const item = elements[low];
-      if (!item) return;
-      const box = item.getBoundingClientRect();
-      remember(Number(item.dataset.page), Math.max(0, Math.min(1, (top - box.top) / box.height)));
+      if (modeRef.current === "cover" || !container.current) return;
+      const at = readCurrent();
+      if (at) remember(at.page, at.offset, container.current.scrollTop, container.current.scrollHeight);
     });
   };
-  React3.useEffect(() => () => cancelAnimationFrame(observerFrame.current), []);
+  React5.useEffect(() => () => {
+    cancelAnimationFrame(observerFrame.current);
+  }, []);
   useReadingTimer(bookId, Boolean(pdf) && !error);
   const turn = (delta) => {
     if (!pdf) return;
-    const next = Math.min(pdf.numPages, Math.max(1, current.current.page + delta));
-    if (next === current.current.page) return;
-    remember(next, 0);
-    const element = container.current;
-    const target = element?.querySelector(`[data-page="${next}"]`);
-    if (mode !== "cover" && element && target) {
-      element.scrollTop += target.getBoundingClientRect().top - element.getBoundingClientRect().top;
+    const at = readCurrent() || current.current;
+    const next = Math.min(pdf.numPages, Math.max(1, at.page + delta));
+    if (next === at.page) return;
+    pendingAnchor.current = null;
+    pendingScroll.current = null;
+    restoreTarget.current = null;
+    if (mode !== "cover") {
+      applyAnchor({ page: next, offset: 0 });
+      remember(next, 0, container.current?.scrollTop, container.current?.scrollHeight);
+    } else {
+      remember(next, 0);
     }
   };
   const changeMode = (next) => {
+    if (next === mode) return;
+    if (mode !== "cover") captureAnchor();
+    if (next === "cover") {
+      pendingAnchor.current = null;
+      pendingScroll.current = null;
+      restoreTarget.current = null;
+    } else {
+      pendingAnchor.current = { ...current.current };
+    }
     setMode(next);
     localStorage.setItem("dsh-book:pdf-mode", next);
   };
-  const zoom = React3.useCallback((delta) => setScale((old) => {
-    const next = Math.max(0.4, Math.min(3, old + delta));
+  const zoom = React5.useCallback((delta) => {
+    const next = Math.max(0.4, Math.min(3, Math.round((scaleRef.current + delta) * 100) / 100));
+    if (next === scaleRef.current) return;
+    if (modeRef.current !== "cover") {
+      const at = captureAnchor();
+      if (at) pendingAnchor.current = at;
+    }
+    scaleRef.current = next;
     localStorage.setItem("dsh-book:pdf-scale", String(next));
-    return next;
-  }), []);
+    setScale(next);
+  }, [captureAnchor]);
+  const onZoom = (delta) => {
+    zoom(delta);
+  };
   const toggleImmersive = () => {
     setImmersive(!immersive);
     onImmersiveChange?.(!immersive);
   };
-  React3.useEffect(() => {
+  React5.useEffect(() => {
     const element = container.current;
     if (!element || !pdf) return;
     let previousDistance = 0;
@@ -60195,7 +62232,7 @@ function PdfReader({ bookId, title, url, onImmersiveChange }) {
     const wheel = (event) => {
       if (!event.ctrlKey && !event.metaKey) return;
       event.preventDefault();
-      zoom(event.deltaY < 0 ? 0.08 : -0.08);
+      onZoom(event.deltaY < 0 ? 0.08 : -0.08);
     };
     const start = (event) => {
       previousDistance = event.touches.length === 2 ? distance(event) : 0;
@@ -60206,7 +62243,7 @@ function PdfReader({ bookId, title, url, onImmersiveChange }) {
       const delta = next / previousDistance - 1;
       if (Math.abs(delta) > 0.035) {
         previousDistance = next;
-        zoom(delta);
+        onZoom(delta);
       }
     };
     element.addEventListener("wheel", wheel, { passive: false });
@@ -60217,11 +62254,11 @@ function PdfReader({ bookId, title, url, onImmersiveChange }) {
       element.removeEventListener("touchstart", start);
       element.removeEventListener("touchmove", move);
     };
-  }, [pdf, zoom]);
-  if (error) return /* @__PURE__ */ React3.createElement("div", { className: "dshb-pdf-error", role: "alert" }, "PDF \u52A0\u8F7D\u5931\u8D25\uFF1A", error, " ", /* @__PURE__ */ React3.createElement("button", { onClick: retry }, "\u91CD\u8BD5"));
-  if (!pdf) return /* @__PURE__ */ React3.createElement("div", { className: "dshb-reader-loading", role: "status" }, t("pdf.loading", "PDF \u52A0\u8F7D\u4E2D\u2026"));
-  const pageView = (number) => /* @__PURE__ */ React3.createElement(PdfPage, { key: number, pdf, page: number, width, estimate: ratio, root: container });
-  return /* @__PURE__ */ React3.createElement("section", { className: "dshb-pdf-reader" + (immersive ? " immersive" : ""), tabIndex: 0, "aria-label": title, onKeyDown: (event) => {
+  }, [pdf, zoom, mode]);
+  if (error) return /* @__PURE__ */ React5.createElement("div", { className: "dshb-pdf-error", role: "alert" }, t("pdf.loadFailed", "PDF \u52A0\u8F7D\u5931\u8D25\uFF1A"), error, " ", /* @__PURE__ */ React5.createElement("button", { onClick: retry }, t("pdf.retry", "\u91CD\u8BD5")));
+  if (!pdf) return /* @__PURE__ */ React5.createElement("div", { className: "dshb-reader-loading", role: "status" }, t("pdf.loading", "PDF \u52A0\u8F7D\u4E2D\u2026"));
+  const pageView = (number) => /* @__PURE__ */ React5.createElement(PdfPage, { key: number, pdf, page: number, width, estimate: ratio, root: container, bookId, drawing, penColor, clearSignal });
+  return /* @__PURE__ */ React5.createElement("section", { className: "dshb-pdf-reader" + (immersive ? " immersive" : ""), tabIndex: 0, "aria-label": title, onKeyDown: (event) => {
     if (event.key === "Escape" && immersive) {
       event.stopPropagation();
       toggleImmersive();
@@ -60230,7 +62267,7 @@ function PdfReader({ bookId, title, url, onImmersiveChange }) {
       event.preventDefault();
       turn(event.key === "ArrowLeft" ? -1 : 1);
     }
-  } }, !immersive && /* @__PURE__ */ React3.createElement("div", { className: "dshb-reader-toolbar" }, /* @__PURE__ */ React3.createElement("span", { className: "dshb-reader-title", title }, title), /* @__PURE__ */ React3.createElement("span", { className: "dshb-reader-progress" }, page, " / ", pdf.numPages), /* @__PURE__ */ React3.createElement("div", { className: "dshb-reader-actions" }, /* @__PURE__ */ React3.createElement("select", { "aria-label": "PDF \u9605\u8BFB\u6A21\u5F0F", value: mode, onChange: (event) => changeMode(event.target.value) }, /* @__PURE__ */ React3.createElement("option", { value: "scroll" }, "\u8FDE\u7EED\u6EDA\u52A8"), /* @__PURE__ */ React3.createElement("option", { value: "cover" }, "\u6574\u9875"), /* @__PURE__ */ React3.createElement("option", { value: "stretch" }, "\u9002\u5E94\u5BBD\u5EA6")), /* @__PURE__ */ React3.createElement("button", { onClick: () => zoom(-0.15), "aria-label": "\u7F29\u5C0F" }, /* @__PURE__ */ React3.createElement(ZoomOut, { size: 15 })), /* @__PURE__ */ React3.createElement("span", { className: "dshb-pdf-scale" }, Math.round(scale * 100), "%"), /* @__PURE__ */ React3.createElement("button", { onClick: () => zoom(0.15), "aria-label": "\u653E\u5927" }, /* @__PURE__ */ React3.createElement(ZoomIn, { size: 15 })), /* @__PURE__ */ React3.createElement("button", { onClick: toggleImmersive, "aria-label": "\u6C89\u6D78\u9605\u8BFB" }, /* @__PURE__ */ React3.createElement(Focus, { size: 15 })))), /* @__PURE__ */ React3.createElement("div", { className: "dshb-pdf-body", ref: container, onScroll }, immersive && /* @__PURE__ */ React3.createElement("button", { className: "dshb-immersive-exit", onClick: toggleImmersive, "aria-label": "\u9000\u51FA\u6C89\u6D78" }, /* @__PURE__ */ React3.createElement(Eye, { size: 16 })), mode === "cover" ? /* @__PURE__ */ React3.createElement("div", { className: "dshb-pdf-cover-page" }, pageView(page), /* @__PURE__ */ React3.createElement("button", { className: "dshb-pdf-nav prev", "aria-label": "\u4E0A\u4E00\u9875", onClick: () => turn(-1), disabled: page <= 1 }, /* @__PURE__ */ React3.createElement(ChevronLeft, { size: 18 })), /* @__PURE__ */ React3.createElement("button", { className: "dshb-pdf-nav next", "aria-label": "\u4E0B\u4E00\u9875", onClick: () => turn(1), disabled: page >= pdf.numPages }, /* @__PURE__ */ React3.createElement(ChevronRight, { size: 18 }))) : Array.from({ length: pdf.numPages }, (_, index) => pageView(index + 1))));
+  } }, !immersive && /* @__PURE__ */ React5.createElement("div", { className: "dshb-reader-toolbar" }, /* @__PURE__ */ React5.createElement("span", { className: "dshb-reader-title", title }, title), /* @__PURE__ */ React5.createElement("span", { className: "dshb-reader-progress" }, page, " / ", pdf.numPages), /* @__PURE__ */ React5.createElement("div", { className: "dshb-reader-actions" }, /* @__PURE__ */ React5.createElement("select", { "aria-label": t("pdf.mode", "PDF \u9605\u8BFB\u6A21\u5F0F"), value: mode, onChange: (event) => changeMode(event.target.value) }, /* @__PURE__ */ React5.createElement("option", { value: "scroll" }, t("pdf.scrollMode", "\u8FDE\u7EED\u6EDA\u52A8")), /* @__PURE__ */ React5.createElement("option", { value: "cover" }, t("pdf.cover", "\u6574\u9875")), /* @__PURE__ */ React5.createElement("option", { value: "stretch" }, t("pdf.stretch", "\u9002\u5E94\u5BBD\u5EA6"))), /* @__PURE__ */ React5.createElement("button", { onClick: () => onZoom(-0.15), "aria-label": t("pdf.zoomOut", "\u7F29\u5C0F") }, /* @__PURE__ */ React5.createElement(ZoomOut, { size: 15 })), /* @__PURE__ */ React5.createElement("span", { className: "dshb-pdf-scale" }, Math.round(scale * 100), "%"), /* @__PURE__ */ React5.createElement("button", { onClick: () => onZoom(0.15), "aria-label": t("pdf.zoomIn", "\u653E\u5927") }, /* @__PURE__ */ React5.createElement(ZoomIn, { size: 15 })), /* @__PURE__ */ React5.createElement("button", { onClick: toggleImmersive, "aria-label": t("pdf.immersive", "\u6C89\u6D78\u9605\u8BFB") }, /* @__PURE__ */ React5.createElement(Focus, { size: 15 })), /* @__PURE__ */ React5.createElement("button", { className: drawing ? "active" : "", onClick: () => setDrawing((v) => !v), "aria-label": t("pdf.pen", "\u753B\u7B14") }, /* @__PURE__ */ React5.createElement(Pen, { size: 15 })), drawing && /* @__PURE__ */ React5.createElement(React5.Fragment, null, /* @__PURE__ */ React5.createElement("input", { type: "color", value: penColor, onChange: (e) => setPenColor(e.target.value), "aria-label": t("pdf.penColor", "\u753B\u7B14\u989C\u8272"), className: "dshb-pen-color" }), /* @__PURE__ */ React5.createElement("button", { onClick: () => setClearSignal((s) => s + 1), "aria-label": t("pdf.penClear", "\u6E05\u9664\u672C\u9875\u7B14\u753B") }, /* @__PURE__ */ React5.createElement(Eraser, { size: 15 }))))), /* @__PURE__ */ React5.createElement("div", { className: "dshb-pdf-body", ref: container, onScroll }, immersive && /* @__PURE__ */ React5.createElement("button", { className: "dshb-immersive-exit", onClick: toggleImmersive, "aria-label": t("reader.immersiveExit", "\u9000\u51FA\u6C89\u6D78"), title: t("reader.immersiveExit", "\u9000\u51FA\u6C89\u6D78") }, /* @__PURE__ */ React5.createElement(Eye, { size: 16 })), mode === "cover" ? /* @__PURE__ */ React5.createElement("div", { className: "dshb-pdf-cover-page" }, pageView(page), /* @__PURE__ */ React5.createElement("button", { className: "dshb-pdf-nav prev", "aria-label": t("reader.prev", "\u4E0A\u4E00\u9875"), title: t("reader.prev", "\u4E0A\u4E00\u9875"), onClick: () => turn(-1), disabled: page <= 1 }, /* @__PURE__ */ React5.createElement(ChevronLeft, { size: 18 })), /* @__PURE__ */ React5.createElement("button", { className: "dshb-pdf-nav next", "aria-label": t("reader.next", "\u4E0B\u4E00\u9875"), title: t("reader.next", "\u4E0B\u4E00\u9875"), onClick: () => turn(1), disabled: page >= pdf.numPages }, /* @__PURE__ */ React5.createElement(ChevronRight, { size: 18 }))) : Array.from({ length: pdf.numPages }, (_, index) => pageView(index + 1))));
 }
 async function saveCover(fetch2, pdf, bookId, signal) {
   try {
@@ -60250,11 +62287,28 @@ async function saveCover(fetch2, pdf, bookId, signal) {
 }
 
 // src/client/app.tsx
+function highlightText(text, keyword) {
+  const k = keyword.trim();
+  if (!k) return text;
+  const lower = text.toLowerCase();
+  const needle = k.toLowerCase();
+  const parts = [];
+  let from = 0;
+  let index = lower.indexOf(needle);
+  while (index !== -1) {
+    if (index > from) parts.push(text.slice(from, index));
+    parts.push(/* @__PURE__ */ React6.createElement("mark", { key: index, className: "dshb-mark" }, text.slice(index, index + k.length)));
+    from = index + k.length;
+    index = lower.indexOf(needle, from);
+  }
+  if (from < text.length) parts.push(text.slice(from));
+  return parts;
+}
 var fmtDuration = (sec) => {
   if (!sec) return "";
-  if (sec < 60) return sec + " \u79D2";
-  if (sec < 3600) return Math.round(sec / 60) + " \u5206\u949F";
-  return (sec / 3600).toFixed(1) + " \u5C0F\u65F6";
+  if (sec < 60) return tf("app.dur.sec", "{n} \u79D2", { n: sec });
+  if (sec < 3600) return tf("app.dur.min", "{n} \u5206\u949F", { n: Math.round(sec / 60) });
+  return tf("app.dur.hour", "{n} \u5C0F\u65F6", { n: (sec / 3600).toFixed(1) });
 };
 var COVER_COLORS = [
   ["#5b7db1", "#3d5a8a"],
@@ -60283,20 +62337,23 @@ function coverFor(book) {
 }
 function App({ sessions }) {
   const fetch2 = useReaderFetch();
-  const fileInput = React4.useRef(null);
-  const [importing, setImporting] = React4.useState(null);
-  const [notice, setNotice] = React4.useState("");
-  const [books, setBooks] = React4.useState([]);
-  const [keyword, setKeyword] = React4.useState("");
-  const [status, setStatus] = React4.useState("all");
-  const [selected, setSelected] = React4.useState(null);
-  const [connError, setConnError] = React4.useState("");
-  const [sourcesOpen, setSourcesOpen] = React4.useState(false);
-  const [statsOpen, setStatsOpen] = React4.useState(false);
-  const [dragId, setDragId] = React4.useState(null);
-  const [immersive, setImmersive] = React4.useState(false);
-  const [shelfOpen, setShelfOpen] = React4.useState(() => localStorage.getItem("dsh-book:shelf") !== "closed");
-  const load = React4.useCallback(async () => {
+  const fileInput = React6.useRef(null);
+  const [importing, setImporting] = React6.useState(null);
+  const [notice, setNotice] = React6.useState("");
+  const [books, setBooks] = React6.useState([]);
+  const [keyword, setKeyword] = React6.useState("");
+  const [status, setStatus] = React6.useState("all");
+  const [selected, setSelected] = React6.useState(null);
+  const [connError, setConnError] = React6.useState("");
+  const [sourcesOpen, setSourcesOpen] = React6.useState(false);
+  const [statsOpen, setStatsOpen] = React6.useState(false);
+  const [browseOpen, setBrowseOpen] = React6.useState(false);
+  const [browseQuery, setBrowseQuery] = React6.useState("");
+  const searchRef = React6.useRef(null);
+  const [dragId, setDragId] = React6.useState(null);
+  const [immersive, setImmersive] = React6.useState(false);
+  const [shelfOpen, setShelfOpen] = React6.useState(() => localStorage.getItem("dsh-book:shelf") !== "closed");
+  const load = React6.useCallback(async () => {
     try {
       const data = await responseJson(await fetch2("/api/books"));
       const books2 = data.books.map((book) => {
@@ -60313,26 +62370,49 @@ function App({ sessions }) {
       setConnError("");
       return books2;
     } catch (error) {
-      setConnError(error.message || "\u4E66\u623F\u670D\u52A1\u6682\u65F6\u4E0D\u53EF\u7528");
+      setConnError(error.message || t("conn.error", "\u4E66\u623F\u670D\u52A1\u6682\u65F6\u4E0D\u53EF\u7528\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002"));
       return [];
     }
   }, [fetch2]);
-  React4.useEffect(() => {
-    void load();
+  React6.useEffect(() => {
+    void load().then((books2) => {
+      const currentId = localStorage.getItem("dsh-book:current");
+      if (currentId && !selected) {
+        const b = books2.find((x) => x.id === currentId);
+        if (b) open(b);
+      }
+    });
     const timer = setInterval(() => void load(), 3e4);
     return () => clearInterval(timer);
   }, [load]);
+  React6.useEffect(() => {
+    const onKeyDown = (event) => {
+      const target = event.target;
+      const typing = !!target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable);
+      if (event.key === "/" && !typing) {
+        event.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
+  const trimmedKeyword = keyword.trim();
+  const openBrowse = (query = "") => {
+    setBrowseQuery(query);
+    setBrowseOpen(true);
+  };
   const resume = books.filter((book) => book.status === "downloaded" && book.lastReadAt).sort((a, b) => b.lastReadAt.localeCompare(a.lastReadAt))[0];
   const filtered = books.filter((b) => {
     if (status !== "all" && b.status !== status) return false;
-    if (!keyword) return true;
-    const k = keyword.toLowerCase();
-    return (b.title + " " + (b.titleZh || "") + " " + (b.author || "")).toLowerCase().includes(k);
+    if (!trimmedKeyword) return true;
+    const k = trimmedKeyword.toLowerCase();
+    return (b.title + " " + (b.titleZh || "") + " " + (b.author || "") + " " + (b.format || "")).toLowerCase().includes(k);
   });
   const recent = [...filtered].filter((b) => b.lastReadAt && b.status === "downloaded").sort((a, b) => a.lastReadAt < b.lastReadAt ? 1 : -1).slice(0, 5);
   const inRecent = (id) => recent.some((r) => r.id === id);
   const groups = [
-    { key: "recent", label: t("shelf.group.recent", "\u6700\u8FD1\u9605\u8BFB"), books: recent, showProgress: true },
+    { key: "recent", label: t("shelf.group.recent", "\u6700\u8FD1\u9605\u8BFB"), books: recent },
     { key: "favorite", label: t("shelf.group.favorite", "\u6536\u85CF"), books: filtered.filter((b) => b.favorite && !inRecent(b.id)) },
     { key: "added", label: t("shelf.group.added", "\u5F85\u4E0B\u8F7D"), books: filtered.filter((b) => !b.favorite && b.status === "added") },
     { key: "others", label: t("shelf.group.others", "\u5176\u4ED6\u4E66\u7C4D"), books: filtered.filter((b) => !b.favorite && b.status === "downloaded" && !inRecent(b.id)).sort((a, b) => {
@@ -60366,6 +62446,124 @@ function App({ sessions }) {
     setImmersive(false);
     setSelected({ ...book, readerUrl: `/file/${encodeURIComponent(book.id)}` });
   };
+  React6.useEffect(() => {
+    if (selected) localStorage.setItem("dsh-book:current", selected.id);
+  }, [selected]);
+  const [summarizingId, setSummarizingId] = React6.useState(null);
+  const [menuId, setMenuId] = React6.useState(null);
+  const [downloadingId, setDownloadingId] = React6.useState(null);
+  const [removingId, setRemovingId] = React6.useState(null);
+  const [summaryDraft, setSummaryDraft] = React6.useState(null);
+  const [summaryTarget, setSummaryTarget] = React6.useState("");
+  const [sendingSummary, setSendingSummary] = React6.useState(false);
+  const summarizeBook = async (event, book) => {
+    event.stopPropagation();
+    if (summarizingId) return;
+    setMenuId(null);
+    setSummarizingId(book.id);
+    try {
+      const data = await responseJson(await fetch2(bookRoute(book.id, "sample")));
+      if (!data.sample.trim()) {
+        setNotice(t("shelf.summaryExtractFail", "\u8FD9\u672C\u4E66\u6682\u65F6\u65E0\u6CD5\u63D0\u53D6\u5168\u6587\uFF0C\u8BF7\u5728\u9605\u8BFB\u5668\u91CC\u9009\u4E2D\u6587\u5B57\u95EE AI\u3002"));
+        return;
+      }
+      const prompt = tf("shelf.summaryPrompt", "\u8BF7\u5E2E\u6211\u603B\u7ED3\u8FD9\u672C\u4E66\uFF1A\u300A{title}\u300B\n\n{sample}", {
+        title: data.title,
+        author: data.author ? ` (${data.author})` : "",
+        chars: data.totalChars ? ` (${data.totalChars} ${t("shelf.chars", "\u5B57")})` : "",
+        sample: data.sample
+      });
+      setSummaryTarget("");
+      setSummaryDraft({ book, prompt, excerpt: data.sample });
+    } catch (error) {
+      setNotice(t("shelf.summaryFail", "\u603B\u7ED3\u5931\u8D25\uFF1A") + String(error.message || error));
+    } finally {
+      setSummarizingId(null);
+    }
+  };
+  const sendSummary = async () => {
+    if (!summaryDraft || !summaryTarget || sendingSummary) return;
+    setSendingSummary(true);
+    const ok = await sendToSession(sessions, summaryDraft.prompt, summaryTarget);
+    setSendingSummary(false);
+    if (!ok) {
+      setNotice(t("shelf.sendFail", "\u53D1\u9001\u5931\u8D25\uFF0C\u8BF7\u786E\u8BA4\u6240\u9009\u4F1A\u8BDD\u4ECD\u7136\u53EF\u7528\u3002"));
+      return;
+    }
+    setNotice(tf("shelf.sent", "\u300A{title}\u300B\u7684\u603B\u7ED3\u5DF2\u53D1\u9001\u5230\u4F1A\u8BDD", { title: summaryDraft.book.titleZh || summaryDraft.book.title }));
+    setSummaryDraft(null);
+    setSummaryTarget("");
+  };
+  const removeFromShelf = async (event, book) => {
+    event.stopPropagation();
+    if (removingId) return;
+    const name = book.titleZh || book.title;
+    if (!window.confirm(tf("shelf.confirmRemove", "\u786E\u5B9A\u628A\u300A{title}\u300B\u79FB\u51FA\u4E66\u623F\u5417\uFF1F\n\u672C\u5730\u6587\u4EF6\u4E5F\u4F1A\u4E00\u5E76\u5220\u9664\uFF0C\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002", { title: name }))) return;
+    setMenuId(null);
+    setRemovingId(book.id);
+    try {
+      const data = await responseJson(
+        await fetch2(bookRoute(book.id, "remove"), postJson({}))
+      );
+      if (!data.ok) throw new Error(data.error || "\u79FB\u9664\u5931\u8D25");
+      if (selected?.id === book.id) {
+        setSelected(null);
+        localStorage.removeItem("dsh-book:current");
+      }
+      if (summaryDraft?.book.id === book.id) setSummaryDraft(null);
+      setNotice(tf("shelf.removed", "\u300A{title}\u300B\u5DF2\u79FB\u51FA\u4E66\u623F", { title: name }));
+      await load();
+    } catch (error) {
+      setNotice(t("shelf.removeFail", "\u79FB\u9664\u5931\u8D25\uFF1A") + String(error.message || error));
+    } finally {
+      setRemovingId(null);
+    }
+  };
+  React6.useEffect(() => {
+    if (!menuId) return;
+    const onPointerDown = (event) => {
+      const target = event.target;
+      if (target?.closest(".dshb-more, .dshb-item-menu")) return;
+      setMenuId(null);
+    };
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setMenuId(null);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuId]);
+  React6.useEffect(() => {
+    if (!summaryDraft) return;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape" && !sendingSummary) setSummaryDraft(null);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [summaryDraft, sendingSummary]);
+  const downloadBook = async (event, book) => {
+    event.stopPropagation();
+    if (downloadingId) return;
+    setDownloadingId(book.id);
+    setMenuId(null);
+    try {
+      const data = await responseJson(
+        await fetch2(bookRoute(book.id, "download"), postJson({}))
+      );
+      if (data.needLogin) setNotice(data.message || t("shelf.downloadNeedLogin", "\u4E0B\u8F7D\u9700\u8981\u955C\u50CF\u7AD9\u767B\u5F55\u6001\uFF1A\u8BF7\u5728\u63D2\u4EF6\u914D\u7F6E\u586B\u5199 zlibCookie"));
+      else if (data.ok) {
+        setNotice(tf("shelf.downloaded", "\u300A{title}\u300B\u4E0B\u8F7D\u5B8C\u6210", { title: book.title }));
+        void load();
+      } else setNotice(data.error || t("shelf.downloadFail", "\u4E0B\u8F7D\u5931\u8D25"));
+    } catch (error) {
+      setNotice(t("shelf.downloadFailPrefix", "\u4E0B\u8F7D\u5931\u8D25\uFF1A") + String(error.message || error));
+    } finally {
+      setDownloadingId(null);
+    }
+  };
   const toggleFavorite = async (event, book) => {
     event.stopPropagation();
     try {
@@ -60380,7 +62578,7 @@ function App({ sessions }) {
   const importFile = async (file) => {
     if (importing !== null) return;
     if (!file.size || file.size > MAX_IMPORT_BYTES) {
-      setNotice("\u8BF7\u9009\u62E9 100 MB \u4EE5\u5185\u7684\u975E\u7A7A\u6587\u4EF6\u3002");
+      setNotice(t("app.importSize", "\u8BF7\u9009\u62E9 100 MB \u4EE5\u5185\u7684\u975E\u7A7A\u6587\u4EF6\u3002"));
       return;
     }
     setNotice("");
@@ -60390,7 +62588,9 @@ function App({ sessions }) {
     );
     let id = "";
     try {
-      id = (await transfer({ action: "start", name: file.name, size: file.size })).id;
+      const started = await transfer({ action: "start", name: file.name, size: file.size });
+      if (!started.id) throw new Error(t("app.importStartFail", "\u5BFC\u5165\u4EFB\u52A1\u672A\u80FD\u521B\u5EFA\uFF0C\u8BF7\u91CD\u8BD5\u3002"));
+      id = started.id;
       for (let offset = 0; offset < file.size; offset += READER_CHUNK_SIZE) {
         const bytes = new Uint8Array(await file.slice(offset, offset + READER_CHUNK_SIZE).arrayBuffer());
         const pieces = [];
@@ -60401,15 +62601,16 @@ function App({ sessions }) {
         setImporting(Math.min(100, Math.round(100 * (offset + bytes.length) / file.size)));
       }
       const imported = await transfer({ action: "finish", id });
+      if (!imported.id) throw new Error(t("app.importNoId", "\u5BFC\u5165\u5B8C\u6210\u4F46\u672A\u8FD4\u56DE\u4E66\u7C4D\u7F16\u53F7\u3002"));
       id = "";
       const updated = await load();
       const book = updated.find((item) => item.id === imported.id);
       if (book) open(book);
-      if (!imported.attached) setNotice("\u5DF2\u6253\u5F00\u4E66\u5E93\u4E2D\u5DF2\u6709\u7684\u540C\u540D\u4E66\u7C4D\u3002");
+      if (!imported.attached) setNotice(t("app.importExisting", "\u5DF2\u6253\u5F00\u4E66\u5E93\u4E2D\u5DF2\u6709\u7684\u540C\u540D\u4E66\u7C4D\u3002"));
     } catch (error) {
       if (id) void transfer({ action: "cancel", id }).catch(() => {
       });
-      setNotice(error.message || "\u5BFC\u5165\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002");
+      setNotice(error.message || t("app.importFail", "\u5BFC\u5165\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002"));
     } finally {
       setImporting(null);
     }
@@ -60420,38 +62621,53 @@ function App({ sessions }) {
   };
   const renderReader = () => {
     if (!selected) {
-      return /* @__PURE__ */ React4.createElement("div", { className: "dshb-empty" }, /* @__PURE__ */ React4.createElement(PanelEntry, { size: 68 }), resume ? /* @__PURE__ */ React4.createElement(React4.Fragment, null, /* @__PURE__ */ React4.createElement("h2", null, "\u7EE7\u7EED\u8BFB\u300A", resume.titleZh || resume.title, "\u300B"), /* @__PURE__ */ React4.createElement("p", null, resume.lastPage ? `\u7B2C ${resume.lastPage} ${["txt", "md", "markdown"].includes(resume.format) ? "\u6BB5" : "\u9875"}` : resume.lastChapter ? decodeChapter(resume.lastChapter) : "\u4E0A\u6B21\u9605\u8BFB\u4F4D\u7F6E", resume.percent ? ` \xB7 ${Math.round(resume.percent * 100)}%` : ""), /* @__PURE__ */ React4.createElement("button", { className: "dshb-primary", onClick: () => open(resume) }, "\u7EE7\u7EED\u9605\u8BFB")) : /* @__PURE__ */ React4.createElement(React4.Fragment, null, /* @__PURE__ */ React4.createElement("h2", null, "\u4E66\u623F"), /* @__PURE__ */ React4.createElement("p", null, "\u5BFC\u5165\u4E00\u672C\u4E66\uFF0C\u6216\u4ECE\u5DE6\u4FA7\u9009\u62E9\u5DF2\u5165\u5E93\u7684\u4E66\u3002"), /* @__PURE__ */ React4.createElement("button", { className: "dshb-primary", onClick: () => fileInput.current?.click(), disabled: importing !== null }, "\u5BFC\u5165\u4E66\u7C4D")));
+      return /* @__PURE__ */ React6.createElement("div", { className: "dshb-empty" }, /* @__PURE__ */ React6.createElement(PanelEntry, { size: 68 }), resume ? /* @__PURE__ */ React6.createElement(React6.Fragment, null, /* @__PURE__ */ React6.createElement("h2", null, tf("app.continueTitle", "\u7EE7\u7EED\u8BFB\u300A{title}\u300B", { title: resume.titleZh || resume.title })), /* @__PURE__ */ React6.createElement("p", null, resume.lastPage ? tf("app.position", "\u7B2C {n} {unit}", {
+        n: resume.lastPage,
+        unit: t(["txt", "md", "markdown"].includes(resume.format) ? "app.unitParagraph" : "app.unitPage", "\u9875")
+      }) : resume.lastChapter ? decodeChapter(resume.lastChapter) : t("app.lastPosition", "\u4E0A\u6B21\u9605\u8BFB\u4F4D\u7F6E"), resume.percent ? ` \xB7 ${Math.round(resume.percent * 100)}%` : ""), /* @__PURE__ */ React6.createElement("button", { className: "dshb-primary", onClick: () => open(resume) }, t("app.continue", "\u7EE7\u7EED\u9605\u8BFB"))) : /* @__PURE__ */ React6.createElement(React6.Fragment, null, /* @__PURE__ */ React6.createElement("h2", null, t("app.title", "\u4E66\u623F")), /* @__PURE__ */ React6.createElement("p", null, t("app.emptyHint", "\u5BFC\u5165\u4E00\u672C\u4E66\uFF0C\u6216\u4ECE\u5DE6\u4FA7\u9009\u62E9\u5DF2\u5165\u5E93\u7684\u4E66\u3002")), /* @__PURE__ */ React6.createElement("button", { className: "dshb-primary", onClick: () => fileInput.current?.click(), disabled: importing !== null }, t("app.import", "\u5BFC\u5165\u4E66\u7C4D"))));
     }
     if (selected.status !== "downloaded") {
-      return /* @__PURE__ */ React4.createElement("div", { className: "dshb-empty" }, /* @__PURE__ */ React4.createElement(BookOpen, { size: 44, strokeWidth: 1.3 }), /* @__PURE__ */ React4.createElement("h2", null, "\u300A", selected.titleZh || selected.title, "\u300B"), /* @__PURE__ */ React4.createElement("p", null, "\u8FD9\u672C\u4E66\u5DF2\u767B\u8BB0\u3002\u5BFC\u5165\u540C\u540D\u6587\u4EF6\u5373\u53EF\u5F00\u59CB\u9605\u8BFB\u3002"), /* @__PURE__ */ React4.createElement("button", { className: "dshb-primary", onClick: () => fileInput.current?.click(), disabled: importing !== null }, "\u5BFC\u5165\u4E66\u7C4D"));
+      return /* @__PURE__ */ React6.createElement("div", { className: "dshb-empty" }, /* @__PURE__ */ React6.createElement(BookOpen, { size: 44, strokeWidth: 1.3 }), /* @__PURE__ */ React6.createElement("h2", null, "\u300A", selected.titleZh || selected.title, "\u300B"), /* @__PURE__ */ React6.createElement("p", null, t("app.registered", "\u8FD9\u672C\u4E66\u5DF2\u767B\u8BB0\u3002\u5BFC\u5165\u540C\u540D\u6587\u4EF6\u5373\u53EF\u5F00\u59CB\u9605\u8BFB\u3002")), /* @__PURE__ */ React6.createElement("button", { className: "dshb-primary", onClick: () => fileInput.current?.click(), disabled: importing !== null }, t("app.import", "\u5BFC\u5165\u4E66\u7C4D")));
     }
     const props = { bookId: selected.id, title: selected.title, url: selected.readerUrl, onImmersiveChange: setImmersive };
     const format = selected.format.toLowerCase();
-    if (format === "epub") return /* @__PURE__ */ React4.createElement(EpubReader, { key: selected.id, ...props, sessions });
-    if (format === "pdf") return /* @__PURE__ */ React4.createElement(PdfReader, { key: selected.id, ...props });
-    if (["txt", "md", "markdown"].includes(format)) return /* @__PURE__ */ React4.createElement(PlainText, { key: selected.id, ...props });
-    return /* @__PURE__ */ React4.createElement("div", { className: "dshb-reader-error", role: "alert" }, "\u8FD9\u4E2A\u6587\u4EF6\u683C\u5F0F\u6682\u4E0D\u652F\u6301\uFF0C\u8BF7\u5BFC\u5165 EPUB\u3001PDF\u3001TXT \u6216 Markdown\u3002");
+    if (format === "epub") return /* @__PURE__ */ React6.createElement(EpubReader, { key: selected.id, ...props, sessions });
+    if (format === "pdf") return /* @__PURE__ */ React6.createElement(PdfReader, { key: selected.id, ...props });
+    if (["txt", "md", "markdown"].includes(format)) return /* @__PURE__ */ React6.createElement(PlainText, { key: selected.id, ...props });
+    return /* @__PURE__ */ React6.createElement("div", { className: "dshb-reader-error", role: "alert" }, t("app.unsupported", "\u8FD9\u4E2A\u6587\u4EF6\u683C\u5F0F\u6682\u4E0D\u652F\u6301\uFF0C\u8BF7\u5BFC\u5165 EPUB\u3001PDF\u3001TXT \u6216 Markdown\u3002"));
   };
-  return /* @__PURE__ */ React4.createElement("div", { className: "dshb-app" + (immersive ? " is-immersive" : "") }, /* @__PURE__ */ React4.createElement("input", { ref: fileInput, type: "file", accept: ".epub,.pdf,.txt,.md,.markdown", hidden: true, onChange: (event) => {
+  return /* @__PURE__ */ React6.createElement("div", { className: "dshb-app" + (immersive ? " is-immersive" : "") }, /* @__PURE__ */ React6.createElement("input", { ref: fileInput, type: "file", accept: ".epub,.pdf,.txt,.md,.markdown", hidden: true, onChange: (event) => {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (file) void importFile(file);
-  } }), /* @__PURE__ */ React4.createElement("div", { className: "dshb-topbar" }, /* @__PURE__ */ React4.createElement("button", { className: "dshb-brand", onClick: () => {
+  } }), /* @__PURE__ */ React6.createElement("div", { className: "dshb-topbar" }, /* @__PURE__ */ React6.createElement("button", { className: "dshb-brand", onClick: () => {
     setSelected(null);
     setImmersive(false);
     void load();
-  }, "aria-label": "\u8FD4\u56DE\u4E66\u623F" }, /* @__PURE__ */ React4.createElement(PanelEntry, { size: 24 }), " ", t("app.title", "\u4E66\u623F")), /* @__PURE__ */ React4.createElement("button", { className: "dshb-icon-btn", onClick: () => fileInput.current?.click(), title: "\u5BFC\u5165\u4E66\u7C4D", "aria-label": "\u5BFC\u5165\u4E66\u7C4D", disabled: importing !== null }, /* @__PURE__ */ React4.createElement(BookPlus, { size: 16 })), /* @__PURE__ */ React4.createElement("div", { className: "dshb-search-wrap" }, /* @__PURE__ */ React4.createElement(Search, { size: 14, className: "dshb-search-icon" }), /* @__PURE__ */ React4.createElement(
+  }, "aria-label": t("app.back", "\u8FD4\u56DE\u4E66\u623F") }, /* @__PURE__ */ React6.createElement(PanelEntry, { size: 24 }), " ", t("app.title", "\u4E66\u623F")), /* @__PURE__ */ React6.createElement("div", { className: "dshb-search-wrap" + (trimmedKeyword ? " has-query" : "") }, /* @__PURE__ */ React6.createElement(Search, { size: 14, className: "dshb-search-icon" }), /* @__PURE__ */ React6.createElement(
     "input",
     {
+      ref: searchRef,
       className: "dshb-search",
-      "aria-label": "\u641C\u7D22\u4E66\u67B6",
-      placeholder: t("top.search", "Search title / author\u2026"),
+      "aria-label": t("app.search", "\u641C\u7D22\u4E66\u67B6"),
+      placeholder: t("top.search", "\u641C\u7D22\u4E66\u540D / \u4F5C\u8005\u2026"),
       value: keyword,
-      onChange: (e) => setKeyword(e.target.value)
+      onChange: (e) => setKeyword(e.target.value),
+      onKeyDown: (e) => {
+        if (e.key === "Escape") {
+          setKeyword("");
+          e.currentTarget.blur();
+        }
+        if (e.key === "Enter" && trimmedKeyword && filtered.length === 0) openBrowse(trimmedKeyword);
+      }
     }
-  )), /* @__PURE__ */ React4.createElement("select", { "aria-label": "\u7B5B\u9009\u4E66\u7C4D\u72B6\u6001", value: status, onChange: (e) => setStatus(e.target.value) }, /* @__PURE__ */ React4.createElement("option", { value: "all" }, t("top.filter.all", "\u5168\u90E8")), /* @__PURE__ */ React4.createElement("option", { value: "downloaded" }, t("top.filter.downloaded", "\u5DF2\u4E0B\u8F7D")), /* @__PURE__ */ React4.createElement("option", { value: "added" }, t("top.filter.added", "\u5DF2\u767B\u8BB0"))), /* @__PURE__ */ React4.createElement("button", { className: "dshb-icon-btn", onClick: () => void load(), title: t("top.refresh", "\u5237\u65B0") }, /* @__PURE__ */ React4.createElement(RefreshCw, { size: 15 })), /* @__PURE__ */ React4.createElement("button", { className: "dshb-icon-btn", onClick: () => setSourcesOpen(true), title: t("top.sources", "\u4E66\u6E90\u8BBE\u7F6E") }, /* @__PURE__ */ React4.createElement(Settings, { size: 15 })), /* @__PURE__ */ React4.createElement("button", { className: "dshb-icon-btn", onClick: () => setStatsOpen(true), title: t("top.stats", "\u9605\u8BFB\u7EDF\u8BA1") }, /* @__PURE__ */ React4.createElement(ChartColumn, { size: 15 }))), connError && /* @__PURE__ */ React4.createElement("div", { className: "dshb-conn-error", role: "alert" }, connError, " ", /* @__PURE__ */ React4.createElement("button", { onClick: () => void load() }, "\u91CD\u8BD5")), notice && /* @__PURE__ */ React4.createElement("div", { className: "dshb-conn-error", role: "status" }, notice, " ", /* @__PURE__ */ React4.createElement("button", { onClick: () => setNotice("") }, "\u5173\u95ED")), importing !== null && /* @__PURE__ */ React4.createElement("div", { className: "dshb-reader-feedback", role: "status" }, "\u6B63\u5728\u5BFC\u5165\u4E66\u7C4D ", /* @__PURE__ */ React4.createElement("progress", { max: 100, value: importing })), /* @__PURE__ */ React4.createElement("div", { className: "dshb-body" }, shelfOpen && !immersive ? /* @__PURE__ */ React4.createElement("div", { className: "dshb-shelf" }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-shelf-head" }, /* @__PURE__ */ React4.createElement("span", { className: "dshb-shelf-title" }, /* @__PURE__ */ React4.createElement(Library, { size: 14 }), " ", t("shelf.title", "\u4E66\u67B6"), totalSeconds > 0 && /* @__PURE__ */ React4.createElement("span", { className: "dshb-shelf-total" }, fmtDuration(totalSeconds))), /* @__PURE__ */ React4.createElement("div", { className: "dshb-shelf-actions" }, /* @__PURE__ */ React4.createElement("button", { className: "dshb-shelf-btn", onClick: () => setShelf(false), title: t("shelf.collapse", "\u6536\u8D77\u4E66\u67B6") }, /* @__PURE__ */ React4.createElement(PanelLeftClose, { size: 14 })))), groups.length === 0 ? /* @__PURE__ */ React4.createElement("div", { className: "dshb-list-empty" }, books.length === 0 ? t("list.empty", "\u4E66\u5E93\u4E3A\u7A7A") : t("list.nomatch", "\u6CA1\u6709\u5339\u914D\u7684\u4E66")) : groups.map((g) => /* @__PURE__ */ React4.createElement("div", { key: g.key, className: "dshb-group" }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-group-head" }, g.label, " ", /* @__PURE__ */ React4.createElement("span", { className: "dshb-group-count" }, g.books.length)), g.books.map((b) => {
-    const pct = g.showProgress && b.percent ? Math.round(b.percent * 100) : null;
-    return /* @__PURE__ */ React4.createElement(
+  ), trimmedKeyword && /* @__PURE__ */ React6.createElement(React6.Fragment, null, /* @__PURE__ */ React6.createElement("span", { className: "dshb-search-count", "aria-live": "polite" }, tf("app.searchCount", "{n}/{total}", { n: filtered.length, total: books.length })), /* @__PURE__ */ React6.createElement("button", { type: "button", className: "dshb-search-clear", onClick: () => {
+    setKeyword("");
+    searchRef.current?.focus();
+  }, title: t("app.clearSearch", "\u6E05\u7A7A\u641C\u7D22"), "aria-label": t("app.clearSearch", "\u6E05\u7A7A\u641C\u7D22") }, /* @__PURE__ */ React6.createElement(X, { size: 13 })))), /* @__PURE__ */ React6.createElement("select", { "aria-label": t("app.filter", "\u7B5B\u9009\u4E66\u7C4D\u72B6\u6001"), value: status, onChange: (e) => setStatus(e.target.value) }, /* @__PURE__ */ React6.createElement("option", { value: "all" }, t("top.filter.all", "\u5168\u90E8")), /* @__PURE__ */ React6.createElement("option", { value: "downloaded" }, t("top.filter.downloaded", "\u5DF2\u4E0B\u8F7D")), /* @__PURE__ */ React6.createElement("option", { value: "added" }, t("top.filter.added", "\u5DF2\u767B\u8BB0"))), /* @__PURE__ */ React6.createElement("div", { className: "dshb-topbar-actions", "aria-label": t("app.actions", "\u4E66\u623F\u64CD\u4F5C") }, /* @__PURE__ */ React6.createElement("button", { className: "dshb-icon-btn", onClick: () => fileInput.current?.click(), title: t("app.import", "\u5BFC\u5165\u4E66\u7C4D"), "aria-label": t("app.import", "\u5BFC\u5165\u4E66\u7C4D"), disabled: importing !== null }, /* @__PURE__ */ React6.createElement(BookPlus, { size: 16 })), /* @__PURE__ */ React6.createElement("button", { className: "dshb-icon-btn", onClick: () => void load(), title: t("top.refresh", "\u5237\u65B0") }, /* @__PURE__ */ React6.createElement(RefreshCw, { size: 15 })), /* @__PURE__ */ React6.createElement("button", { className: "dshb-icon-btn", onClick: () => openBrowse(), title: t("top.browse", "\u641C\u7D22\u4E66\u6E90") }, /* @__PURE__ */ React6.createElement(Globe, { size: 15 })), /* @__PURE__ */ React6.createElement("button", { className: "dshb-icon-btn", onClick: () => setSourcesOpen(true), title: t("top.sources", "\u4E66\u6E90\u8BBE\u7F6E") }, /* @__PURE__ */ React6.createElement(Settings, { size: 15 })), /* @__PURE__ */ React6.createElement("button", { className: "dshb-icon-btn", onClick: () => setStatsOpen(true), title: t("top.stats", "\u9605\u8BFB\u7EDF\u8BA1") }, /* @__PURE__ */ React6.createElement(ChartColumn, { size: 15 })))), connError && /* @__PURE__ */ React6.createElement("div", { className: "dshb-conn-error", role: "alert" }, connError, " ", /* @__PURE__ */ React6.createElement("button", { onClick: () => void load() }, t("app.retry", "\u91CD\u8BD5"))), notice && /* @__PURE__ */ React6.createElement("div", { className: "dshb-conn-error", role: "status" }, notice, " ", /* @__PURE__ */ React6.createElement("button", { onClick: () => setNotice("") }, t("app.close", "\u5173\u95ED"))), importing !== null && /* @__PURE__ */ React6.createElement("div", { className: "dshb-reader-feedback", role: "status" }, t("app.importing", "\u6B63\u5728\u5BFC\u5165\u4E66\u7C4D"), " ", /* @__PURE__ */ React6.createElement("progress", { max: 100, value: importing })), /* @__PURE__ */ React6.createElement("div", { className: "dshb-body" }, shelfOpen && !immersive ? /* @__PURE__ */ React6.createElement("div", { className: "dshb-shelf" }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-shelf-head" }, /* @__PURE__ */ React6.createElement("span", { className: "dshb-shelf-title" }, /* @__PURE__ */ React6.createElement(Library, { size: 14 }), " ", t("shelf.title", "\u4E66\u67B6"), totalSeconds > 0 && /* @__PURE__ */ React6.createElement("span", { className: "dshb-shelf-total" }, fmtDuration(totalSeconds))), /* @__PURE__ */ React6.createElement("div", { className: "dshb-shelf-actions" }, /* @__PURE__ */ React6.createElement("button", { className: "dshb-shelf-btn", onClick: () => setShelf(false), title: t("shelf.collapse", "\u6536\u8D77\u4E66\u67B6") }, /* @__PURE__ */ React6.createElement(PanelLeftClose, { size: 14 })))), groups.length === 0 ? /* @__PURE__ */ React6.createElement("div", { className: "dshb-list-empty" }, books.length === 0 ? /* @__PURE__ */ React6.createElement(React6.Fragment, null, /* @__PURE__ */ React6.createElement("span", null, t("list.empty", "\u4E66\u5E93\u4E3A\u7A7A")), /* @__PURE__ */ React6.createElement("button", { type: "button", className: "dshb-empty-action", onClick: () => openBrowse() }, t("top.browse", "\u641C\u7D22\u4E66\u6E90"))) : trimmedKeyword ? /* @__PURE__ */ React6.createElement(React6.Fragment, null, /* @__PURE__ */ React6.createElement("span", null, tf("list.nomatchQuery", "\u4E66\u67B6\u91CC\u6CA1\u6709\u300C{q}\u300D", { q: trimmedKeyword })), /* @__PURE__ */ React6.createElement("button", { type: "button", className: "dshb-empty-action", onClick: () => openBrowse(trimmedKeyword) }, /* @__PURE__ */ React6.createElement(Globe, { size: 13 }), " ", tf("app.searchOnline", "\u5728\u4E66\u6E90\u4E2D\u641C\u7D22\u300C{q}\u300D", { q: trimmedKeyword }))) : t("list.nomatch", "\u6CA1\u6709\u5339\u914D\u7684\u4E66")) : groups.map((g) => /* @__PURE__ */ React6.createElement("div", { key: g.key, className: "dshb-group" }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-group-head" }, g.label, " ", /* @__PURE__ */ React6.createElement("span", { className: "dshb-group-count" }, g.books.length)), g.books.map((b) => {
+    const pct = b.status === "downloaded" && b.percent > 0 ? Math.round(b.percent * 100) : null;
+    const canSummarize = ["epub", "txt", "md", "markdown"].includes(b.format.toLowerCase());
+    return /* @__PURE__ */ React6.createElement(
       "div",
       {
         key: b.id,
@@ -60470,24 +62686,67 @@ function App({ sessions }) {
         },
         onDragEnd: () => setDragId(null)
       },
-      /* @__PURE__ */ React4.createElement("button", { className: "dshb-item-main", onClick: () => open(b), "aria-current": selected?.id === b.id ? "true" : void 0 }, /* @__PURE__ */ React4.createElement(BookCover, { book: b }), /* @__PURE__ */ React4.createElement("div", { className: "dshb-item-info" }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-item-title" }, g.key === "others" && /* @__PURE__ */ React4.createElement(GripVertical, { size: 12, className: "dshb-grip" }), b.title, b.titleZh ? /* @__PURE__ */ React4.createElement("span", { className: "dshb-item-zh" }, b.titleZh) : null), /* @__PURE__ */ React4.createElement("div", { className: "dshb-item-meta" }, b.author || t("item.unknown", "\u672A\u77E5\u4F5C\u8005"), " \xB7 ", b.format ? b.format.toUpperCase() : "?", b.readingSeconds ? " \xB7 " + t("item.read", "\u5DF2\u8BFB") + " " + fmtDuration(b.readingSeconds) : ""))),
-      pct != null && /* @__PURE__ */ React4.createElement("div", { className: "dshb-item-progress" }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-item-progress-bar", style: { "--dshb-progress": pct + "%" } }), /* @__PURE__ */ React4.createElement("span", { className: "dshb-item-progress-text" }, pct, "%")),
-      /* @__PURE__ */ React4.createElement(
+      /* @__PURE__ */ React6.createElement("button", { className: "dshb-item-main", onClick: () => open(b), "aria-current": selected?.id === b.id ? "true" : void 0 }, /* @__PURE__ */ React6.createElement(BookCover, { book: b }), /* @__PURE__ */ React6.createElement("div", { className: "dshb-item-info" }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-item-title" }, g.key === "others" && /* @__PURE__ */ React6.createElement(GripVertical, { size: 12, className: "dshb-grip" }), highlightText(b.title, trimmedKeyword), b.titleZh ? /* @__PURE__ */ React6.createElement("span", { className: "dshb-item-zh" }, highlightText(b.titleZh, trimmedKeyword)) : null), /* @__PURE__ */ React6.createElement("div", { className: "dshb-item-meta" }, b.author || t("item.unknown", "\u672A\u77E5\u4F5C\u8005"), " \xB7 ", b.format ? b.format.toUpperCase() : "?", b.readingSeconds ? " \xB7 " + t("item.read", "\u5DF2\u8BFB") + " " + fmtDuration(b.readingSeconds) : ""))),
+      pct != null && /* @__PURE__ */ React6.createElement("div", { className: "dshb-item-progress" }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-item-progress-bar", style: { "--dshb-progress": pct + "%" } }), /* @__PURE__ */ React6.createElement("span", { className: "dshb-item-progress-text" }, pct, "%")),
+      /* @__PURE__ */ React6.createElement(
         "button",
         {
-          className: "dshb-fav" + (b.favorite ? " active" : ""),
-          onClick: (e) => toggleFavorite(e, b),
-          title: b.favorite ? t("item.unfavorite", "\u53D6\u6D88\u6536\u85CF") : t("item.favorite", "\u6536\u85CF")
+          className: "dshb-more",
+          onClick: (e) => {
+            e.stopPropagation();
+            setMenuId(menuId === b.id ? null : b.id);
+          },
+          title: t("shelf.more", "\u66F4\u591A\u64CD\u4F5C"),
+          "aria-haspopup": "menu",
+          "aria-expanded": menuId === b.id
         },
-        /* @__PURE__ */ React4.createElement(Star, { size: 13, fill: b.favorite ? "currentColor" : "none" })
-      )
+        /* @__PURE__ */ React6.createElement(Ellipsis, { size: 15 })
+      ),
+      menuId === b.id && /* @__PURE__ */ React6.createElement("div", { className: "dshb-item-menu", role: "menu", onClick: (e) => e.stopPropagation() }, b.status !== "downloaded" ? /* @__PURE__ */ React6.createElement("button", { role: "menuitem", onClick: (e) => downloadBook(e, b), disabled: downloadingId === b.id }, /* @__PURE__ */ React6.createElement(Download, { size: 13 }), " ", downloadingId === b.id ? t("shelf.downloading", "\u4E0B\u8F7D\u4E2D\u2026") : t("shelf.download", "\u4E0B\u8F7D")) : canSummarize ? /* @__PURE__ */ React6.createElement("button", { role: "menuitem", onClick: (e) => summarizeBook(e, b), disabled: summarizingId === b.id }, /* @__PURE__ */ React6.createElement(Sparkles, { size: 13 }), " ", summarizingId === b.id ? t("shelf.summarizing", "\u603B\u7ED3\u4E2D\u2026") : t("shelf.summarize", "\u603B\u7ED3\u672C\u4E66")) : null, /* @__PURE__ */ React6.createElement("button", { role: "menuitem", onClick: (e) => toggleFavorite(e, b) }, /* @__PURE__ */ React6.createElement(Star, { size: 13, fill: b.favorite ? "currentColor" : "none" }), " ", b.favorite ? t("item.unfavorite", "\u53D6\u6D88\u6536\u85CF") : t("item.favorite", "\u6536\u85CF")), /* @__PURE__ */ React6.createElement("button", { role: "menuitem", className: "danger", onClick: (e) => removeFromShelf(e, b), disabled: removingId === b.id }, /* @__PURE__ */ React6.createElement(Trash, { size: 13 }), " ", removingId === b.id ? t("shelf.removing", "\u79FB\u9664\u4E2D\u2026") : t("shelf.remove", "\u79FB\u51FA\u4E66\u623F")))
     );
-  })))) : !immersive ? /* @__PURE__ */ React4.createElement("div", { className: "dshb-shelf-rail" }, /* @__PURE__ */ React4.createElement("button", { className: "dshb-shelf-btn rail", onClick: () => setShelf(true), title: t("shelf.expand", "\u5C55\u5F00\u4E66\u67B6") }, /* @__PURE__ */ React4.createElement(PanelLeftOpen, { size: 15 })), /* @__PURE__ */ React4.createElement("button", { className: "dshb-shelf-btn rail", onClick: () => void load(), title: t("top.refresh", "\u5237\u65B0") }, /* @__PURE__ */ React4.createElement(RefreshCw, { size: 15 }))) : null, /* @__PURE__ */ React4.createElement("div", { className: "dshb-reader-pane" }, renderReader())), sourcesOpen && /* @__PURE__ */ React4.createElement(SourcesModal, { onClose: () => setSourcesOpen(false) }), statsOpen && /* @__PURE__ */ React4.createElement(StatsModal, { books, onClose: () => setStatsOpen(false) }));
+  })))) : !immersive ? /* @__PURE__ */ React6.createElement("div", { className: "dshb-shelf-rail" }, /* @__PURE__ */ React6.createElement("button", { className: "dshb-shelf-btn rail", onClick: () => setShelf(true), title: t("shelf.expand", "\u5C55\u5F00\u4E66\u67B6") }, /* @__PURE__ */ React6.createElement(PanelLeftOpen, { size: 15 })), /* @__PURE__ */ React6.createElement("button", { className: "dshb-shelf-btn rail", onClick: () => void load(), title: t("top.refresh", "\u5237\u65B0") }, /* @__PURE__ */ React6.createElement(RefreshCw, { size: 15 }))) : null, /* @__PURE__ */ React6.createElement("div", { className: "dshb-reader-pane" }, renderReader())), summaryDraft && /* @__PURE__ */ React6.createElement("div", { className: "dshb-modal-backdrop", onClick: () => {
+    if (!sendingSummary) setSummaryDraft(null);
+  } }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-modal dshb-summary-modal", role: "dialog", "aria-modal": "true", "aria-label": t("shelf.summaryTitle", "\u603B\u7ED3\u8FD9\u672C\u4E66"), onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-modal-head" }, /* @__PURE__ */ React6.createElement("span", null, /* @__PURE__ */ React6.createElement(Sparkles, { size: 15, style: { verticalAlign: "middle", marginRight: 6 } }), t("shelf.summaryTitle", "\u603B\u7ED3\u8FD9\u672C\u4E66"), " \xB7 ", summaryDraft.book.titleZh || summaryDraft.book.title), /* @__PURE__ */ React6.createElement("button", { onClick: () => setSummaryDraft(null), disabled: sendingSummary }, t("shelf.cancel", "\u53D6\u6D88"))), /* @__PURE__ */ React6.createElement("div", { className: "dshb-modal-body" }, /* @__PURE__ */ React6.createElement("p", { className: "dshb-summary-hint" }, t("shelf.summaryHint", "\u628A\u5F00\u5934\u8282\u9009\u53D1\u9001\u5230\u6240\u9009\u4F1A\u8BDD\uFF0C\u7531 AI \u751F\u6210\u4E3B\u9898\u3001\u7AE0\u8282\u8109\u7EDC\u548C\u8981\u70B9\u3002")), /* @__PURE__ */ React6.createElement("details", { className: "dshb-summary-excerpt" }, /* @__PURE__ */ React6.createElement("summary", null, tf("shelf.excerptLabel", "\u67E5\u770B\u5C06\u53D1\u9001\u7684\u8282\u9009 \xB7 {n} \u5B57", { n: summaryDraft.excerpt.length.toLocaleString() })), /* @__PURE__ */ React6.createElement("p", null, summaryDraft.excerpt)), /* @__PURE__ */ React6.createElement("div", { className: "dshb-summary-actions" }, /* @__PURE__ */ React6.createElement(SessionSelect, { sessions, value: summaryTarget, onChange: setSummaryTarget, disabled: sendingSummary, label: t("shelf.sendTo", "\u53D1\u9001\u5230") }), /* @__PURE__ */ React6.createElement("button", { className: "dshb-primary", disabled: !summaryTarget || sendingSummary, onClick: () => void sendSummary() }, /* @__PURE__ */ React6.createElement(Send, { size: 14 }), " ", sendingSummary ? t("shelf.sending", "\u53D1\u9001\u4E2D\u2026") : t("shelf.send", "\u53D1\u9001")))))), sourcesOpen && /* @__PURE__ */ React6.createElement(SourcesModal, { onClose: () => setSourcesOpen(false) }), statsOpen && /* @__PURE__ */ React6.createElement(StatsModal, { books, onClose: () => setStatsOpen(false) }), browseOpen && /* @__PURE__ */ React6.createElement(BrowseModal, { books, initialQuery: browseQuery, onClose: () => {
+    setBrowseOpen(false);
+    setBrowseQuery("");
+  }, onImported: () => void load(), onPickLocal: () => fileInput.current?.click() }));
 }
 function SourcesModal({ onClose }) {
   const fetch2 = useReaderFetch();
-  const [state, setState] = React4.useState({ loading: true, data: null, error: "", checking: false, checkResult: "" });
-  const load = React4.useCallback(async (refresh) => {
+  const [state, setState] = React6.useState({ loading: true, data: null, error: "", checking: false, checkResult: "" });
+  const [settings, setSettings] = React6.useState(null);
+  const [settingsError, setSettingsError] = React6.useState("");
+  const [cookieDraft, setCookieDraft] = React6.useState("");
+  const [savingCookie, setSavingCookie] = React6.useState(false);
+  const [cookieSaved, setCookieSaved] = React6.useState("");
+  React6.useEffect(() => {
+    let alive = true;
+    void fetch2("/api/settings").then((r) => responseJson(r)).then((info2) => {
+      if (alive) setSettings(info2);
+    }).catch((e) => {
+      if (alive) setSettingsError(String(e?.message || e));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [fetch2]);
+  const saveCookie = async () => {
+    if (savingCookie) return;
+    setSavingCookie(true);
+    setCookieSaved("");
+    setSettingsError("");
+    try {
+      const info2 = await responseJson(await fetch2("/api/settings", postJson({ zlibCookie: cookieDraft })));
+      setSettings(info2);
+      setCookieDraft("");
+      setCookieSaved(t("settings.cookieSaved", "\u5DF2\u4FDD\u5B58\uFF0C\u7ACB\u5373\u751F\u6548"));
+    } catch (e) {
+      setSettingsError(String(e?.message || e));
+    } finally {
+      setSavingCookie(false);
+    }
+  };
+  const load = React6.useCallback(async (refresh) => {
     setState((s) => ({ ...s, checking: refresh || false, checkResult: "" }));
     try {
       const res = await fetch2(`/api/sources${refresh ? "/refresh" : ""}`, { method: refresh ? "POST" : "GET", ...refresh ? { body: "{}" } : {} });
@@ -60498,10 +62757,10 @@ function SourcesModal({ onClose }) {
       setState({ loading: false, data: null, error: String(e?.message || e), checking: false, checkResult: "" });
     }
   }, [fetch2]);
-  React4.useEffect(() => {
+  React6.useEffect(() => {
     void load(false);
   }, [load]);
-  return /* @__PURE__ */ React4.createElement("div", { className: "dshb-modal-backdrop", onClick: onClose }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-modal", onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-modal-head" }, /* @__PURE__ */ React4.createElement("span", null, /* @__PURE__ */ React4.createElement(Settings, { size: 15, style: { verticalAlign: "middle", marginRight: 6 } }), t("sources.title", "\u4E66\u6E90\u8BBE\u7F6E")), /* @__PURE__ */ React4.createElement("button", { onClick: onClose }, t("sources.close", "\u5173\u95ED"))), /* @__PURE__ */ React4.createElement("div", { className: "dshb-modal-body" }, state.loading && /* @__PURE__ */ React4.createElement("div", { className: "dshb-sources-loading" }, "\u2026"), state.error && /* @__PURE__ */ React4.createElement("div", { className: "dshb-conn-error" }, t("sources.fail", "Update failed: ") + state.error), state.data && /* @__PURE__ */ React4.createElement(React4.Fragment, null, /* @__PURE__ */ React4.createElement("div", { className: "dshb-sources-meta" }, /* @__PURE__ */ React4.createElement("span", { className: state.data.sources.remote ? "dshb-src-tag remote" : "dshb-src-tag" }, state.data.sources.remote ? t("sources.remote", "\u81EA\u52A8\u66F4\u65B0") : t("sources.builtin", "\u5185\u7F6E")), /* @__PURE__ */ React4.createElement("span", { className: "dshb-sources-updated" }, t("sources.updated", "\u6700\u540E\u66F4\u65B0"), "\uFF1A", state.data.sources.updatedAt || t("sources.none", "\u672A\u8BB0\u5F55"))), /* @__PURE__ */ React4.createElement("div", { className: "dshb-sources-list" }, state.data.sources.mirrors.map((m) => /* @__PURE__ */ React4.createElement("div", { key: m.base, className: "dshb-source-item" }, /* @__PURE__ */ React4.createElement("span", { className: "dshb-source-name" }, m.name), m.challenge && /* @__PURE__ */ React4.createElement("span", { className: "dshb-src-tag warn" }, t("sources.challenge", "\u9700\u6D4F\u89C8\u5668\u9A8C\u8BC1")), /* @__PURE__ */ React4.createElement("span", { className: "dshb-source-base" }, m.base)))), /* @__PURE__ */ React4.createElement("div", { className: "dshb-sources-foot" }, /* @__PURE__ */ React4.createElement(
+  return /* @__PURE__ */ React6.createElement("div", { className: "dshb-modal-backdrop", onClick: onClose }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-modal", onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-modal-head" }, /* @__PURE__ */ React6.createElement("span", null, /* @__PURE__ */ React6.createElement(Settings, { size: 15, style: { verticalAlign: "middle", marginRight: 6 } }), t("sources.title", "\u4E66\u6E90\u8BBE\u7F6E")), /* @__PURE__ */ React6.createElement("button", { onClick: onClose }, t("sources.close", "\u5173\u95ED"))), /* @__PURE__ */ React6.createElement("div", { className: "dshb-modal-body" }, state.loading && /* @__PURE__ */ React6.createElement("div", { className: "dshb-sources-loading" }, "\u2026"), state.error && /* @__PURE__ */ React6.createElement("div", { className: "dshb-conn-error" }, t("sources.fail", "Update failed: ") + state.error), state.data && /* @__PURE__ */ React6.createElement(React6.Fragment, null, /* @__PURE__ */ React6.createElement("div", { className: "dshb-sources-meta" }, /* @__PURE__ */ React6.createElement("span", { className: state.data.sources.remote ? "dshb-src-tag remote" : "dshb-src-tag" }, state.data.sources.remote ? t("sources.remote", "\u81EA\u52A8\u66F4\u65B0") : t("sources.builtin", "\u5185\u7F6E")), /* @__PURE__ */ React6.createElement("span", { className: "dshb-sources-updated" }, t("sources.updated", "\u6700\u540E\u66F4\u65B0"), ": ", state.data.sources.updatedAt || t("sources.none", "\u672A\u8BB0\u5F55"))), /* @__PURE__ */ React6.createElement("div", { className: "dshb-sources-list" }, state.data.sources.mirrors.map((m) => /* @__PURE__ */ React6.createElement("div", { key: m.base, className: "dshb-source-item" }, /* @__PURE__ */ React6.createElement("span", { className: "dshb-source-name" }, m.name), m.challenge && /* @__PURE__ */ React6.createElement("span", { className: "dshb-src-tag warn" }, t("sources.challenge", "\u9700\u6D4F\u89C8\u5668\u9A8C\u8BC1")), /* @__PURE__ */ React6.createElement("span", { className: "dshb-source-base" }, m.base)))), /* @__PURE__ */ React6.createElement("div", { className: "dshb-sources-foot" }, /* @__PURE__ */ React6.createElement(
     "button",
     {
       className: "dshb-refresh",
@@ -60509,7 +62768,15 @@ function SourcesModal({ onClose }) {
       onClick: () => load(true)
     },
     state.checking ? t("sources.checking", "\u68C0\u67E5\u4E2D\u2026") : t("sources.check", "\u68C0\u67E5\u66F4\u65B0")
-  ), state.checkResult && /* @__PURE__ */ React4.createElement("span", { className: "dshb-sources-result" }, state.checkResult)), /* @__PURE__ */ React4.createElement("div", { className: "dshb-sources-hint" }, t("sources.hint", "\u4E66\u7C4D\u6765\u6E90\u5217\u8868\u4F1A\u4FDD\u6301\u66F4\u65B0\uFF0C\u4FDD\u8BC1\u4E66\u623F\u91CC\u7684\u4E66\u968F\u65F6\u80FD\u627E\u5230\u3002"))))));
+  ), state.checkResult && /* @__PURE__ */ React6.createElement("span", { className: "dshb-sources-result" }, state.checkResult)), /* @__PURE__ */ React6.createElement("div", { className: "dshb-sources-hint" }, t("sources.hint", "\u4E66\u7C4D\u6765\u6E90\u5217\u8868\u4F1A\u4FDD\u6301\u66F4\u65B0\uFF0C\u4FDD\u8BC1\u4E66\u623F\u91CC\u7684\u4E66\u968F\u65F6\u80FD\u627E\u5230\u3002"))), /* @__PURE__ */ React6.createElement("div", { className: "dshb-settings-panel" }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-settings-section" }, /* @__PURE__ */ React6.createElement("h4", null, t("settings.cookieTitle", "\u955C\u50CF\u7AD9\u767B\u5F55 Cookie")), /* @__PURE__ */ React6.createElement("p", { className: "dshb-settings-hint" }, t("settings.cookieHint", "\u90E8\u5206\u955C\u50CF\u7AD9\u4E0B\u8F7D\u9700\u8981\u767B\u5F55\u6001\u3002\u5728\u6D4F\u89C8\u5668\u767B\u5F55\u955C\u50CF\u7AD9\u540E\u590D\u5236\u6574\u6BB5 Cookie \u7C98\u8D34\u5230\u8FD9\u91CC\uFF08\u53EA\u4FDD\u5B58\u5728\u672C\u673A\u4E66\u5E93\u76EE\u5F55\uFF0C\u4E0D\u4F1A\u4E0A\u4F20\uFF09\u3002")), settings && /* @__PURE__ */ React6.createElement("div", { className: "dshb-settings-status" + (settings.cookieConfigured ? " ok" : " warn") }, settings.cookieConfigured ? /* @__PURE__ */ React6.createElement(React6.Fragment, null, /* @__PURE__ */ React6.createElement(CircleCheck, { size: 13 }), " ", settings.cookieFromFile ? t("settings.cookieFromFile", "\u5DF2\u914D\u7F6E\uFF08\u6765\u81EA\u4E66\u6E90\u8BBE\u7F6E\uFF09") : t("settings.cookieFromConfig", "\u5DF2\u914D\u7F6E\uFF08\u6765\u81EA\u63D2\u4EF6\u914D\u7F6E\uFF09")) : /* @__PURE__ */ React6.createElement(React6.Fragment, null, /* @__PURE__ */ React6.createElement(TriangleExclamationPoint, { size: 13 }), " ", t("settings.cookieMissing", "\u672A\u914D\u7F6E\uFF1A\u53EA\u80FD\u641C\u7D22\uFF0C\u65E0\u6CD5\u4E0B\u8F7D\u9700\u8981\u767B\u5F55\u7684\u955C\u50CF\u8D44\u6E90"))), settingsError && /* @__PURE__ */ React6.createElement("div", { className: "dshb-browse-notice error" }, settingsError), /* @__PURE__ */ React6.createElement(
+    "textarea",
+    {
+      className: "dshb-cookie-input",
+      value: cookieDraft,
+      onChange: (e) => setCookieDraft(e.target.value),
+      placeholder: settings?.cookieFromConfig ? t("settings.cookiePlaceholderOverride", "\u7C98\u8D34\u65B0\u7684 Cookie \u53EF\u8986\u76D6\u63D2\u4EF6\u914D\u7F6E\u91CC\u7684\u503C\uFF1B\u7559\u7A7A\u4FDD\u5B58\u5219\u5220\u9664\u672C\u673A\u6587\u4EF6") : t("settings.cookiePlaceholder", "\u7C98\u8D34\u6D4F\u89C8\u5668\u91CC\u590D\u5236\u7684\u4E00\u6574\u6BB5 Cookie\uFF08\u652F\u6301\u5E26 Cookie: \u524D\u7F00\uFF09")
+    }
+  ), /* @__PURE__ */ React6.createElement("div", { className: "dshb-settings-actions" }, /* @__PURE__ */ React6.createElement("button", { type: "button", className: "dshb-primary", disabled: savingCookie, onClick: () => void saveCookie() }, savingCookie ? t("settings.saving", "\u4FDD\u5B58\u4E2D\u2026") : t("settings.saveCookie", "\u4FDD\u5B58 Cookie")), cookieSaved && /* @__PURE__ */ React6.createElement("span", { className: "dshb-settings-saved" }, cookieSaved))), /* @__PURE__ */ React6.createElement("div", { className: "dshb-settings-section" }, /* @__PURE__ */ React6.createElement("h4", null, t("settings.proxyTitle", "\u7F51\u7EDC\u4EE3\u7406")), /* @__PURE__ */ React6.createElement("p", { className: "dshb-settings-hint" }, t("settings.proxyHint", "\u81EA\u52A8\u63A2\u6D4B\u987A\u5E8F\uFF1A\u63D2\u4EF6\u914D\u7F6E\u7684 proxy \u2192 \u7CFB\u7EDF\u4EE3\u7406\uFF08\u73AF\u5883\u53D8\u91CF / macOS \u7CFB\u7EDF\u8BBE\u7F6E / Windows Internet \u8BBE\u7F6E\uFF09\u2192 \u76F4\u8FDE\u3002\u67D0\u4E00\u8DF3\u5931\u8D25\u4F1A\u81EA\u52A8\u5C1D\u8BD5\u4E0B\u4E00\u8DF3\u3002")), settings?.proxy && /* @__PURE__ */ React6.createElement("div", { className: "dshb-settings-status" + (settings.proxy.active ? " ok" : " warn") }, settings.proxy.source === "config" ? tf("settings.proxyConfig", "\u5F53\u524D\u4F7F\u7528\u63D2\u4EF6\u914D\u7F6E\u4EE3\u7406\uFF1A{url}", { url: settings.proxy.configured }) : settings.proxy.source === "system" ? tf("settings.proxySystem", "\u5DF2\u81EA\u52A8\u68C0\u6D4B\u5230\u7CFB\u7EDF\u4EE3\u7406\uFF1A{url}", { url: settings.proxy.detected }) : t("settings.proxyDirect", "\u672A\u68C0\u6D4B\u5230\u4EE3\u7406\uFF0C\u5C06\u76F4\u8FDE\u955C\u50CF\u7AD9")))))));
 }
 function decodeChapter(href) {
   const name = href.split("/").pop()?.replace(/\.(xhtml|html?)$/i, "") || href;
@@ -60521,8 +62788,8 @@ function decodeChapter(href) {
 }
 function BookCover({ book, small = false }) {
   const fetch2 = useReaderFetch();
-  const [cover, setCover] = React4.useState("");
-  React4.useEffect(() => {
+  const [cover, setCover] = React6.useState("");
+  React6.useEffect(() => {
     if (!book.cover && book.format !== "epub") return;
     setCover("");
     let objectUrl = "";
@@ -60540,26 +62807,26 @@ function BookCover({ book, small = false }) {
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   }, [book.id, book.cover, book.format, fetch2]);
-  return /* @__PURE__ */ React4.createElement("img", { className: "dshb-item-cover" + (small ? " small" : ""), src: cover || coverFor(book), alt: "", loading: "lazy" });
+  return /* @__PURE__ */ React6.createElement("img", { className: "dshb-item-cover" + (small ? " small" : ""), src: cover || coverFor(book), alt: "", loading: "lazy" });
 }
 function PlainText({ bookId, title, url }) {
   const fetch2 = useReaderFetch();
-  const [text, setText] = React4.useState(null);
-  const [error, setError] = React4.useState("");
-  const [attempt, retry] = React4.useReducer((value) => value + 1, 0);
-  const element = React4.useRef(null);
-  const previous = React4.useRef(null);
-  const pending = React4.useRef(null);
-  const timer = React4.useRef(void 0);
-  const restored = React4.useRef(false);
-  const flush = React4.useCallback(() => {
+  const [text, setText] = React6.useState(null);
+  const [error, setError] = React6.useState("");
+  const [attempt, retry] = React6.useReducer((value) => value + 1, 0);
+  const element = React6.useRef(null);
+  const previous = React6.useRef(null);
+  const pending = React6.useRef(null);
+  const timer = React6.useRef(void 0);
+  const restored = React6.useRef(false);
+  const flush = React6.useCallback(() => {
     clearTimeout(timer.current);
     const position = pending.current;
     pending.current = null;
     if (position) void saveProgress(fetch2, bookId, position).catch(() => {
     });
   }, [fetch2, bookId]);
-  React4.useEffect(() => {
+  React6.useEffect(() => {
     const abort = new AbortController();
     setError("");
     void Promise.all([readFile(fetch2, url, abort.signal), loadProgress(fetch2, bookId)]).then(([data, position]) => {
@@ -60576,7 +62843,7 @@ function PlainText({ bookId, title, url }) {
       flush();
     };
   }, [url, fetch2, bookId, flush, attempt]);
-  React4.useLayoutEffect(() => {
+  React6.useLayoutEffect(() => {
     const box = element.current;
     if (!box || text === null) return;
     const pos = previous.current;
@@ -60589,11 +62856,11 @@ function PlainText({ bookId, title, url }) {
     });
     return () => cancelAnimationFrame(frame);
   }, [text]);
-  const paragraphs = React4.useMemo(() => (text || "").split(/\r?\n\s*\r?\n/).flatMap((block) => block.length > 4e3 ? block.split(/\r?\n/) : [block]), [text]);
+  const paragraphs = React6.useMemo(() => (text || "").split(/\r?\n\s*\r?\n/).flatMap((block) => block.length > 4e3 ? block.split(/\r?\n/) : [block]), [text]);
   useReadingTimer(bookId, text !== null && !error);
-  if (error) return /* @__PURE__ */ React4.createElement("div", { className: "dshb-reader-error", role: "alert" }, error, " ", /* @__PURE__ */ React4.createElement("button", { onClick: retry }, "\u91CD\u8BD5"));
-  if (text === null) return /* @__PURE__ */ React4.createElement("div", { className: "dshb-reader-loading", role: "status" }, "\u6B63\u5728\u6253\u5F00\u6B63\u6587\u2026");
-  return /* @__PURE__ */ React4.createElement("div", { ref: element, className: "dshb-text", tabIndex: 0, "aria-label": title, onScroll: (event) => {
+  if (error) return /* @__PURE__ */ React6.createElement("div", { className: "dshb-reader-error", role: "alert" }, error, " ", /* @__PURE__ */ React6.createElement("button", { onClick: retry }, t("app.retry", "\u91CD\u8BD5")));
+  if (text === null) return /* @__PURE__ */ React6.createElement("div", { className: "dshb-reader-loading", role: "status" }, t("text.opening", "\u6B63\u5728\u6253\u5F00\u6B63\u6587\u2026"));
+  return /* @__PURE__ */ React6.createElement("div", { ref: element, className: "dshb-text", tabIndex: 0, "aria-label": title, onScroll: (event) => {
     if (!restored.current) return;
     const box = event.currentTarget;
     const top = box.getBoundingClientRect().top;
@@ -60614,14 +62881,14 @@ function PlainText({ bookId, title, url }) {
     });
     clearTimeout(timer.current);
     timer.current = setTimeout(flush, 500);
-  } }, /* @__PURE__ */ React4.createElement("article", null, /* @__PURE__ */ React4.createElement("h2", null, title), paragraphs.map((paragraph, index) => /* @__PURE__ */ React4.createElement("p", { key: index, "data-paragraph": index + 1 }, paragraph))));
+  } }, /* @__PURE__ */ React6.createElement("article", null, /* @__PURE__ */ React6.createElement("h2", null, title), paragraphs.map((paragraph, index) => /* @__PURE__ */ React6.createElement("p", { key: index, "data-paragraph": index + 1 }, paragraph))));
 }
 function StatsModal({ books, onClose }) {
   const totalSec = books.reduce((s, b) => s + (Number(b.readingSeconds) || 0), 0);
   const totalAnn = books.reduce((s, b) => s + (b.annotationsCount || 0), 0);
   const totalBm = books.reduce((s, b) => s + (b.bookmarksCount || 0), 0);
   const readBooks = books.filter((b) => b.lastReadAt).sort((a, b) => a.lastReadAt < b.lastReadAt ? 1 : -1);
-  return /* @__PURE__ */ React4.createElement("div", { className: "dshb-modal-backdrop", onClick: onClose }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-modal stats", onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-modal-head" }, /* @__PURE__ */ React4.createElement("span", null, /* @__PURE__ */ React4.createElement(ChartColumn, { size: 15, style: { verticalAlign: "middle", marginRight: 6 } }), t("stats.title", "\u9605\u8BFB\u7EDF\u8BA1")), /* @__PURE__ */ React4.createElement("button", { onClick: onClose }, t("sources.close", "\u5173\u95ED"))), /* @__PURE__ */ React4.createElement("div", { className: "dshb-modal-body" }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-stats-cards" }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-stat-card" }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-stat-num" }, fmtDuration(totalSec) || "0"), /* @__PURE__ */ React4.createElement("div", { className: "dshb-stat-label" }, t("stats.totalTime", "\u7D2F\u8BA1\u9605\u8BFB"))), /* @__PURE__ */ React4.createElement("div", { className: "dshb-stat-card" }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-stat-num" }, books.length), /* @__PURE__ */ React4.createElement("div", { className: "dshb-stat-label" }, t("stats.books", "\u85CF\u4E66"))), /* @__PURE__ */ React4.createElement("div", { className: "dshb-stat-card" }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-stat-num" }, totalAnn), /* @__PURE__ */ React4.createElement("div", { className: "dshb-stat-label" }, t("stats.annotations", "\u6807\u6CE8"))), /* @__PURE__ */ React4.createElement("div", { className: "dshb-stat-card" }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-stat-num" }, totalBm), /* @__PURE__ */ React4.createElement("div", { className: "dshb-stat-label" }, t("stats.bookmarks", "\u4E66\u7B7E")))), /* @__PURE__ */ React4.createElement("div", { className: "dshb-stats-list-head" }, /* @__PURE__ */ React4.createElement("span", null, t("stats.perBook", "\u5404\u4E66\u9605\u8BFB\u60C5\u51B5"))), /* @__PURE__ */ React4.createElement("div", { className: "dshb-stats-list" }, readBooks.length === 0 && /* @__PURE__ */ React4.createElement("div", { className: "dshb-list-empty" }, t("stats.empty", "\u8FD8\u6CA1\u6709\u9605\u8BFB\u8BB0\u5F55\uFF0C\u6253\u5F00\u4E00\u672C\u4E66\u5F00\u59CB\u5427")), readBooks.map((b) => /* @__PURE__ */ React4.createElement("div", { key: b.id, className: "dshb-stats-row" }, /* @__PURE__ */ React4.createElement(BookCover, { book: b, small: true }), /* @__PURE__ */ React4.createElement("div", { className: "dshb-stats-info" }, /* @__PURE__ */ React4.createElement("div", { className: "dshb-stats-title" }, b.title), /* @__PURE__ */ React4.createElement("div", { className: "dshb-stats-meta" }, b.percent ? Math.round(b.percent * 100) + "%" : "", " \xB7 ", fmtDuration(b.readingSeconds) || "\u672A\u8BA1\u65F6", " \xB7 ", t("stats.ann", "\u6807\u6CE8"), " ", b.annotationsCount || 0, " \xB7 ", t("stats.bm", "\u4E66\u7B7E"), " ", b.bookmarksCount || 0)), /* @__PURE__ */ React4.createElement("span", { className: "dshb-stats-recent" }, b.lastReadAt.slice(5, 10))))))));
+  return /* @__PURE__ */ React6.createElement("div", { className: "dshb-modal-backdrop", onClick: onClose }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-modal stats", onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-modal-head" }, /* @__PURE__ */ React6.createElement("span", null, /* @__PURE__ */ React6.createElement(ChartColumn, { size: 15, style: { verticalAlign: "middle", marginRight: 6 } }), t("stats.title", "\u9605\u8BFB\u7EDF\u8BA1")), /* @__PURE__ */ React6.createElement("button", { onClick: onClose }, t("sources.close", "\u5173\u95ED"))), /* @__PURE__ */ React6.createElement("div", { className: "dshb-modal-body" }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-stats-cards" }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-stat-card" }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-stat-num" }, fmtDuration(totalSec) || "0"), /* @__PURE__ */ React6.createElement("div", { className: "dshb-stat-label" }, t("stats.totalTime", "\u7D2F\u8BA1\u9605\u8BFB"))), /* @__PURE__ */ React6.createElement("div", { className: "dshb-stat-card" }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-stat-num" }, books.length), /* @__PURE__ */ React6.createElement("div", { className: "dshb-stat-label" }, t("stats.books", "\u85CF\u4E66"))), /* @__PURE__ */ React6.createElement("div", { className: "dshb-stat-card" }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-stat-num" }, totalAnn), /* @__PURE__ */ React6.createElement("div", { className: "dshb-stat-label" }, t("stats.annotations", "\u6807\u6CE8"))), /* @__PURE__ */ React6.createElement("div", { className: "dshb-stat-card" }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-stat-num" }, totalBm), /* @__PURE__ */ React6.createElement("div", { className: "dshb-stat-label" }, t("stats.bookmarks", "\u4E66\u7B7E")))), /* @__PURE__ */ React6.createElement("div", { className: "dshb-stats-list-head" }, /* @__PURE__ */ React6.createElement("span", null, t("stats.perBook", "\u5404\u4E66\u9605\u8BFB\u60C5\u51B5"))), /* @__PURE__ */ React6.createElement("div", { className: "dshb-stats-list" }, readBooks.length === 0 && /* @__PURE__ */ React6.createElement("div", { className: "dshb-list-empty" }, t("stats.empty", "\u8FD8\u6CA1\u6709\u9605\u8BFB\u8BB0\u5F55\uFF0C\u6253\u5F00\u4E00\u672C\u4E66\u5F00\u59CB\u5427")), readBooks.map((b) => /* @__PURE__ */ React6.createElement("div", { key: b.id, className: "dshb-stats-row" }, /* @__PURE__ */ React6.createElement(BookCover, { book: b, small: true }), /* @__PURE__ */ React6.createElement("div", { className: "dshb-stats-info" }, /* @__PURE__ */ React6.createElement("div", { className: "dshb-stats-title" }, b.title), /* @__PURE__ */ React6.createElement("div", { className: "dshb-stats-meta" }, b.percent ? Math.round(b.percent * 100) + "%" : "", " \xB7 ", fmtDuration(b.readingSeconds) || t("stats.neverTimed", "\u672A\u8BA1\u65F6"), " \xB7 ", t("stats.ann", "\u6807\u6CE8"), " ", b.annotationsCount || 0, " \xB7 ", t("stats.bm", "\u4E66\u7B7E"), " ", b.bookmarksCount || 0)), /* @__PURE__ */ React6.createElement("span", { className: "dshb-stats-recent" }, b.lastReadAt.slice(5, 10))))))));
 }
 
 // src/client/index.tsx
@@ -60653,14 +62920,14 @@ function apply(ctx) {
         locale: NS,
         children: { "dsh-book.seat": { kind: "single", scope: "session" } }
       },
-      (props) => React5.createElement(ReaderContext.Provider, { value: readerFetch }, React5.createElement(App, {
+      (props) => React7.createElement(ReaderContext.Provider, { value: readerFetch }, React7.createElement(App, {
         renderFactorySlot: props?.renderFactorySlot,
         sessions: ctx.get("sessions") ?? null
       }))
     )), NS + ": main panel");
     ctx.effect(() => slots.inject("sidebar.panellist", () => slots.register(
       { name: "sidebar.panellist", id: NS, order: 25, label: () => t("app.title", "\u4E66\u623F"), registrant: NS, locale: NS },
-      (props) => React5.createElement(PanelEntry, props)
+      (props) => React7.createElement(PanelEntry, props)
     )), NS + ": panel entry");
   }
 }

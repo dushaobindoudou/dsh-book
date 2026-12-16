@@ -34,6 +34,10 @@ export interface Progress {
   percent: number
   page?: number
   offset?: number
+  /** PDF 阅读容器的精确滚动条位置（像素） */
+  scrollTop?: number
+  /** 保存时的滚动内容总高度，用于按比例兜底 */
+  scrollHeight?: number
   updatedAt: string
 }
 

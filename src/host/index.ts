@@ -22,18 +22,25 @@ import { loadSources, refreshSources, enabledMirrors } from './sources.js';
 import { readerUrl, readerBase, closeReader } from './reader.js';
 import { bookFormat } from './import-book.js';
 import { installReaderRemote } from './remote.js';
+import { COOKIE_FILE, readCookieSync } from './cookie.js';
+export { COOKIE_FILE };
 export const name = 'book';
 export const inject = ['tools', 'typert'];
 
 const z = (await import('@deepseek-ai/schemastery')).default;
 
+/**
+ * 登录 Cookie 落在书库目录里的纯文本文件，而不是插件配置。
+ * cordis.patch.yml 是随仓库走的，把会话 Cookie 写进去等于提交密钥；
+ * 这个文件在 ~/.dsh-book 下，不进版本库，也方便直接粘贴整段 Cookie。
+ */
 export const Config = z.object({
   dataDir: z.string().description('书库目录（元数据 + 书籍文件），默认 ~/.dsh-book'),
   proxy: z.string().description('访问镜像站的代理，如 http://127.0.0.1:7890；直连留空'),
   zlibBase: z.string().description('固定使用的镜像站（默认自动选择可用镜像，如 https://z-lib.id）'),
   sourcesUrl: z.string().description('书源配置 JSON 的远程地址（可放 GitHub raw，自动更新书源列表；留空用内置默认书源）'),
   zlibCookieOrigin: z.string().description('登录 Cookie 所属的 HTTPS 来源；空值使用 zlibBase 或 https://z-lib.li'),
-  zlibCookie: z.string().description('镜像站登录 cookie（下载需要；浏览器登录后复制整段 Cookie）。留空时 book_download 会提示改用本地导入'),
+  zlibCookie: z.string().description('镜像站登录 cookie（下载需要）。推荐改把整段 Cookie 写进书库目录的 zlib-cookie.txt：那个文件不进版本库，也不会随插件配置一起被提交'),
   readerPort: z.number().description('阅读器 HTTP 端口，0=自动分配'),
 });
 
@@ -51,7 +58,8 @@ export function apply(ctx: any, config: Record<string, any> = {}): () => void {
   const disposers: Array<() => void> = [];
   const dir = dataDir(config);
   const proxy = config.proxy || '';
-  const zlibCookie = config.zlibCookie || '';
+  // 面板里「书源设置」写入的 Cookie 文件优先于插件配置，保存后立即生效，无需重启。
+  const currentCookie = (): string => readCookieSync(dir) || config.zlibCookie || '';
   const readerPort = config.readerPort ?? 0;
   const cookieOrigin = config.zlibCookieOrigin || config.zlibBase || 'https://z-lib.li';
   const sourcesUrl = config.sourcesUrl || '';
@@ -71,7 +79,13 @@ export function apply(ctx: any, config: Record<string, any> = {}): () => void {
     ctx.logger?.info?.(`book: 书源已加载 ${enabledMirrors(r.sources).length} 个镜像${r.ok && sourcesUrl ? '（远程）' : ''}`);
   }).catch(() => {});
 
-  const getReaderBase = () => readerBase(dir, readerPort, { load: reloadSources });
+  const readerSources = {
+    load: reloadSources,
+    configCookie: config.zlibCookie || '',
+    get zlibCookie() { return currentCookie(); },
+    get proxy() { return config.proxy || proxy; },
+  };
+  const getReaderBase = () => readerBase(dir, readerPort, readerSources);
   installReaderRemote(ctx, getReaderBase, dir);
   void getReaderBase().catch(e => ctx.logger?.warn?.(`book: 阅读服务启动失败 ${e.message}`));
 
@@ -211,7 +225,7 @@ export function apply(ctx: any, config: Record<string, any> = {}): () => void {
       name: 'book_download',
       description:
         '把书下载到本地书库。给 bookId 时用书里登记的 zlib 链接；给 zlibHref（book_search 的详情链接）时直接下载。' +
-        '下载需要 zlib.li 登录 cookie（插件配置 zlibCookie）；未配置时返回提示，可手动下载后 book_add path 导入。',
+        '镜像站下载可能需要登录 cookie（在面板「书源设置」或插件配置 zlibCookie 中填写）；未配置时返回提示，可手动下载后 book_add path 导入。',
       parameters: {
         type: 'object',
         properties: {
@@ -235,32 +249,32 @@ export function apply(ctx: any, config: Record<string, any> = {}): () => void {
         if (!href) {
           return renderText('缺少下载来源：给 zlibHref（book_search 的结果链接），或先 book_add 登记并带上 url。');
         }
-        if (!zlibCookie) {
-          return renderText(
-            '下载需要 zlib.li 登录态：当前插件未配置 zlibCookie。\n' +
-              '1) 在插件配置里填 zlibCookie（浏览器登录 zlib.li 后复制整段 Cookie）\n' +
-              '2) 或手动下载后告诉我本地路径，用 book_add path 导入。\n' +
-              `详情页（可直接打开）：${href.startsWith('http') ? href : defaultBase + href}`,
-            { needLogin: true },
-          );
-        }
+        const cookie = currentCookie();
         try {
           const mirrors = enabledMirrors(sourcesCache).map((m) => ({ base: m.base, challenge: Boolean(m.challenge) }));
           const base = defaultBase;
-          const detail = await zlib.getDetail(href, { proxy, cookie: zlibCookie, cookieOrigin, base, mirrors });
+          const detail = await zlib.getDetail(href, { proxy, cookie, cookieOrigin, base, mirrors });
           const dlPath = (detail.downloadLinks[0] || (detail.dlButtons[0] && !detail.dlButtons[0].includes('/login') ? detail.dlButtons[0] : null));
           if (!dlPath) {
-            return renderText('详情页没有找到下载直链（可能登录态失效或该书不可下载）。');
+            return renderText(
+              (cookie
+                ? '详情页没有找到下载直链（登录态可能已失效，请更新登录 Cookie）。\n'
+                : '该镜像站下载需要登录态：请在面板「书源设置」里粘贴浏览器 Cookie（或写进书库目录 zlib-cookie.txt）。\n') +
+                `也可以手动下载后用 book_add path 导入。\n详情页（可直接打开）：${href.startsWith('http') ? href : defaultBase + href}`,
+              { needLogin: true },
+            );
           }
           const result = await zlib.downloadFile(dlPath, {
             proxy,
-            cookie: zlibCookie,
+            cookie,
             cookieOrigin,
             base,
             mirrors,
             referer: href.startsWith('http') ? href : base + href,
           });
-          if (!result.ok || !result.buffer) return renderText(`下载失败：${result.error || '未知错误'}`);
+          if (!result.ok || !result.buffer) {
+            return renderText(`下载失败：${result.error || '未知错误'}`, { needLogin: result.needLogin === true });
+          }
           const title = args.title || book?.title || detail.title.split('|')[0].trim() || '未命名';
           const contentType = result.contentType || '';
           const filename = result.filename || (contentType.includes('epub') ? 'book.epub' : contentType.includes('pdf') ? 'book.pdf' : 'book');

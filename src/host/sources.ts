@@ -21,7 +21,7 @@
 
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
-import { ProxyAgent } from 'undici';
+import { networkFetch } from './net.js';
 import type { BookSources } from '../shared/types.js';
 
 const LOCAL_FILE = 'sources.json';
@@ -91,8 +91,7 @@ export async function fetchRemoteSources(url: string, opts: { proxy?: string } =
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), REMOTE_TIMEOUT);
   try {
-    const dispatcher = proxy ? new ProxyAgent(proxy) : undefined;
-    const res = await fetch(url, { signal: controller.signal, dispatcher, headers: { 'User-Agent': 'dsh-book' } });
+    const res = await networkFetch(url, { signal: controller.signal, headers: { 'User-Agent': 'dsh-book' } }, { proxy, signal: controller.signal, timeoutMs: 15_000 });
     if (!res.ok) return { ok: false, reason: `HTTP ${res.status}` };
     const parsed = (await res.json()) as Record<string, unknown>;
     if (!parsed || !Array.isArray(parsed.mirrors) || !(parsed.mirrors as unknown[]).length) {
