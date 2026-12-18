@@ -1,5 +1,7 @@
 # dsh-book — 书房
 
+[![腾讯 WorkBuddy](https://raw.githubusercontent.com/dushaobindoudou/dsh-plugin/main/assets/tencent-promo/tencent-workbuddy.png)](https://curl.qcloud.com/kmsgnXbm) [![腾讯云国际站](https://raw.githubusercontent.com/dushaobindoudou/dsh-plugin/main/assets/tencent-promo/tencent-cloud.png)](https://curl.qcloud.com/LwGF7bzd)
+
 书房是 DeepSeek Harness 的个人阅读插件。可以从面板导入 EPUB、PDF、UTF-8 TXT 和 Markdown，也可以在对话里登记书目。首页显示最近一次阅读的位置。EPUB 支持做笔记、加书签和把选段发送到指定 DSH 会话。
 
 ## 能力总览
